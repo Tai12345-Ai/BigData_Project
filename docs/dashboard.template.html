@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scientific Knowledge Lake</title>
+<style>
+:root{color-scheme:light;--ink:#102c29;--muted:#4a6260;--line:#ccdcda;--accent:#00665b}
+*{box-sizing:border-box}body{background:#f2f7f6;color:var(--ink);margin:0;font:16px system-ui,sans-serif}
+main{max-width:76rem;margin:auto;padding:clamp(1rem,5vw,4rem)}header{margin-bottom:2rem}
+h1{font-size:clamp(1.75rem,5vw,3.3rem);letter-spacing:-.04em;margin:0 0 .55rem}h2{margin:1rem 0}
+p{line-height:1.5;color:var(--muted)}.controls{display:flex;gap:1rem;flex-wrap:wrap}
+label{display:grid;gap:.4rem;font-weight:650}select,input{min-height:2.65rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:white;color:var(--ink);font:inherit}
+.card{background:white;border:1px solid var(--line);border-radius:.75rem;padding:clamp(.8rem,3vw,1.65rem);margin-top:1.4rem}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:.65rem .7rem;border-bottom:1px solid var(--line)}
+th{white-space:nowrap;background:#eaf3f1}.bars{list-style:none;padding:0;margin:0;display:grid;gap:.65rem}
+.bars li{display:grid;gap:.3rem}.track{height:.55rem;background:#e3eeec;border-radius:.4rem}.bar{height:100%;background:var(--accent);border-radius:.4rem}.small{font-size:.94rem}
+</style>
+<main>
+<header><h1>Scientific Knowledge Lake</h1><p id="scope"></p></header>
+<div class="controls">
+<label>Phân tích<select id="analysis">
+<option value="topic_year">Chủ đề và Open Access</option>
+<option value="institution_year">Ấn phẩm theo tổ chức</option>
+<option value="country_year">Ấn phẩm theo quốc gia</option>
+<option value="citation_bins">Phân bố lượt trích dẫn</option>
+<option value="country_collaboration">Cộng tác theo cặp quốc gia</option>
+<option value="emerging_topics">Chủ đề thay đổi thị phần</option>
+</select></label>
+<label>Năm xuất bản<select id="year"></select></label>
+<label id="filter-label">Tìm chủ đề<input id="filter" type="search" placeholder="Tên hoặc OpenAlex ID"></label>
+</div>
+<section class="card" aria-labelledby="chart-title" id="chart"><h2 id="chart-title"></h2><ol class="bars" id="bars"></ol></section>
+<section class="card"><h2>Kết quả từ Trino</h2><p id="result" aria-live="polite"></p>
+<div class="scroll"><table id="data"></table></div></section>
+<p class="small">Dashboard mô tả tập con đã chọn theo shard. Tệp hiển thị tối đa các nhóm có thứ hạng cao nhất mỗi năm. Tỷ lệ OA dùng các ấn phẩm có trạng thái OA đã biết.</p>
+</main>
+<script id="payload" type="application/json"><!-- DATA --></script>
+<script>
+"use strict";
+const payload = JSON.parse(document.querySelector("#payload").textContent);
+const byId = id => document.getElementById(id);
+const view = byId("analysis"), year = byId("year"), filter = byId("filter");
+const number = new Intl.NumberFormat("vi-VN", {maximumFractionDigits: 2});
+const columns = {
+  publication_year:"Năm", topic_id:"Topic ID", topic_name:"Chủ đề", works:"Ấn phẩm",
+  oa_known:"Có trạng thái OA", oa_true:"Ấn phẩm OA", oa_share:"Tỷ lệ OA",
+  institution_id:"Institution ID", institution_name:"Tổ chức", country_code:"Quốc gia",
+  citation_bin:"Nhóm trích dẫn", country_a:"Quốc gia A", country_b:"Quốc gia B",
+  shared_works:"Ấn phẩm cộng tác", recent_year:"Năm gần nhất", recent_works:"Ấn phẩm năm gần nhất",
+  recent_share:"Thị phần năm gần nhất", baseline_share:"Thị phần ba năm trước",
+  change_percentage_points:"Thay đổi (điểm %)"
+};
+const series = {
+  topic_year:["Số ấn phẩm theo chủ đề","works",r=>r.topic_name],
+  institution_year:["Số ấn phẩm theo tổ chức","works",r=>r.institution_name],
+  country_year:["Số ấn phẩm theo quốc gia","works",r=>r.country_code],
+  citation_bins:["Số ấn phẩm theo khoảng trích dẫn","works",r=>r.citation_bin],
+  country_collaboration:["Số ấn phẩm cộng tác","shared_works",r=>r.country_a+" – "+r.country_b],
+  emerging_topics:["Mức thay đổi thị phần theo chủ đề","change_percentage_points",r=>r.topic_name]
+};
+const selectedRows = () => payload.analytics[view.value] || [];
+function render() {
+  const key = view.value, field = key === "emerging_topics" ? "recent_year" : "publication_year";
+  const needle = filter.value.trim().toLowerCase();
+  const rows = selectedRows().filter(row =>
+    (!year.value || row[field] === year.value) &&
+    (!needle || [row.topic_id,row.topic_name].some(value=>value && value.toLowerCase().includes(needle))));
+  const [label, metric, getName] = series[key];
+  const sorted = [...rows].sort((a,b)=>Number(b[metric])-Number(a[metric])).slice(0,10);
+  byId("chart-title").textContent = label;
+  byId("chart").hidden = !sorted.length;
+  const max = Math.max(1,...sorted.map(row=>Math.abs(Number(row[metric]))));
+  const bars = sorted.map(row=>{
+    const item = document.createElement("li"), value = Number(row[metric]);
+    item.textContent = getName(row) + " · " + number.format(value);
+    const track = document.createElement("div"), bar = document.createElement("div");
+    track.className = "track"; bar.className = "bar"; bar.style.width = Math.abs(value)/max*100+"%";
+    track.setAttribute("aria-hidden","true"); track.append(bar); item.append(track); return item;
+  });
+  byId("bars").replaceChildren(...bars);
+  const snapshot = payload.snapshots["gold_"+key];
+  byId("result").textContent = (rows.length ? number.format(rows.length)+" dòng" : "Không có dữ liệu cho bộ lọc này")
+    + (snapshot ? " · Iceberg snapshot " + snapshot : " · Bảng chưa có Iceberg snapshot");
+  const table = byId("data");
+  table.replaceChildren();
+  if(!rows.length) return;
+  const fields = Object.keys(rows[0]).filter(name=>name!=="display_rank");
+  const headings = table.createTHead().insertRow();
+  for(const field of fields){
+    const th = document.createElement("th"); th.scope="col"; th.textContent=columns[field]||field; headings.append(th);
+  }
+  const body = table.createTBody();
+  for(const row of rows){
+    const line = body.insertRow();
+    for(const field of fields){
+      const value = row[field];
+      line.insertCell().textContent = !value ? "—" : (
+        ["oa_share","recent_share","baseline_share"].includes(field) ? number.format(Number(value)*100)+" %" : value);
+    }
+  }
+}
+function changeView() {
+  const field = view.value === "emerging_topics" ? "recent_year" : "publication_year";
+  const years = [...new Set(selectedRows().map(row=>row[field]))].filter(Boolean).sort((a,b)=>Number(b)-Number(a));
+  year.replaceChildren(new Option("Tất cả năm",""),...years.map(value=>new Option(value,value)));
+  if(years.length) year.value = years[0];
+  byId("filter-label").hidden = !["topic_year","emerging_topics"].includes(view.value);
+  filter.value = "";
+  render();
+}
+byId("scope").textContent = "OpenAlex " + payload.release + " · " + payload.profile + " · "
+  + number.format(payload.works) + " ấn phẩm · " + payload.namespace;
+view.addEventListener("change",changeView); year.addEventListener("change",render);
+filter.addEventListener("input",render); changeView();
+</script>
+</html>

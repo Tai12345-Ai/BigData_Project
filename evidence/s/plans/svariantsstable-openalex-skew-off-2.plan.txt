@@ -1,0 +1,39 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(6) HashAggregate(keys=[], functions=[count(1), sum(cast(affiliations#823L as decimal(38,0))), sum(cast(xxhash64(institution_id#826, affiliations#823L, 42) as decimal(38,0)))], output=[rows#848L, total#850, hash_sum#852])
+   +- ShuffleQueryStage 2
+      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=4260]
+         +- *(5) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(affiliations#823L as decimal(38,0))), partial_sum(cast(xxhash64(institution_id#826, affiliations#823L, 42) as decimal(38,0)))], output=[count#865L, sum#866, isEmpty#867, sum#868, isEmpty#869])
+            +- *(5) HashAggregate(keys=[institution_id#826], functions=[count(1)], output=[institution_id#826, affiliations#823L])
+               +- *(5) HashAggregate(keys=[institution_id#826], functions=[partial_count(1)], output=[institution_id#826, count#871L])
+                  +- *(5) Project [institution_id#826]
+                     +- *(5) SortMergeJoin [institution_id#825], [institution_id#826], Inner
+                        :- *(3) Sort [institution_id#825 ASC NULLS FIRST], false, 0
+                        :  +- ShuffleQueryStage 0
+                        :     +- Exchange hashpartitioning(institution_id#825, 256), ENSURE_REQUIREMENTS, [plan_id=4139]
+                        :        +- *(1) Filter isnotnull(institution_id#825)
+                        :           +- *(1) ColumnarToRow
+                        :              +- BatchScan lake.rfull261202114508_s.work_institutions[institution_id#825] lake.rfull261202114508_s.work_institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                        +- *(4) Sort [institution_id#826 ASC NULLS FIRST], false, 0
+                           +- ShuffleQueryStage 1
+                              +- Exchange hashpartitioning(institution_id#826, 256), ENSURE_REQUIREMENTS, [plan_id=4155]
+                                 +- *(2) Filter isnotnull(institution_id#826)
+                                    +- *(2) ColumnarToRow
+                                       +- BatchScan lake.rfull261202114508_s.institutions[institution_id#826] lake.rfull261202114508_s.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[], functions=[count(1), sum(cast(affiliations#823L as decimal(38,0))), sum(cast(xxhash64(institution_id#826, affiliations#823L, 42) as decimal(38,0)))], output=[rows#848L, total#850, hash_sum#852])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=4107]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(affiliations#823L as decimal(38,0))), partial_sum(cast(xxhash64(institution_id#826, affiliations#823L, 42) as decimal(38,0)))], output=[count#865L, sum#866, isEmpty#867, sum#868, isEmpty#869])
+         +- HashAggregate(keys=[institution_id#826], functions=[count(1)], output=[institution_id#826, affiliations#823L])
+            +- HashAggregate(keys=[institution_id#826], functions=[partial_count(1)], output=[institution_id#826, count#871L])
+               +- Project [institution_id#826]
+                  +- SortMergeJoin [institution_id#825], [institution_id#826], Inner
+                     :- Sort [institution_id#825 ASC NULLS FIRST], false, 0
+                     :  +- Exchange hashpartitioning(institution_id#825, 256), ENSURE_REQUIREMENTS, [plan_id=4097]
+                     :     +- Filter isnotnull(institution_id#825)
+                     :        +- BatchScan lake.rfull261202114508_s.work_institutions[institution_id#825] lake.rfull261202114508_s.work_institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                     +- Sort [institution_id#826 ASC NULLS FIRST], false, 0
+                        +- Exchange hashpartitioning(institution_id#826, 256), ENSURE_REQUIREMENTS, [plan_id=4098]
+                           +- Filter isnotnull(institution_id#826)
+                              +- BatchScan lake.rfull261202114508_s.institutions[institution_id#826] lake.rfull261202114508_s.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+

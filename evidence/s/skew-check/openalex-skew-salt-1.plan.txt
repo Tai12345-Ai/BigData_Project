@@ -1,0 +1,48 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(8) HashAggregate(keys=[], functions=[count(1), sum(cast(affiliations#74L as decimal(38,0))), sum(cast(xxhash64(institution_id#78, affiliations#74L, last_work#75, 42) as decimal(38,0)))], output=[rows#103L, total#105, hash_sum#107])
+   +- ShuffleQueryStage 3
+      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=531]
+         +- *(7) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(affiliations#74L as decimal(38,0))), partial_sum(cast(xxhash64(institution_id#78, affiliations#74L, last_work#75, 42) as decimal(38,0)))], output=[count#122L, sum#123, isEmpty#124, sum#125, isEmpty#126])
+            +- SortAggregate(key=[institution_id#78], functions=[count(1), max(work_id#76)], output=[institution_id#78, affiliations#74L, last_work#75])
+               +- *(6) Sort [institution_id#78 ASC NULLS FIRST], false, 0
+                  +- ShuffleQueryStage 2
+                     +- Exchange hashpartitioning(institution_id#78, 64), ENSURE_REQUIREMENTS, [plan_id=483]
+                        +- SortAggregate(key=[institution_id#78], functions=[partial_count(1), partial_max(work_id#76)], output=[institution_id#78, count#129L, max#130])
+                           +- *(5) Project [work_id#76, institution_id#78]
+                              +- *(5) SortMergeJoin [institution_id#77, salt#73], [institution_id#78, salt#90], Inner
+                                 :- *(3) Sort [institution_id#77 ASC NULLS FIRST, salt#73 ASC NULLS FIRST], false, 0
+                                 :  +- ShuffleQueryStage 0
+                                 :     +- Exchange hashpartitioning(institution_id#77, salt#73, 64), ENSURE_REQUIREMENTS, [plan_id=346]
+                                 :        +- *(1) Project [institution_id#77, work_id#76, cast(pmod(xxhash64(work_id#76, 42), 16) as int) AS salt#73]
+                                 :           +- *(1) Filter (isnotnull(institution_id#77) AND isnotnull(cast(pmod(xxhash64(work_id#76, 42), 16) as int)))
+                                 :              +- *(1) ColumnarToRow
+                                 :                 +- BatchScan lake.rfull261202114508_s.work_institutions[work_id#76, institution_id#77] lake.rfull261202114508_s.work_institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                                 +- *(4) Sort [institution_id#78 ASC NULLS FIRST, salt#90 ASC NULLS FIRST], false, 0
+                                    +- ShuffleQueryStage 1
+                                       +- Exchange hashpartitioning(institution_id#78, salt#90, 64), ENSURE_REQUIREMENTS, [plan_id=366]
+                                          +- *(2) Generate explode(org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f1dd012b), [institution_id#78], false, [salt#90]
+                                             +- *(2) Filter isnotnull(institution_id#78)
+                                                +- *(2) ColumnarToRow
+                                                   +- BatchScan lake.rfull261202114508_s.institutions[institution_id#78] lake.rfull261202114508_s.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[], functions=[count(1), sum(cast(affiliations#74L as decimal(38,0))), sum(cast(xxhash64(institution_id#78, affiliations#74L, last_work#75, 42) as decimal(38,0)))], output=[rows#103L, total#105, hash_sum#107])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=304]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(affiliations#74L as decimal(38,0))), partial_sum(cast(xxhash64(institution_id#78, affiliations#74L, last_work#75, 42) as decimal(38,0)))], output=[count#122L, sum#123, isEmpty#124, sum#125, isEmpty#126])
+         +- SortAggregate(key=[institution_id#78], functions=[count(1), max(work_id#76)], output=[institution_id#78, affiliations#74L, last_work#75])
+            +- Sort [institution_id#78 ASC NULLS FIRST], false, 0
+               +- Exchange hashpartitioning(institution_id#78, 64), ENSURE_REQUIREMENTS, [plan_id=299]
+                  +- SortAggregate(key=[institution_id#78], functions=[partial_count(1), partial_max(work_id#76)], output=[institution_id#78, count#129L, max#130])
+                     +- Project [work_id#76, institution_id#78]
+                        +- SortMergeJoin [institution_id#77, salt#73], [institution_id#78, salt#90], Inner
+                           :- Sort [institution_id#77 ASC NULLS FIRST, salt#73 ASC NULLS FIRST], false, 0
+                           :  +- Exchange hashpartitioning(institution_id#77, salt#73, 64), ENSURE_REQUIREMENTS, [plan_id=291]
+                           :     +- Project [institution_id#77, work_id#76, cast(pmod(xxhash64(work_id#76, 42), 16) as int) AS salt#73]
+                           :        +- Filter (isnotnull(institution_id#77) AND isnotnull(cast(pmod(xxhash64(work_id#76, 42), 16) as int)))
+                           :           +- BatchScan lake.rfull261202114508_s.work_institutions[work_id#76, institution_id#77] lake.rfull261202114508_s.work_institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                           +- Sort [institution_id#78 ASC NULLS FIRST, salt#90 ASC NULLS FIRST], false, 0
+                              +- Exchange hashpartitioning(institution_id#78, salt#90, 64), ENSURE_REQUIREMENTS, [plan_id=292]
+                                 +- Generate explode(org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f1dd012b), [institution_id#78], false, [salt#90]
+                                    +- Filter isnotnull(institution_id#78)
+                                       +- BatchScan lake.rfull261202114508_s.institutions[institution_id#78] lake.rfull261202114508_s.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+

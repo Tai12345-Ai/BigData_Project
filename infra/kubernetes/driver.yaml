@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+    - name: spark-kubernetes-driver
+      volumeMounts:
+        - {name: project, mountPath: /opt/openalex-payload, readOnly: true}
+  volumes:
+    - name: project
+      configMap:
+        name: openalex-payload-@RUN@
+        items:
+          - {key: "__init__.py", path: "openalex_lake/__init__.py"}
+          - {key: "snapshot.py", path: "openalex_lake/snapshot.py"}
+          - {key: "profile.py", path: "openalex_lake/profile.py"}
+          - {key: "spark_pipeline.py", path: "openalex_lake/spark_pipeline.py"}
+          - {key: "launch.py", path: "launch.py"}
+          - {key: "topic_country_join.sql", path: "topic_country_join.sql"}
+          - {key: "selection.json", path: "selection.json"}

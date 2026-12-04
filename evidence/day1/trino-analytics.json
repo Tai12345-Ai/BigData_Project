@@ -1,0 +1,31 @@
+{
+  "scope": "Trino 484 queries on the Kubernetes pilot Silver tables",
+  "schema": "pilot_day1b",
+  "queries": {
+    "topic_year": {
+      "groups": 2203,
+      "measure": "works",
+      "sum": 4680
+    },
+    "citation_bins": {
+      "groups": 165,
+      "measure": "works",
+      "sum": 4680
+    },
+    "institution_year": {
+      "groups": 100,
+      "measure": "works",
+      "sum": 142
+    },
+    "country_collaboration": {
+      "groups": 1,
+      "measure": "shared_works",
+      "sum": 1
+    },
+    "emerging_topics": {
+      "groups": 0,
+      "measure": "recent_works",
+      "sum": 0
+    }
+  }
+}

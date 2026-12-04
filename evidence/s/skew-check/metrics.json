@@ -1,0 +1,174 @@
+{
+  "results": [
+    {
+      "case": "skew-off",
+      "repeat": 1,
+      "group": "openalex-skew-off-1",
+      "seconds": 13.378757611000083,
+      "signature": {
+        "rows": 55561,
+        "total": "2545635",
+        "hash_sum": "1823319953789004636371"
+      },
+      "settings": {
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.adaptive.skewJoin.enabled": "false",
+        "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+        "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1",
+        "spark.sql.autoBroadcastJoinThreshold": "-1",
+        "spark.sql.adaptive.coalescePartitions.enabled": "false",
+        "spark.sql.adaptive.localShuffleReader.enabled": "false",
+        "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "2097152",
+        "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "3",
+        "spark.sql.adaptive.advisoryPartitionSizeInBytes": "1048576"
+      },
+      "operators": {
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 1,
+        "isSkew=true": 0,
+        "AQEShuffleRead skewed": 0,
+        "Exchange": 3
+      },
+      "tasks": {
+        "event_log": "spark-events.jsonl",
+        "sql_execution_id": 0,
+        "sql_start_ms": 1796387085096,
+        "sql_end_ms": 1796387095960,
+        "sql_elapsed_seconds": 10.864,
+        "jobs": 4,
+        "executed_stage_attempts": 4,
+        "executor_ids": [
+          "1",
+          "2"
+        ],
+        "successful_tasks": 69,
+        "unsuccessful_task_attempts": 0,
+        "successful_task_median_ms": 71,
+        "successful_task_p95_ms": 935,
+        "successful_task_max_ms": 5548,
+        "input_bytes": 17551601,
+        "shuffle_read_bytes": 41857201,
+        "shuffle_write_bytes": 41857201,
+        "disk_spill_bytes": 0,
+        "memory_spill_bytes": 0,
+        "executor_cpu_ns": 13051927338,
+        "max_task_peak_execution_memory_bytes": 117506048
+      }
+    },
+    {
+      "case": "skew-salt",
+      "repeat": 1,
+      "group": "openalex-skew-salt-1",
+      "seconds": 7.497526051000023,
+      "signature": {
+        "rows": 55561,
+        "total": "2545635",
+        "hash_sum": "1823319953789004636371"
+      },
+      "settings": {
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.adaptive.skewJoin.enabled": "false",
+        "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+        "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1",
+        "spark.sql.autoBroadcastJoinThreshold": "-1",
+        "spark.sql.adaptive.coalescePartitions.enabled": "false",
+        "spark.sql.adaptive.localShuffleReader.enabled": "false",
+        "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "2097152",
+        "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "3",
+        "spark.sql.adaptive.advisoryPartitionSizeInBytes": "1048576"
+      },
+      "operators": {
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 1,
+        "isSkew=true": 0,
+        "AQEShuffleRead skewed": 0,
+        "Exchange": 4
+      },
+      "tasks": {
+        "event_log": "spark-events.jsonl",
+        "sql_execution_id": 1,
+        "sql_start_ms": 1796387097428,
+        "sql_end_ms": 1796387103697,
+        "sql_elapsed_seconds": 6.269,
+        "jobs": 5,
+        "executed_stage_attempts": 5,
+        "executor_ids": [
+          "1",
+          "2"
+        ],
+        "successful_tasks": 133,
+        "unsuccessful_task_attempts": 0,
+        "successful_task_median_ms": 64,
+        "successful_task_p95_ms": 170,
+        "successful_task_max_ms": 1024,
+        "input_bytes": 17551601,
+        "shuffle_read_bytes": 87849726,
+        "shuffle_write_bytes": 87849726,
+        "disk_spill_bytes": 0,
+        "memory_spill_bytes": 0,
+        "executor_cpu_ns": 8583641112,
+        "max_task_peak_execution_memory_bytes": 38797312
+      }
+    },
+    {
+      "case": "skew-on",
+      "repeat": 1,
+      "group": "openalex-skew-on-1",
+      "seconds": 3.3563865629998872,
+      "signature": {
+        "rows": 55561,
+        "total": "2545635",
+        "hash_sum": "1823319953789004636371"
+      },
+      "settings": {
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.adaptive.skewJoin.enabled": "true",
+        "spark.sql.adaptive.forceOptimizeSkewedJoin": "true",
+        "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1",
+        "spark.sql.autoBroadcastJoinThreshold": "-1",
+        "spark.sql.adaptive.coalescePartitions.enabled": "false",
+        "spark.sql.adaptive.localShuffleReader.enabled": "false",
+        "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "2097152",
+        "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "3",
+        "spark.sql.adaptive.advisoryPartitionSizeInBytes": "1048576"
+      },
+      "operators": {
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 1,
+        "isSkew=true": 0,
+        "AQEShuffleRead skewed": 1,
+        "Exchange": 4
+      },
+      "tasks": {
+        "event_log": "spark-events.jsonl",
+        "sql_execution_id": 2,
+        "sql_start_ms": 1796387104030,
+        "sql_end_ms": 1796387107125,
+        "sql_elapsed_seconds": 3.095,
+        "jobs": 5,
+        "executed_stage_attempts": 5,
+        "executor_ids": [
+          "1",
+          "2"
+        ],
+        "successful_tasks": 134,
+        "unsuccessful_task_attempts": 0,
+        "successful_task_median_ms": 32.5,
+        "successful_task_p95_ms": 84,
+        "successful_task_max_ms": 672,
+        "input_bytes": 17551601,
+        "shuffle_read_bytes": 43274926,
+        "shuffle_write_bytes": 43252810,
+        "disk_spill_bytes": 0,
+        "memory_spill_bytes": 0,
+        "executor_cpu_ns": 4034870405,
+        "max_task_peak_execution_memory_bytes": 67174400
+      }
+    }
+  ],
+  "spark_version": "3.5.9",
+  "application_id": "spark-80e892f904764221bd6fb05a833ca441",
+  "profile": "s",
+  "namespace": "lake.rfull261202114508_s",
+  "executors": 2
+}

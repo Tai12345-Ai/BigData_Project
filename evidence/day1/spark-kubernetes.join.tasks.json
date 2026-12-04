@@ -1,0 +1,21 @@
+{
+  "event_log": "spark-df0246b0acc94639bf9e741f126e46ee",
+  "sql_execution_id": 23,
+  "sql_elapsed_seconds": 2.024,
+  "jobs": 6,
+  "executed_stage_attempts": 6,
+  "executor_ids": [
+    "1",
+    "2"
+  ],
+  "successful_tasks": 19,
+  "unsuccessful_task_attempts": 0,
+  "successful_task_median_ms": 75,
+  "successful_task_p95_ms": 439,
+  "shuffle_read_bytes": 6960,
+  "shuffle_write_bytes": 6960,
+  "disk_spill_bytes": 0,
+  "memory_spill_bytes": 0,
+  "executor_cpu_ns": 896703000,
+  "max_task_peak_execution_memory_bytes": 59248640
+}

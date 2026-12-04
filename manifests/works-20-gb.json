@@ -1,0 +1,905 @@
+{
+  "version": 1,
+  "source_manifest": "https://openalex.s3.amazonaws.com/data/jsonl/manifest.json",
+  "release": "2026-10-14",
+  "upstream_sha256": "2b3d611b3ec93912b7b655ee139310936048a689c0f3508052a73af03a6c453f",
+  "profile": "benchmark",
+  "seed": "bdsp-project-4-v1",
+  "works_budget_bytes": 20000000000,
+  "shards": [
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-02/part_0006.gz",
+      "compressed_bytes": 473778053,
+      "records": 220539,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-21/part_0080.gz",
+      "compressed_bytes": 539059972,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-01-08/part_0000.gz",
+      "compressed_bytes": 10271945,
+      "records": 12570,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0010.gz",
+      "compressed_bytes": 232691252,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-08/part_0000.gz",
+      "compressed_bytes": 664969932,
+      "records": 347083,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0007.gz",
+      "compressed_bytes": 139513715,
+      "records": 287881,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-03-05/part_0000.gz",
+      "compressed_bytes": 14088007,
+      "records": 18404,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0034.gz",
+      "compressed_bytes": 231788587,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0095.gz",
+      "compressed_bytes": 139990265,
+      "records": 288534,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-01/part_0011.gz",
+      "compressed_bytes": 582059949,
+      "records": 297027,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-05-21/part_0002.gz",
+      "compressed_bytes": 754222622,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-24/part_0005.gz",
+      "compressed_bytes": 41251706,
+      "records": 23938,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-01-28/part_0000.gz",
+      "compressed_bytes": 3093978,
+      "records": 4370,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-10-29/part_0000.gz",
+      "compressed_bytes": 1927,
+      "records": 2,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-11-06/part_0072.gz",
+      "compressed_bytes": 367762524,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0129.gz",
+      "compressed_bytes": 503302236,
+      "records": 304200,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-28/part_0004.gz",
+      "compressed_bytes": 294988837,
+      "records": 204814,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-01-02/part_0000.gz",
+      "compressed_bytes": 828819,
+      "records": 1210,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-24/part_0006.gz",
+      "compressed_bytes": 681967993,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-21/part_0006.gz",
+      "compressed_bytes": 737157158,
+      "records": 392594,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-04-25/part_0000.gz",
+      "compressed_bytes": 3237273,
+      "records": 4182,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-16/part_0001.gz",
+      "compressed_bytes": 541071821,
+      "records": 327208,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-07-05/part_0000.gz",
+      "compressed_bytes": 2526793,
+      "records": 2340,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-11/part_0008.gz",
+      "compressed_bytes": 315642640,
+      "records": 225957,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-03/part_0003.gz",
+      "compressed_bytes": 178889936,
+      "records": 188405,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-14/part_0105.gz",
+      "compressed_bytes": 659031044,
+      "records": 315593,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-25/part_0006.gz",
+      "compressed_bytes": 491725827,
+      "records": 333783,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-21/part_0082.gz",
+      "compressed_bytes": 542993594,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0001.gz",
+      "compressed_bytes": 504036705,
+      "records": 304988,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-07-01/part_0023.gz",
+      "compressed_bytes": 79815829,
+      "records": 189894,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-02/part_0011.gz",
+      "compressed_bytes": 207585806,
+      "records": 262993,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-07-27/part_0000.gz",
+      "compressed_bytes": 135680,
+      "records": 94,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-02/part_0018.gz",
+      "compressed_bytes": 198093281,
+      "records": 262016,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0082.gz",
+      "compressed_bytes": 502947204,
+      "records": 304788,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-05-18/part_0000.gz",
+      "compressed_bytes": 686685,
+      "records": 932,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-10/part_0096.gz",
+      "compressed_bytes": 95038131,
+      "records": 81959,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-29/part_0001.gz",
+      "compressed_bytes": 700729577,
+      "records": 358656,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-26/part_0012.gz",
+      "compressed_bytes": 632148489,
+      "records": 295879,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0003.gz",
+      "compressed_bytes": 143966636,
+      "records": 288517,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-12-10/part_0000.gz",
+      "compressed_bytes": 2969070,
+      "records": 3451,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-11-06/part_0030.gz",
+      "compressed_bytes": 366460084,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-05-21/part_0000.gz",
+      "compressed_bytes": 754615944,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-29/part_0040.gz",
+      "compressed_bytes": 701484520,
+      "records": 359500,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-02-27/part_0000.gz",
+      "compressed_bytes": 6109454,
+      "records": 27148,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-29/part_0006.gz",
+      "compressed_bytes": 693414510,
+      "records": 357888,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-02-10/part_0000.gz",
+      "compressed_bytes": 343573912,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-11-06/part_0010.gz",
+      "compressed_bytes": 366527134,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0091.gz",
+      "compressed_bytes": 526671061,
+      "records": 304793,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-14/part_0011.gz",
+      "compressed_bytes": 662262920,
+      "records": 315675,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-03-28/part_0000.gz",
+      "compressed_bytes": 2740136,
+      "records": 3140,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-09/part_0005.gz",
+      "compressed_bytes": 136967926,
+      "records": 91935,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-26/part_0001.gz",
+      "compressed_bytes": 389150070,
+      "records": 364526,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-02/part_0017.gz",
+      "compressed_bytes": 197241781,
+      "records": 261202,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-22/part_0024.gz",
+      "compressed_bytes": 523816428,
+      "records": 290780,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-10/part_0040.gz",
+      "compressed_bytes": 458971607,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-27/part_0024.gz",
+      "compressed_bytes": 578601647,
+      "records": 265220,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0074.gz",
+      "compressed_bytes": 230901164,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-06-06/part_0000.gz",
+      "compressed_bytes": 5304514,
+      "records": 4706,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-09/part_0016.gz",
+      "compressed_bytes": 616621517,
+      "records": 400000,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-03-20/part_0001.gz",
+      "compressed_bytes": 100784495,
+      "records": 116719,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-02-06/part_0000.gz",
+      "compressed_bytes": 600057,
+      "records": 4124,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-02-09/part_0000.gz",
+      "compressed_bytes": 593,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-02-22/part_0000.gz",
+      "compressed_bytes": 606,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-02-26/part_0000.gz",
+      "compressed_bytes": 4825,
+      "records": 26,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-03-08/part_0000.gz",
+      "compressed_bytes": 1888,
+      "records": 10,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-03-14/part_0000.gz",
+      "compressed_bytes": 3517,
+      "records": 18,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-03-18/part_0000.gz",
+      "compressed_bytes": 583,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-03-19/part_0000.gz",
+      "compressed_bytes": 622,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-03-28/part_0000.gz",
+      "compressed_bytes": 601,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-04-02/part_0000.gz",
+      "compressed_bytes": 15959,
+      "records": 136,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-04-14/part_0000.gz",
+      "compressed_bytes": 607,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-04-16/part_0000.gz",
+      "compressed_bytes": 20026,
+      "records": 183,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-05-05/part_0000.gz",
+      "compressed_bytes": 590,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-05-14/part_0000.gz",
+      "compressed_bytes": 20448,
+      "records": 157,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-06-04/part_0000.gz",
+      "compressed_bytes": 8216,
+      "records": 55,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-06-17/part_0000.gz",
+      "compressed_bytes": 608,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-06-25/part_0000.gz",
+      "compressed_bytes": 61282,
+      "records": 451,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-10/part_0000.gz",
+      "compressed_bytes": 2299,
+      "records": 10,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-16/part_0000.gz",
+      "compressed_bytes": 18768,
+      "records": 135,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-18/part_0000.gz",
+      "compressed_bytes": 867,
+      "records": 2,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-20/part_0000.gz",
+      "compressed_bytes": 626,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-22/part_0000.gz",
+      "compressed_bytes": 105332,
+      "records": 776,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-30/part_0000.gz",
+      "compressed_bytes": 2686,
+      "records": 13,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-31/part_0000.gz",
+      "compressed_bytes": 1810,
+      "records": 9,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-01/part_0000.gz",
+      "compressed_bytes": 592,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-02/part_0000.gz",
+      "compressed_bytes": 797,
+      "records": 2,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-03/part_0000.gz",
+      "compressed_bytes": 630,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-04/part_0000.gz",
+      "compressed_bytes": 627,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-05/part_0000.gz",
+      "compressed_bytes": 19960,
+      "records": 162,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-06/part_0000.gz",
+      "compressed_bytes": 791,
+      "records": 2,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-07/part_0000.gz",
+      "compressed_bytes": 786,
+      "records": 2,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-08/part_0000.gz",
+      "compressed_bytes": 811,
+      "records": 2,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-09/part_0000.gz",
+      "compressed_bytes": 1019,
+      "records": 3,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-12/part_0000.gz",
+      "compressed_bytes": 629,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-13/part_0000.gz",
+      "compressed_bytes": 1194,
+      "records": 2,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-14/part_0000.gz",
+      "compressed_bytes": 2932,
+      "records": 15,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-15/part_0000.gz",
+      "compressed_bytes": 630,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-18/part_0000.gz",
+      "compressed_bytes": 1217,
+      "records": 5,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-19/part_0000.gz",
+      "compressed_bytes": 1726,
+      "records": 6,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-20/part_0000.gz",
+      "compressed_bytes": 2516,
+      "records": 13,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-22/part_0000.gz",
+      "compressed_bytes": 3152,
+      "records": 17,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-23/part_0000.gz",
+      "compressed_bytes": 896,
+      "records": 3,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-24/part_0000.gz",
+      "compressed_bytes": 2475,
+      "records": 12,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-25/part_0000.gz",
+      "compressed_bytes": 1043,
+      "records": 4,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-26/part_0000.gz",
+      "compressed_bytes": 2191,
+      "records": 11,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-28/part_0000.gz",
+      "compressed_bytes": 18578,
+      "records": 159,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-31/part_0000.gz",
+      "compressed_bytes": 4849,
+      "records": 30,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-01/part_0000.gz",
+      "compressed_bytes": 1761,
+      "records": 8,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-04/part_0000.gz",
+      "compressed_bytes": 1743,
+      "records": 8,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-07/part_0000.gz",
+      "compressed_bytes": 2550,
+      "records": 13,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-08/part_0000.gz",
+      "compressed_bytes": 2096,
+      "records": 10,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-09/part_0000.gz",
+      "compressed_bytes": 1440,
+      "records": 5,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-10/part_0000.gz",
+      "compressed_bytes": 589,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-11/part_0000.gz",
+      "compressed_bytes": 1470,
+      "records": 7,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-13/part_0000.gz",
+      "compressed_bytes": 2428,
+      "records": 13,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-14/part_0000.gz",
+      "compressed_bytes": 610,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-17/part_0000.gz",
+      "compressed_bytes": 1004,
+      "records": 3,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-18/part_0000.gz",
+      "compressed_bytes": 1352,
+      "records": 5,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-20/part_0000.gz",
+      "compressed_bytes": 19044,
+      "records": 94,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-21/part_0000.gz",
+      "compressed_bytes": 632,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-22/part_0000.gz",
+      "compressed_bytes": 2088,
+      "records": 9,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-23/part_0000.gz",
+      "compressed_bytes": 258014,
+      "records": 1913,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-24/part_0000.gz",
+      "compressed_bytes": 91352,
+      "records": 662,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-25/part_0000.gz",
+      "compressed_bytes": 645,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-26/part_0000.gz",
+      "compressed_bytes": 2199,
+      "records": 10,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-27/part_0000.gz",
+      "compressed_bytes": 852,
+      "records": 2,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-28/part_0000.gz",
+      "compressed_bytes": 862717,
+      "records": 6033,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-29/part_0000.gz",
+      "compressed_bytes": 1614,
+      "records": 7,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-30/part_0000.gz",
+      "compressed_bytes": 1253,
+      "records": 5,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-01/part_0000.gz",
+      "compressed_bytes": 3750,
+      "records": 21,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-02/part_0000.gz",
+      "compressed_bytes": 8918,
+      "records": 47,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-03/part_0000.gz",
+      "compressed_bytes": 2427,
+      "records": 11,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-04/part_0000.gz",
+      "compressed_bytes": 3124,
+      "records": 17,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-05/part_0000.gz",
+      "compressed_bytes": 2333,
+      "records": 11,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-06/part_0000.gz",
+      "compressed_bytes": 13995968,
+      "records": 19153,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-07/part_0000.gz",
+      "compressed_bytes": 919791,
+      "records": 831,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-08/part_0000.gz",
+      "compressed_bytes": 2420272,
+      "records": 3131,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-09/part_0000.gz",
+      "compressed_bytes": 8879276,
+      "records": 7753,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-10/part_0000.gz",
+      "compressed_bytes": 3021975,
+      "records": 2598,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-11/part_0000.gz",
+      "compressed_bytes": 1991911,
+      "records": 1459,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-12/part_0000.gz",
+      "compressed_bytes": 1242055,
+      "records": 910,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-13/part_0000.gz",
+      "compressed_bytes": 61727637,
+      "records": 38529,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-14/part_0000.gz",
+      "compressed_bytes": 104021633,
+      "records": 53604,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/topics/updated_date=2026-10-05/part_0000.gz",
+      "compressed_bytes": 132335,
+      "records": 103,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/topics/updated_date=2026-10-08/part_0000.gz",
+      "compressed_bytes": 6816,
+      "records": 2,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/topics/updated_date=2026-10-09/part_0000.gz",
+      "compressed_bytes": 8656,
+      "records": 5,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/topics/updated_date=2026-10-10/part_0000.gz",
+      "compressed_bytes": 702,
+      "records": 1,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/topics/updated_date=2026-10-13/part_0000.gz",
+      "compressed_bytes": 36083,
+      "records": 30,
+      "sha256": null
+    },
+    {
+      "key": "data/jsonl/topics/updated_date=2026-10-14/part_0000.gz",
+      "compressed_bytes": 6946133,
+      "records": 4375,
+      "sha256": null
+    }
+  ]
+}

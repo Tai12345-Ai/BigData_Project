@@ -1,0 +1,20 @@
+{
+  "event_log": "local-1796187858194",
+  "sql_execution_id": 23,
+  "sql_elapsed_seconds": 0.99,
+  "jobs": 6,
+  "executed_stage_attempts": 6,
+  "executor_ids": [
+    "driver"
+  ],
+  "successful_tasks": 19,
+  "unsuccessful_task_attempts": 0,
+  "successful_task_median_ms": 20,
+  "successful_task_p95_ms": 138,
+  "shuffle_read_bytes": 6960,
+  "shuffle_write_bytes": 6960,
+  "disk_spill_bytes": 0,
+  "memory_spill_bytes": 0,
+  "executor_cpu_ns": 373614900,
+  "max_task_peak_execution_memory_bytes": 109580240
+}

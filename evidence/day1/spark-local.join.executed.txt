@@ -1,0 +1,793 @@
+== Physical Plan ==
+AdaptiveSparkPlan (109)
++- == Final Plan ==
+   * HashAggregate (89)
+   +- AQEShuffleRead (88)
+      +- ShuffleQueryStage (87), Statistics(sizeInBytes=5.5 KiB, rowCount=100)
+         +- Exchange (86)
+            +- * HashAggregate (85)
+               +- * HashAggregate (84)
+                  +- AQEShuffleRead (83)
+                     +- ShuffleQueryStage (82), Statistics(sizeInBytes=8.0 KiB, rowCount=114)
+                        +- Exchange (81)
+                           +- * HashAggregate (80)
+                              +- * Project (79)
+                                 +- * BroadcastHashJoin Inner BuildRight (78)
+                                    :- * Project (63)
+                                    :  +- * BroadcastHashJoin Inner BuildRight (62)
+                                    :     :- * Project (47)
+                                    :     :  +- * BroadcastHashJoin Inner BuildRight (46)
+                                    :     :     :- * Filter (12)
+                                    :     :     :  +- TableCacheQueryStage (11), Statistics(sizeInBytes=262.5 KiB, rowCount=4.72E+3)
+                                    :     :     :     +- InMemoryTableScan (1)
+                                    :     :     :           +- InMemoryRelation (2)
+                                    :     :     :                 +- AdaptiveSparkPlan (10)
+                                                                  +- == Final Plan ==
+                                                                     * Project (8)
+                                                                     +- TableCacheQueryStage (7), Statistics(sizeInBytes=2.2 MiB, rowCount=4.72E+3)
+                                                                        +- InMemoryTableScan (3)
+                                                                              +- InMemoryRelation (4)
+                                                                                    +- * Project (6)
+                                                                                       +- Scan json  (5)
+                                                                  +- == Initial Plan ==
+                                                                     Project (9)
+                                                                     +- InMemoryTableScan (3)
+                                                                           +- InMemoryRelation (4)
+                                                                                 +- * Project (6)
+                                                                                    +- Scan json  (5)
+                                    :     :     +- BroadcastQueryStage (45), Statistics(sizeInBytes=32.0 MiB, rowCount=142)
+                                    :     :        +- BroadcastExchange (44)
+                                    :     :           +- * Filter (43)
+                                    :     :              +- TableCacheQueryStage (42), Statistics(sizeInBytes=3.9 KiB, rowCount=142)
+                                    :     :                 +- InMemoryTableScan (13)
+                                    :     :                       +- InMemoryRelation (14)
+                                    :     :                             +- AdaptiveSparkPlan (41)
+                                                                        +- == Final Plan ==
+                                                                           * HashAggregate (29)
+                                                                           +- ShuffleQueryStage (28), Statistics(sizeInBytes=7.7 KiB, rowCount=142)
+                                                                              +- Exchange (27)
+                                                                                 +- * HashAggregate (26)
+                                                                                    +- * Project (25)
+                                                                                       +- * Filter (24)
+                                                                                          +- * Generate (23)
+                                                                                             +- * Project (22)
+                                                                                                +- * Filter (21)
+                                                                                                   +- * Generate (20)
+                                                                                                      +- * Project (19)
+                                                                                                         +- * Filter (18)
+                                                                                                            +- TableCacheQueryStage (17), Statistics(sizeInBytes=2.2 MiB, rowCount=4.72E+3)
+                                                                                                               +- InMemoryTableScan (15)
+                                                                                                                     +- InMemoryRelation (16)
+                                                                                                                           +- * Project (6)
+                                                                                                                              +- Scan json  (5)
+                                                                        +- == Initial Plan ==
+                                                                           HashAggregate (40)
+                                                                           +- Exchange (39)
+                                                                              +- HashAggregate (38)
+                                                                                 +- Project (37)
+                                                                                    +- Filter (36)
+                                                                                       +- Generate (35)
+                                                                                          +- Project (34)
+                                                                                             +- Filter (33)
+                                                                                                +- Generate (32)
+                                                                                                   +- Project (31)
+                                                                                                      +- Filter (30)
+                                                                                                         +- InMemoryTableScan (15)
+                                                                                                               +- InMemoryRelation (16)
+                                                                                                                     +- * Project (6)
+                                                                                                                        +- Scan json  (5)
+                                    :     +- BroadcastQueryStage (61), Statistics(sizeInBytes=40.0 MiB, rowCount=1.37E+5)
+                                    :        +- BroadcastExchange (60)
+                                    :           +- * Filter (59)
+                                    :              +- TableCacheQueryStage (58), Statistics(sizeInBytes=9.5 MiB, rowCount=1.43E+5)
+                                    :                 +- InMemoryTableScan (48)
+                                    :                       +- InMemoryRelation (49)
+                                    :                             +- AdaptiveSparkPlan (57)
+                                                                  +- == Final Plan ==
+                                                                     * Project (55)
+                                                                     +- TableCacheQueryStage (54), Statistics(sizeInBytes=28.3 MiB, rowCount=1.43E+5)
+                                                                        +- InMemoryTableScan (50)
+                                                                              +- InMemoryRelation (51)
+                                                                                    +- * Project (53)
+                                                                                       +- Scan json  (52)
+                                                                  +- == Initial Plan ==
+                                                                     Project (56)
+                                                                     +- InMemoryTableScan (50)
+                                                                           +- InMemoryRelation (51)
+                                                                                 +- * Project (53)
+                                                                                    +- Scan json  (52)
+                                    +- BroadcastQueryStage (77), Statistics(sizeInBytes=32.2 MiB, rowCount=4.52E+3)
+                                       +- BroadcastExchange (76)
+                                          +- * Filter (75)
+                                             +- TableCacheQueryStage (74), Statistics(sizeInBytes=692.7 KiB, rowCount=4.52E+3)
+                                                +- InMemoryTableScan (64)
+                                                      +- InMemoryRelation (65)
+                                                            +- AdaptiveSparkPlan (73)
+                                                            +- == Final Plan ==
+                                                               * Project (71)
+                                                               +- TableCacheQueryStage (70), Statistics(sizeInBytes=1521.8 KiB, rowCount=4.52E+3)
+                                                                  +- InMemoryTableScan (66)
+                                                                        +- InMemoryRelation (67)
+                                                                              +- * Project (69)
+                                                                                 +- Scan json  (68)
+                                                            +- == Initial Plan ==
+                                                               Project (72)
+                                                               +- InMemoryTableScan (66)
+                                                                     +- InMemoryRelation (67)
+                                                                           +- * Project (69)
+                                                                              +- Scan json  (68)
++- == Initial Plan ==
+   HashAggregate (108)
+   +- Exchange (107)
+      +- HashAggregate (106)
+         +- HashAggregate (105)
+            +- Exchange (104)
+               +- HashAggregate (103)
+                  +- Project (102)
+                     +- BroadcastHashJoin Inner BuildRight (101)
+                        :- Project (98)
+                        :  +- BroadcastHashJoin Inner BuildRight (97)
+                        :     :- Project (94)
+                        :     :  +- BroadcastHashJoin Inner BuildRight (93)
+                        :     :     :- Filter (90)
+                        :     :     :  +- InMemoryTableScan (1)
+                        :     :     :        +- InMemoryRelation (2)
+                        :     :     :              +- AdaptiveSparkPlan (10)
+                                                   +- == Final Plan ==
+                                                      * Project (8)
+                                                      +- TableCacheQueryStage (7), Statistics(sizeInBytes=2.2 MiB, rowCount=4.72E+3)
+                                                         +- InMemoryTableScan (3)
+                                                               +- InMemoryRelation (4)
+                                                                     +- * Project (6)
+                                                                        +- Scan json  (5)
+                                                   +- == Initial Plan ==
+                                                      Project (9)
+                                                      +- InMemoryTableScan (3)
+                                                            +- InMemoryRelation (4)
+                                                                  +- * Project (6)
+                                                                     +- Scan json  (5)
+                        :     :     +- BroadcastExchange (92)
+                        :     :        +- Filter (91)
+                        :     :           +- InMemoryTableScan (13)
+                        :     :                 +- InMemoryRelation (14)
+                        :     :                       +- AdaptiveSparkPlan (41)
+                                                      +- == Final Plan ==
+                                                         * HashAggregate (29)
+                                                         +- ShuffleQueryStage (28), Statistics(sizeInBytes=7.7 KiB, rowCount=142)
+                                                            +- Exchange (27)
+                                                               +- * HashAggregate (26)
+                                                                  +- * Project (25)
+                                                                     +- * Filter (24)
+                                                                        +- * Generate (23)
+                                                                           +- * Project (22)
+                                                                              +- * Filter (21)
+                                                                                 +- * Generate (20)
+                                                                                    +- * Project (19)
+                                                                                       +- * Filter (18)
+                                                                                          +- TableCacheQueryStage (17), Statistics(sizeInBytes=2.2 MiB, rowCount=4.72E+3)
+                                                                                             +- InMemoryTableScan (15)
+                                                                                                   +- InMemoryRelation (16)
+                                                                                                         +- * Project (6)
+                                                                                                            +- Scan json  (5)
+                                                      +- == Initial Plan ==
+                                                         HashAggregate (40)
+                                                         +- Exchange (39)
+                                                            +- HashAggregate (38)
+                                                               +- Project (37)
+                                                                  +- Filter (36)
+                                                                     +- Generate (35)
+                                                                        +- Project (34)
+                                                                           +- Filter (33)
+                                                                              +- Generate (32)
+                                                                                 +- Project (31)
+                                                                                    +- Filter (30)
+                                                                                       +- InMemoryTableScan (15)
+                                                                                             +- InMemoryRelation (16)
+                                                                                                   +- * Project (6)
+                                                                                                      +- Scan json  (5)
+                        :     +- BroadcastExchange (96)
+                        :        +- Filter (95)
+                        :           +- InMemoryTableScan (48)
+                        :                 +- InMemoryRelation (49)
+                        :                       +- AdaptiveSparkPlan (57)
+                                                +- == Final Plan ==
+                                                   * Project (55)
+                                                   +- TableCacheQueryStage (54), Statistics(sizeInBytes=28.3 MiB, rowCount=1.43E+5)
+                                                      +- InMemoryTableScan (50)
+                                                            +- InMemoryRelation (51)
+                                                                  +- * Project (53)
+                                                                     +- Scan json  (52)
+                                                +- == Initial Plan ==
+                                                   Project (56)
+                                                   +- InMemoryTableScan (50)
+                                                         +- InMemoryRelation (51)
+                                                               +- * Project (53)
+                                                                  +- Scan json  (52)
+                        +- BroadcastExchange (100)
+                           +- Filter (99)
+                              +- InMemoryTableScan (64)
+                                    +- InMemoryRelation (65)
+                                          +- AdaptiveSparkPlan (73)
+                                          +- == Final Plan ==
+                                             * Project (71)
+                                             +- TableCacheQueryStage (70), Statistics(sizeInBytes=1521.8 KiB, rowCount=4.52E+3)
+                                                +- InMemoryTableScan (66)
+                                                      +- InMemoryRelation (67)
+                                                            +- * Project (69)
+                                                               +- Scan json  (68)
+                                          +- == Initial Plan ==
+                                             Project (72)
+                                             +- InMemoryTableScan (66)
+                                                   +- InMemoryRelation (67)
+                                                         +- * Project (69)
+                                                            +- Scan json  (68)
+
+
+(1) InMemoryTableScan
+Output [3]: [work_id#732, publication_year#733, primary_topic_id#735]
+Arguments: [work_id#732, publication_year#733, primary_topic_id#735], [isnotnull(publication_year#733), isnotnull(work_id#732), isnotnull(primary_topic_id#735)]
+
+(2) InMemoryRelation
+Arguments: [work_id#732, publication_year#733, work_type#734, primary_topic_id#735, cited_by_count#736L, is_oa#737, oa_status#738], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@455092c9,StorageLevel(disk, 1 replicas),AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(1) Project [CASE WHEN StartsWith(regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), W) THEN regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS work_id#732, CASE WHEN (publication_year#1 > 0) THEN publication_year#1 END AS publication_year#733, type#2 AS work_type#734, CASE WHEN StartsWith(regexp_extract(primary_topic#4.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), T) THEN regexp_extract(primary_topic#4.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS primary_topic_id#735, CASE WHEN (cited_by_count#3L >= 0) THEN cited_by_count#3L END AS cited_by_count#736L, open_access#6.is_oa AS is_oa#737, open_access#6.oa_status AS oa_status#738]
+   +- TableCacheQueryStage 0
+      +- InMemoryTableScan [cited_by_count#3L, id#0, open_access#6, primary_topic#4, publication_year#1, type#2]
+            +- InMemoryRelation [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, _source_file#16], StorageLevel(disk, 1 replicas)
+                  +- *(1) Project [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, input_file_name() AS _source_file#16]
+                     +- FileScan json [id#0,publication_year#1,type#2,cited_by_count#3L,primary_topic#4,topics#5,open_access#6,authorships#7] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(4 paths)[file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/works/upd..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,publication_year:int,type:string,cited_by_count:bigint,primary_topic:struct<id:s...
++- == Initial Plan ==
+   Project [CASE WHEN StartsWith(regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), W) THEN regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS work_id#732, CASE WHEN (publication_year#1 > 0) THEN publication_year#1 END AS publication_year#733, type#2 AS work_type#734, CASE WHEN StartsWith(regexp_extract(primary_topic#4.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), T) THEN regexp_extract(primary_topic#4.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS primary_topic_id#735, CASE WHEN (cited_by_count#3L >= 0) THEN cited_by_count#3L END AS cited_by_count#736L, open_access#6.is_oa AS is_oa#737, open_access#6.oa_status AS oa_status#738]
+   +- InMemoryTableScan [cited_by_count#3L, id#0, open_access#6, primary_topic#4, publication_year#1, type#2]
+         +- InMemoryRelation [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, _source_file#16], StorageLevel(disk, 1 replicas)
+               +- *(1) Project [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, input_file_name() AS _source_file#16]
+                  +- FileScan json [id#0,publication_year#1,type#2,cited_by_count#3L,primary_topic#4,topics#5,open_access#6,authorships#7] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(4 paths)[file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/works/upd..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,publication_year:int,type:string,cited_by_count:bigint,primary_topic:struct<id:s...
+,None)
+
+(3) InMemoryTableScan
+Output [6]: [cited_by_count#3L, id#0, open_access#6, primary_topic#4, publication_year#1, type#2]
+Arguments: [cited_by_count#3L, id#0, open_access#6, primary_topic#4, publication_year#1, type#2]
+
+(4) InMemoryRelation
+Arguments: [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, _source_file#16], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@455092c9,StorageLevel(disk, 1 replicas),*(1) Project [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, input_file_name() AS _source_file#16]
++- FileScan json [id#0,publication_year#1,type#2,cited_by_count#3L,primary_topic#4,topics#5,open_access#6,authorships#7] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(4 paths)[file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/works/upd..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,publication_year:int,type:string,cited_by_count:bigint,primary_topic:struct<id:s...
+,None)
+
+(5) Scan json 
+Output [8]: [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7]
+Batched: false
+Location: InMemoryFileIndex [file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/works/updated_date=2026-04-27/part_0000.gz, ... 3 entries]
+ReadSchema: struct<id:string,publication_year:int,type:string,cited_by_count:bigint,primary_topic:struct<id:string>,topics:array<struct<id:string>>,open_access:struct<is_oa:boolean,oa_status:string>,authorships:array<struct<author:struct<id:string>,institutions:array<struct<id:string>>>>>
+
+(6) Project [codegen id : 1]
+Output [9]: [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, input_file_name() AS _source_file#16]
+Input [8]: [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7]
+
+(7) TableCacheQueryStage
+Output [6]: [cited_by_count#3L, id#0, open_access#6, primary_topic#4, publication_year#1, type#2]
+Arguments: 0
+
+(8) Project [codegen id : 1]
+Output [7]: [CASE WHEN StartsWith(regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), W) THEN regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS work_id#732, CASE WHEN (publication_year#1 > 0) THEN publication_year#1 END AS publication_year#733, type#2 AS work_type#734, CASE WHEN StartsWith(regexp_extract(primary_topic#4.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), T) THEN regexp_extract(primary_topic#4.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS primary_topic_id#735, CASE WHEN (cited_by_count#3L >= 0) THEN cited_by_count#3L END AS cited_by_count#736L, open_access#6.is_oa AS is_oa#737, open_access#6.oa_status AS oa_status#738]
+Input [6]: [cited_by_count#3L, id#0, open_access#6, primary_topic#4, publication_year#1, type#2]
+
+(9) Project
+Output [7]: [CASE WHEN StartsWith(regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), W) THEN regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS work_id#732, CASE WHEN (publication_year#1 > 0) THEN publication_year#1 END AS publication_year#733, type#2 AS work_type#734, CASE WHEN StartsWith(regexp_extract(primary_topic#4.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), T) THEN regexp_extract(primary_topic#4.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS primary_topic_id#735, CASE WHEN (cited_by_count#3L >= 0) THEN cited_by_count#3L END AS cited_by_count#736L, open_access#6.is_oa AS is_oa#737, open_access#6.oa_status AS oa_status#738]
+Input [6]: [cited_by_count#3L, id#0, open_access#6, primary_topic#4, publication_year#1, type#2]
+
+(10) AdaptiveSparkPlan
+Output [7]: [work_id#732, publication_year#733, work_type#734, primary_topic_id#735, cited_by_count#736L, is_oa#737, oa_status#738]
+Arguments: isFinalPlan=true
+
+(11) TableCacheQueryStage
+Output [3]: [work_id#732, publication_year#733, primary_topic_id#735]
+Arguments: 0
+
+(12) Filter [codegen id : 4]
+Input [3]: [work_id#732, publication_year#733, primary_topic_id#735]
+Condition : ((isnotnull(publication_year#733) AND isnotnull(work_id#732)) AND isnotnull(primary_topic_id#735))
+
+(13) InMemoryTableScan
+Output [2]: [work_id#4571, institution_id#768]
+Arguments: [work_id#4571, institution_id#768], [isnotnull(work_id#4571), isnotnull(institution_id#768)]
+
+(14) InMemoryRelation
+Arguments: [work_id#4571, institution_id#768], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@455092c9,StorageLevel(disk, 1 replicas),AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(2) HashAggregate(keys=[work_id#732, institution_id#768], functions=[], output=[work_id#732, institution_id#768])
+   +- ShuffleQueryStage 1
+      +- Exchange hashpartitioning(work_id#732, institution_id#768, 8), ENSURE_REQUIREMENTS, [plan_id=909]
+         +- *(1) HashAggregate(keys=[work_id#732, institution_id#768], functions=[], output=[work_id#732, institution_id#768])
+            +- *(1) Project [work_id#732, CASE WHEN StartsWith(regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), I) THEN regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS institution_id#768]
+               +- *(1) Filter CASE WHEN StartsWith(regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), I) THEN isnotnull(regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1)) ELSE false END
+                  +- *(1) Generate explode(_extract_institutions#1441), [work_id#732], false, [institution#764]
+                     +- *(1) Project [work_id#732, authorship#756 AS _extract_institutions#1441]
+                        +- *(1) Filter ((size(authorship#756, true) > 0) AND isnotnull(authorship#756))
+                           +- *(1) Generate explode(_extract_institutions#1443), [work_id#732], false, [authorship#756]
+                              +- *(1) Project [CASE WHEN StartsWith(regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), W) THEN regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS work_id#732, authorships#7.institutions AS _extract_institutions#1443]
+                                 +- *(1) Filter ((size(authorships#7.institutions, true) > 0) AND isnotnull(authorships#7.institutions))
+                                    +- TableCacheQueryStage 0
+                                       +- InMemoryTableScan [authorships#7, id#0], [(size(authorships#7.institutions, true) > 0), isnotnull(authorships#7.institutions)]
+                                             +- InMemoryRelation [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, _source_file#16], StorageLevel(disk, 1 replicas)
+                                                   +- *(1) Project [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, input_file_name() AS _source_file#16]
+                                                      +- FileScan json [id#0,publication_year#1,type#2,cited_by_count#3L,primary_topic#4,topics#5,open_access#6,authorships#7] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(4 paths)[file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/works/upd..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,publication_year:int,type:string,cited_by_count:bigint,primary_topic:struct<id:s...
++- == Initial Plan ==
+   HashAggregate(keys=[work_id#732, institution_id#768], functions=[], output=[work_id#732, institution_id#768])
+   +- Exchange hashpartitioning(work_id#732, institution_id#768, 8), ENSURE_REQUIREMENTS, [plan_id=277]
+      +- HashAggregate(keys=[work_id#732, institution_id#768], functions=[], output=[work_id#732, institution_id#768])
+         +- Project [work_id#732, CASE WHEN StartsWith(regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), I) THEN regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS institution_id#768]
+            +- Filter CASE WHEN StartsWith(regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), I) THEN isnotnull(regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1)) ELSE false END
+               +- Generate explode(_extract_institutions#1441), [work_id#732], false, [institution#764]
+                  +- Project [work_id#732, authorship#756 AS _extract_institutions#1441]
+                     +- Filter ((size(authorship#756, true) > 0) AND isnotnull(authorship#756))
+                        +- Generate explode(_extract_institutions#1443), [work_id#732], false, [authorship#756]
+                           +- Project [CASE WHEN StartsWith(regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), W) THEN regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS work_id#732, authorships#7.institutions AS _extract_institutions#1443]
+                              +- Filter ((size(authorships#7.institutions, true) > 0) AND isnotnull(authorships#7.institutions))
+                                 +- InMemoryTableScan [authorships#7, id#0], [(size(authorships#7.institutions, true) > 0), isnotnull(authorships#7.institutions)]
+                                       +- InMemoryRelation [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, _source_file#16], StorageLevel(disk, 1 replicas)
+                                             +- *(1) Project [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, input_file_name() AS _source_file#16]
+                                                +- FileScan json [id#0,publication_year#1,type#2,cited_by_count#3L,primary_topic#4,topics#5,open_access#6,authorships#7] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(4 paths)[file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/works/upd..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,publication_year:int,type:string,cited_by_count:bigint,primary_topic:struct<id:s...
+,None)
+
+(15) InMemoryTableScan
+Output [2]: [authorships#7, id#0]
+Arguments: [authorships#7, id#0], [(size(authorships#7.institutions, true) > 0), isnotnull(authorships#7.institutions)]
+
+(16) InMemoryRelation
+Arguments: [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, _source_file#16], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@455092c9,StorageLevel(disk, 1 replicas),*(1) Project [id#0, publication_year#1, type#2, cited_by_count#3L, primary_topic#4, topics#5, open_access#6, authorships#7, input_file_name() AS _source_file#16]
++- FileScan json [id#0,publication_year#1,type#2,cited_by_count#3L,primary_topic#4,topics#5,open_access#6,authorships#7] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(4 paths)[file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/works/upd..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,publication_year:int,type:string,cited_by_count:bigint,primary_topic:struct<id:s...
+,None)
+
+(17) TableCacheQueryStage
+Output [2]: [authorships#7, id#0]
+Arguments: 0
+
+(18) Filter [codegen id : 1]
+Input [2]: [authorships#7, id#0]
+Condition : ((size(authorships#7.institutions, true) > 0) AND isnotnull(authorships#7.institutions))
+
+(19) Project [codegen id : 1]
+Output [2]: [CASE WHEN StartsWith(regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), W) THEN regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS work_id#732, authorships#7.institutions AS _extract_institutions#1443]
+Input [2]: [authorships#7, id#0]
+
+(20) Generate [codegen id : 1]
+Input [2]: [work_id#732, _extract_institutions#1443]
+Arguments: explode(_extract_institutions#1443), [work_id#732], false, [authorship#756]
+
+(21) Filter [codegen id : 1]
+Input [2]: [work_id#732, authorship#756]
+Condition : ((size(authorship#756, true) > 0) AND isnotnull(authorship#756))
+
+(22) Project [codegen id : 1]
+Output [2]: [work_id#732, authorship#756 AS _extract_institutions#1441]
+Input [2]: [work_id#732, authorship#756]
+
+(23) Generate [codegen id : 1]
+Input [2]: [work_id#732, _extract_institutions#1441]
+Arguments: explode(_extract_institutions#1441), [work_id#732], false, [institution#764]
+
+(24) Filter [codegen id : 1]
+Input [2]: [work_id#732, institution#764]
+Condition : CASE WHEN StartsWith(regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), I) THEN isnotnull(regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1)) ELSE false END
+
+(25) Project [codegen id : 1]
+Output [2]: [work_id#732, CASE WHEN StartsWith(regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), I) THEN regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS institution_id#768]
+Input [2]: [work_id#732, institution#764]
+
+(26) HashAggregate [codegen id : 1]
+Input [2]: [work_id#732, institution_id#768]
+Keys [2]: [work_id#732, institution_id#768]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [work_id#732, institution_id#768]
+
+(27) Exchange
+Input [2]: [work_id#732, institution_id#768]
+Arguments: hashpartitioning(work_id#732, institution_id#768, 8), ENSURE_REQUIREMENTS, [plan_id=909]
+
+(28) ShuffleQueryStage
+Output [2]: [work_id#732, institution_id#768]
+Arguments: 1
+
+(29) HashAggregate [codegen id : 2]
+Input [2]: [work_id#732, institution_id#768]
+Keys [2]: [work_id#732, institution_id#768]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [work_id#732, institution_id#768]
+
+(30) Filter
+Input [2]: [authorships#7, id#0]
+Condition : ((size(authorships#7.institutions, true) > 0) AND isnotnull(authorships#7.institutions))
+
+(31) Project
+Output [2]: [CASE WHEN StartsWith(regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), W) THEN regexp_extract(id#0, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS work_id#732, authorships#7.institutions AS _extract_institutions#1443]
+Input [2]: [authorships#7, id#0]
+
+(32) Generate
+Input [2]: [work_id#732, _extract_institutions#1443]
+Arguments: explode(_extract_institutions#1443), [work_id#732], false, [authorship#756]
+
+(33) Filter
+Input [2]: [work_id#732, authorship#756]
+Condition : ((size(authorship#756, true) > 0) AND isnotnull(authorship#756))
+
+(34) Project
+Output [2]: [work_id#732, authorship#756 AS _extract_institutions#1441]
+Input [2]: [work_id#732, authorship#756]
+
+(35) Generate
+Input [2]: [work_id#732, _extract_institutions#1441]
+Arguments: explode(_extract_institutions#1441), [work_id#732], false, [institution#764]
+
+(36) Filter
+Input [2]: [work_id#732, institution#764]
+Condition : CASE WHEN StartsWith(regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), I) THEN isnotnull(regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1)) ELSE false END
+
+(37) Project
+Output [2]: [work_id#732, CASE WHEN StartsWith(regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), I) THEN regexp_extract(institution#764.id, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS institution_id#768]
+Input [2]: [work_id#732, institution#764]
+
+(38) HashAggregate
+Input [2]: [work_id#732, institution_id#768]
+Keys [2]: [work_id#732, institution_id#768]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [work_id#732, institution_id#768]
+
+(39) Exchange
+Input [2]: [work_id#732, institution_id#768]
+Arguments: hashpartitioning(work_id#732, institution_id#768, 8), ENSURE_REQUIREMENTS, [plan_id=277]
+
+(40) HashAggregate
+Input [2]: [work_id#732, institution_id#768]
+Keys [2]: [work_id#732, institution_id#768]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [work_id#732, institution_id#768]
+
+(41) AdaptiveSparkPlan
+Output [2]: [work_id#732, institution_id#768]
+Arguments: isFinalPlan=true
+
+(42) TableCacheQueryStage
+Output [2]: [work_id#4571, institution_id#768]
+Arguments: 1
+
+(43) Filter [codegen id : 1]
+Input [2]: [work_id#4571, institution_id#768]
+Condition : (isnotnull(work_id#4571) AND isnotnull(institution_id#768))
+
+(44) BroadcastExchange
+Input [2]: [work_id#4571, institution_id#768]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2591]
+
+(45) BroadcastQueryStage
+Output [2]: [work_id#4571, institution_id#768]
+Arguments: 4
+
+(46) BroadcastHashJoin [codegen id : 4]
+Left keys [1]: [work_id#732]
+Right keys [1]: [work_id#4571]
+Join type: Inner
+Join condition: None
+
+(47) Project [codegen id : 4]
+Output [4]: [work_id#732, publication_year#733, primary_topic_id#735, institution_id#768]
+Input [5]: [work_id#732, publication_year#733, primary_topic_id#735, work_id#4571, institution_id#768]
+
+(48) InMemoryTableScan
+Output [2]: [institution_id#795, country_code#330]
+Arguments: [institution_id#795, country_code#330], [isnotnull(country_code#330), isnotnull(institution_id#795)]
+
+(49) InMemoryRelation
+Arguments: [institution_id#795, display_name#329, country_code#330, institution_type#796], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@455092c9,StorageLevel(disk, 1 replicas),AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(1) Project [CASE WHEN StartsWith(regexp_extract(id#328, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), I) THEN regexp_extract(id#328, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS institution_id#795, display_name#329, country_code#330, type#331 AS institution_type#796]
+   +- TableCacheQueryStage 0
+      +- InMemoryTableScan [country_code#330, display_name#329, id#328, type#331]
+            +- InMemoryRelation [id#328, display_name#329, country_code#330, type#331, _source_file#336], StorageLevel(disk, 1 replicas)
+                  +- *(1) Project [id#328, display_name#329, country_code#330, type#331, input_file_name() AS _source_file#336]
+                     +- FileScan json [id#328,display_name#329,country_code#330,type#331] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(83 paths)[file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/institut..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,display_name:string,country_code:string,type:string>
++- == Initial Plan ==
+   Project [CASE WHEN StartsWith(regexp_extract(id#328, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), I) THEN regexp_extract(id#328, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS institution_id#795, display_name#329, country_code#330, type#331 AS institution_type#796]
+   +- InMemoryTableScan [country_code#330, display_name#329, id#328, type#331]
+         +- InMemoryRelation [id#328, display_name#329, country_code#330, type#331, _source_file#336], StorageLevel(disk, 1 replicas)
+               +- *(1) Project [id#328, display_name#329, country_code#330, type#331, input_file_name() AS _source_file#336]
+                  +- FileScan json [id#328,display_name#329,country_code#330,type#331] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(83 paths)[file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/institut..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,display_name:string,country_code:string,type:string>
+,None)
+
+(50) InMemoryTableScan
+Output [4]: [country_code#330, display_name#329, id#328, type#331]
+Arguments: [country_code#330, display_name#329, id#328, type#331]
+
+(51) InMemoryRelation
+Arguments: [id#328, display_name#329, country_code#330, type#331, _source_file#336], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@455092c9,StorageLevel(disk, 1 replicas),*(1) Project [id#328, display_name#329, country_code#330, type#331, input_file_name() AS _source_file#336]
++- FileScan json [id#328,display_name#329,country_code#330,type#331] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(83 paths)[file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/institut..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,display_name:string,country_code:string,type:string>
+,None)
+
+(52) Scan json 
+Output [4]: [id#328, display_name#329, country_code#330, type#331]
+Batched: false
+Location: InMemoryFileIndex [file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/institutions/updated_date=2026-02-06/part_0000.gz, ... 82 entries]
+ReadSchema: struct<id:string,display_name:string,country_code:string,type:string>
+
+(53) Project [codegen id : 1]
+Output [5]: [id#328, display_name#329, country_code#330, type#331, input_file_name() AS _source_file#336]
+Input [4]: [id#328, display_name#329, country_code#330, type#331]
+
+(54) TableCacheQueryStage
+Output [4]: [country_code#330, display_name#329, id#328, type#331]
+Arguments: 0
+
+(55) Project [codegen id : 1]
+Output [4]: [CASE WHEN StartsWith(regexp_extract(id#328, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), I) THEN regexp_extract(id#328, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS institution_id#795, display_name#329, country_code#330, type#331 AS institution_type#796]
+Input [4]: [country_code#330, display_name#329, id#328, type#331]
+
+(56) Project
+Output [4]: [CASE WHEN StartsWith(regexp_extract(id#328, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), I) THEN regexp_extract(id#328, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS institution_id#795, display_name#329, country_code#330, type#331 AS institution_type#796]
+Input [4]: [country_code#330, display_name#329, id#328, type#331]
+
+(57) AdaptiveSparkPlan
+Output [4]: [institution_id#795, display_name#329, country_code#330, institution_type#796]
+Arguments: isFinalPlan=true
+
+(58) TableCacheQueryStage
+Output [2]: [institution_id#795, country_code#330]
+Arguments: 2
+
+(59) Filter [codegen id : 2]
+Input [2]: [institution_id#795, country_code#330]
+Condition : (isnotnull(country_code#330) AND isnotnull(institution_id#795))
+
+(60) BroadcastExchange
+Input [2]: [institution_id#795, country_code#330]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2602]
+
+(61) BroadcastQueryStage
+Output [2]: [institution_id#795, country_code#330]
+Arguments: 5
+
+(62) BroadcastHashJoin [codegen id : 4]
+Left keys [1]: [institution_id#768]
+Right keys [1]: [institution_id#795]
+Join type: Inner
+Join condition: None
+
+(63) Project [codegen id : 4]
+Output [4]: [work_id#732, publication_year#733, primary_topic_id#735, country_code#330]
+Input [6]: [work_id#732, publication_year#733, primary_topic_id#735, institution_id#768, institution_id#795, country_code#330]
+
+(64) InMemoryTableScan
+Output [1]: [topic_id#801]
+Arguments: [topic_id#801], [isnotnull(topic_id#801)]
+
+(65) InMemoryRelation
+Arguments: [topic_id#801, display_name#513, subfield_id#802, field_id#803, domain_id#804], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@455092c9,StorageLevel(disk, 1 replicas),AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(1) Project [CASE WHEN StartsWith(regexp_extract(id#512, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), T) THEN regexp_extract(id#512, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS topic_id#801, display_name#513, subfield#514.id AS subfield_id#802, field#515.id AS field_id#803, domain#516.id AS domain_id#804]
+   +- TableCacheQueryStage 0
+      +- InMemoryTableScan [display_name#513, domain#516, field#515, id#512, subfield#514]
+            +- InMemoryRelation [id#512, display_name#513, subfield#514, field#515, domain#516, _source_file#522], StorageLevel(disk, 1 replicas)
+                  +- *(1) Project [id#512, display_name#513, subfield#514, field#515, domain#516, input_file_name() AS _source_file#522]
+                     +- FileScan json [id#512,display_name#513,subfield#514,field#515,domain#516] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(6 paths)[file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/topics/up..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,display_name:string,subfield:struct<id:string>,field:struct<id:string>,domain:st...
++- == Initial Plan ==
+   Project [CASE WHEN StartsWith(regexp_extract(id#512, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), T) THEN regexp_extract(id#512, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS topic_id#801, display_name#513, subfield#514.id AS subfield_id#802, field#515.id AS field_id#803, domain#516.id AS domain_id#804]
+   +- InMemoryTableScan [display_name#513, domain#516, field#515, id#512, subfield#514]
+         +- InMemoryRelation [id#512, display_name#513, subfield#514, field#515, domain#516, _source_file#522], StorageLevel(disk, 1 replicas)
+               +- *(1) Project [id#512, display_name#513, subfield#514, field#515, domain#516, input_file_name() AS _source_file#522]
+                  +- FileScan json [id#512,display_name#513,subfield#514,field#515,domain#516] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(6 paths)[file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/topics/up..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,display_name:string,subfield:struct<id:string>,field:struct<id:string>,domain:st...
+,None)
+
+(66) InMemoryTableScan
+Output [5]: [display_name#513, domain#516, field#515, id#512, subfield#514]
+Arguments: [display_name#513, domain#516, field#515, id#512, subfield#514]
+
+(67) InMemoryRelation
+Arguments: [id#512, display_name#513, subfield#514, field#515, domain#516, _source_file#522], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@455092c9,StorageLevel(disk, 1 replicas),*(1) Project [id#512, display_name#513, subfield#514, field#515, domain#516, input_file_name() AS _source_file#522]
++- FileScan json [id#512,display_name#513,subfield#514,field#515,domain#516] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(6 paths)[file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/topics/up..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,display_name:string,subfield:struct<id:string>,field:struct<id:string>,domain:st...
+,None)
+
+(68) Scan json 
+Output [5]: [id#512, display_name#513, subfield#514, field#515, domain#516]
+Batched: false
+Location: InMemoryFileIndex [file:/mnt/d/BigData/BTL-bigdata/data/openalex/raw/2026-10-14/topics/updated_date=2026-10-05/part_0000.gz, ... 5 entries]
+ReadSchema: struct<id:string,display_name:string,subfield:struct<id:string>,field:struct<id:string>,domain:struct<id:string>>
+
+(69) Project [codegen id : 1]
+Output [6]: [id#512, display_name#513, subfield#514, field#515, domain#516, input_file_name() AS _source_file#522]
+Input [5]: [id#512, display_name#513, subfield#514, field#515, domain#516]
+
+(70) TableCacheQueryStage
+Output [5]: [display_name#513, domain#516, field#515, id#512, subfield#514]
+Arguments: 0
+
+(71) Project [codegen id : 1]
+Output [5]: [CASE WHEN StartsWith(regexp_extract(id#512, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), T) THEN regexp_extract(id#512, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS topic_id#801, display_name#513, subfield#514.id AS subfield_id#802, field#515.id AS field_id#803, domain#516.id AS domain_id#804]
+Input [5]: [display_name#513, domain#516, field#515, id#512, subfield#514]
+
+(72) Project
+Output [5]: [CASE WHEN StartsWith(regexp_extract(id#512, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1), T) THEN regexp_extract(id#512, \A(?:https://openalex\.org/)?([WITA][0-9]+)\z, 1) END AS topic_id#801, display_name#513, subfield#514.id AS subfield_id#802, field#515.id AS field_id#803, domain#516.id AS domain_id#804]
+Input [5]: [display_name#513, domain#516, field#515, id#512, subfield#514]
+
+(73) AdaptiveSparkPlan
+Output [5]: [topic_id#801, display_name#513, subfield_id#802, field_id#803, domain_id#804]
+Arguments: isFinalPlan=true
+
+(74) TableCacheQueryStage
+Output [1]: [topic_id#801]
+Arguments: 3
+
+(75) Filter [codegen id : 3]
+Input [1]: [topic_id#801]
+Condition : isnotnull(topic_id#801)
+
+(76) BroadcastExchange
+Input [1]: [topic_id#801]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2613]
+
+(77) BroadcastQueryStage
+Output [1]: [topic_id#801]
+Arguments: 6
+
+(78) BroadcastHashJoin [codegen id : 4]
+Left keys [1]: [primary_topic_id#735]
+Right keys [1]: [topic_id#801]
+Join type: Inner
+Join condition: None
+
+(79) Project [codegen id : 4]
+Output [4]: [work_id#732, publication_year#733, country_code#330, topic_id#801]
+Input [5]: [work_id#732, publication_year#733, primary_topic_id#735, country_code#330, topic_id#801]
+
+(80) HashAggregate [codegen id : 4]
+Input [4]: [work_id#732, publication_year#733, country_code#330, topic_id#801]
+Keys [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+Functions: []
+Aggregate Attributes: []
+Results [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+
+(81) Exchange
+Input [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+Arguments: hashpartitioning(publication_year#733, topic_id#801, country_code#330, work_id#732, 8), ENSURE_REQUIREMENTS, [plan_id=2826]
+
+(82) ShuffleQueryStage
+Output [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+Arguments: 7
+
+(83) AQEShuffleRead
+Input [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+Arguments: coalesced
+
+(84) HashAggregate [codegen id : 5]
+Input [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+Keys [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+Functions: []
+Aggregate Attributes: []
+Results [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+
+(85) HashAggregate [codegen id : 5]
+Input [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+Keys [3]: [publication_year#733, topic_id#801, country_code#330]
+Functions [1]: [partial_count(distinct work_id#732)]
+Aggregate Attributes [1]: [count(work_id#732)#4579L]
+Results [4]: [publication_year#733, topic_id#801, country_code#330, count#4857L]
+
+(86) Exchange
+Input [4]: [publication_year#733, topic_id#801, country_code#330, count#4857L]
+Arguments: hashpartitioning(publication_year#733, topic_id#801, country_code#330, 8), ENSURE_REQUIREMENTS, [plan_id=2869]
+
+(87) ShuffleQueryStage
+Output [4]: [publication_year#733, topic_id#801, country_code#330, count#4857L]
+Arguments: 8
+
+(88) AQEShuffleRead
+Input [4]: [publication_year#733, topic_id#801, country_code#330, count#4857L]
+Arguments: coalesced
+
+(89) HashAggregate [codegen id : 6]
+Input [4]: [publication_year#733, topic_id#801, country_code#330, count#4857L]
+Keys [3]: [publication_year#733, topic_id#801, country_code#330]
+Functions [1]: [count(distinct work_id#732)]
+Aggregate Attributes [1]: [count(work_id#732)#4579L]
+Results [4]: [publication_year#733, topic_id#801, country_code#330, count(work_id#732)#4579L AS publication_count#4562L]
+
+(90) Filter
+Input [3]: [work_id#732, publication_year#733, primary_topic_id#735]
+Condition : ((isnotnull(publication_year#733) AND isnotnull(work_id#732)) AND isnotnull(primary_topic_id#735))
+
+(91) Filter
+Input [2]: [work_id#4571, institution_id#768]
+Condition : (isnotnull(work_id#4571) AND isnotnull(institution_id#768))
+
+(92) BroadcastExchange
+Input [2]: [work_id#4571, institution_id#768]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2345]
+
+(93) BroadcastHashJoin
+Left keys [1]: [work_id#732]
+Right keys [1]: [work_id#4571]
+Join type: Inner
+Join condition: None
+
+(94) Project
+Output [4]: [work_id#732, publication_year#733, primary_topic_id#735, institution_id#768]
+Input [5]: [work_id#732, publication_year#733, primary_topic_id#735, work_id#4571, institution_id#768]
+
+(95) Filter
+Input [2]: [institution_id#795, country_code#330]
+Condition : (isnotnull(country_code#330) AND isnotnull(institution_id#795))
+
+(96) BroadcastExchange
+Input [2]: [institution_id#795, country_code#330]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2349]
+
+(97) BroadcastHashJoin
+Left keys [1]: [institution_id#768]
+Right keys [1]: [institution_id#795]
+Join type: Inner
+Join condition: None
+
+(98) Project
+Output [4]: [work_id#732, publication_year#733, primary_topic_id#735, country_code#330]
+Input [6]: [work_id#732, publication_year#733, primary_topic_id#735, institution_id#768, institution_id#795, country_code#330]
+
+(99) Filter
+Input [1]: [topic_id#801]
+Condition : isnotnull(topic_id#801)
+
+(100) BroadcastExchange
+Input [1]: [topic_id#801]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2353]
+
+(101) BroadcastHashJoin
+Left keys [1]: [primary_topic_id#735]
+Right keys [1]: [topic_id#801]
+Join type: Inner
+Join condition: None
+
+(102) Project
+Output [4]: [work_id#732, publication_year#733, country_code#330, topic_id#801]
+Input [5]: [work_id#732, publication_year#733, primary_topic_id#735, country_code#330, topic_id#801]
+
+(103) HashAggregate
+Input [4]: [work_id#732, publication_year#733, country_code#330, topic_id#801]
+Keys [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+Functions: []
+Aggregate Attributes: []
+Results [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+
+(104) Exchange
+Input [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+Arguments: hashpartitioning(publication_year#733, topic_id#801, country_code#330, work_id#732, 8), ENSURE_REQUIREMENTS, [plan_id=2358]
+
+(105) HashAggregate
+Input [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+Keys [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+Functions: []
+Aggregate Attributes: []
+Results [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+
+(106) HashAggregate
+Input [4]: [publication_year#733, topic_id#801, country_code#330, work_id#732]
+Keys [3]: [publication_year#733, topic_id#801, country_code#330]
+Functions [1]: [partial_count(distinct work_id#732)]
+Aggregate Attributes [1]: [count(work_id#732)#4579L]
+Results [4]: [publication_year#733, topic_id#801, country_code#330, count#4857L]
+
+(107) Exchange
+Input [4]: [publication_year#733, topic_id#801, country_code#330, count#4857L]
+Arguments: hashpartitioning(publication_year#733, topic_id#801, country_code#330, 8), ENSURE_REQUIREMENTS, [plan_id=2362]
+
+(108) HashAggregate
+Input [4]: [publication_year#733, topic_id#801, country_code#330, count#4857L]
+Keys [3]: [publication_year#733, topic_id#801, country_code#330]
+Functions [1]: [count(distinct work_id#732)]
+Aggregate Attributes [1]: [count(work_id#732)#4579L]
+Results [4]: [publication_year#733, topic_id#801, country_code#330, count(work_id#732)#4579L AS publication_count#4562L]
+
+(109) AdaptiveSparkPlan
+Output [4]: [publication_year#733, topic_id#801, country_code#330, publication_count#4562L]
+Arguments: isFinalPlan=true
+
+

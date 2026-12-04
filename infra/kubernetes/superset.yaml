@@ -1,0 +1,102 @@
+# Superset dashboard and SQL Lab on top of Trino. Applied after the image is loaded into kind.
+# Credentials come from the superset-admin Secret that scripts/run-kubernetes-pilot.ps1 generates.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: superset-config
+data:
+  superset_config.py: |
+    import os
+
+    SECRET_KEY = os.environ["SUPERSET_SECRET_KEY"]
+    SQLALCHEMY_DATABASE_URI = "sqlite:////app/superset_home/superset.db?check_same_thread=false"
+    FEATURE_FLAGS = {"DASHBOARD_NATIVE_FILTERS": True, "ENABLE_TEMPLATE_PROCESSING": False}
+    # Trino reads Iceberg Gold over S3; analytical queries on Silver can take minutes.
+    SUPERSET_WEBSERVER_TIMEOUT = 300
+    SQLLAB_TIMEOUT = 300
+    SQLLAB_ASYNC_TIME_LIMIT_SEC = 300
+    ROW_LIMIT = 50000
+    # The service is reached only through kubectl port-forward on loopback.
+    TALISMAN_ENABLED = False
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: superset-home
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: {storage: 1Gi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: superset
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: superset}
+  template:
+    metadata:
+      labels: {app: superset}
+    spec:
+      # A Service named "superset" would inject SUPERSET_PORT=tcp://..., which run-server.sh reads as its port.
+      enableServiceLinks: false
+      securityContext: {fsGroup: 1000}
+      initContainers:
+        - name: init
+          image: openalex-superset:4.1.2
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-c"]
+          args:
+            - >-
+              superset db upgrade &&
+              (superset fab create-admin --username admin --firstname Lake --lastname Admin
+              --email admin@openalex-lake.invalid --password "$ADMIN_PASSWORD" || true) &&
+              superset init
+          envFrom:
+            - secretRef: {name: superset-admin}
+          resources:
+            requests: {cpu: 100m, memory: 384Mi}
+            limits: {memory: 1Gi}
+          volumeMounts:
+            - {name: home, mountPath: /app/superset_home}
+            - {name: config, mountPath: /app/pythonpath, readOnly: true}
+      containers:
+        - name: superset
+          image: openalex-superset:4.1.2
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef: {name: superset-admin}
+          env:
+            - {name: SUPERSET_PORT, value: "8088"}
+            - {name: SERVER_WORKER_AMOUNT, value: "2"}
+            - {name: GUNICORN_TIMEOUT, value: "300"}
+          ports:
+            - {name: http, containerPort: 8088}
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            failureThreshold: 60
+          resources:
+            requests: {cpu: 200m, memory: 512Mi}
+            limits: {memory: 1536Mi}
+          volumeMounts:
+            - {name: home, mountPath: /app/superset_home}
+            - {name: config, mountPath: /app/pythonpath, readOnly: true}
+      volumes:
+        - name: home
+          persistentVolumeClaim: {claimName: superset-home}
+        - name: config
+          configMap:
+            name: superset-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: superset
+spec:
+  selector: {app: superset}
+  ports:
+    - {name: http, port: 8088, targetPort: http}

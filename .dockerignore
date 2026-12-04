@@ -1,0 +1,12 @@
+**
+!openalex_lake/
+!openalex_lake/*.py
+!sql/
+!sql/*.sql
+!sql/analytics/
+!sql/analytics/*.sql
+!scripts/
+!scripts/spark_pipeline.py
+!evidence/
+!evidence/w1/
+!evidence/w1/openalex_smoke.lock.json

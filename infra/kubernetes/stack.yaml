@@ -1,0 +1,220 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: object-store-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: {storage: 8Gi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: object-store
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: object-store}
+  template:
+    metadata:
+      labels: {app: object-store}
+    spec:
+      containers:
+        - name: seaweedfs
+          image: chrislusf/seaweedfs:4.56@sha256:01e431db4f26c46be5c9a038e52931e7a067066b4d1fa3cbf08f720481f8466d
+          args: [mini, "-dir=/data", "-ip.bind=0.0.0.0"]
+          envFrom:
+            - secretRef: {name: lake-s3}
+          env:
+            - {name: S3_BUCKET, value: lakehouse}
+            - {name: GOMEMLIMIT, value: "640MiB"}
+            - {name: GOGC, value: "50"}
+          ports:
+            - {name: s3, containerPort: 8333}
+          readinessProbe:
+            tcpSocket: {port: s3}
+            periodSeconds: 3
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {memory: 1280Mi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: object-store-data}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: object-store
+spec:
+  selector: {app: object-store}
+  ports:
+    - {name: s3, port: 9000, targetPort: s3}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: iceberg-catalog-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: {storage: 1Gi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iceberg-rest
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: iceberg-rest}
+  template:
+    metadata:
+      labels: {app: iceberg-rest}
+    spec:
+      securityContext: {fsGroup: 1000}
+      containers:
+        - name: catalog
+          image: apache/iceberg-rest-fixture:1.10.1@sha256:f7d679d30ac9c640bdeb2c015dff533cd3c8f1c7d491ebcb5d436f9a42db1d6f
+          envFrom:
+            - secretRef: {name: lake-s3}
+          env:
+            - {name: AWS_REGION, value: us-east-1}
+            - {name: CATALOG_WAREHOUSE, value: "s3://lakehouse/warehouse"}
+            - {name: CATALOG_URI, value: "jdbc:sqlite:/catalog/catalog.db?journal_mode=WAL"}
+            - {name: CATALOG_IO__IMPL, value: org.apache.iceberg.aws.s3.S3FileIO}
+            - {name: CATALOG_S3_ENDPOINT, value: "http://object-store:9000"}
+            - {name: CATALOG_S3_PATH__STYLE__ACCESS, value: "true"}
+            - {name: JAVA_TOOL_OPTIONS, value: "-Xms128m -Xmx384m"}
+          ports:
+            - {name: rest, containerPort: 8181}
+          readinessProbe:
+            httpGet: {path: /v1/config, port: rest}
+            periodSeconds: 3
+          resources:
+            requests: {cpu: 100m, memory: 192Mi}
+            limits: {memory: 768Mi}
+          volumeMounts:
+            - {name: catalog, mountPath: /catalog}
+      volumes:
+        - name: catalog
+          persistentVolumeClaim: {claimName: iceberg-catalog-data}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: iceberg-rest
+spec:
+  selector: {app: iceberg-rest}
+  ports:
+    - {name: rest, port: 8181, targetPort: rest}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: trino-catalog
+data:
+  lake.properties: |
+    connector.name=iceberg
+    iceberg.catalog.type=rest
+    iceberg.rest-catalog.uri=http://iceberg-rest:8181
+    iceberg.rest-catalog.vended-credentials-enabled=false
+    iceberg.security=read_only
+    fs.s3.enabled=true
+    s3.endpoint=http://object-store:9000
+    s3.region=us-east-1
+    s3.path-style-access=true
+    s3.aws-access-key=${ENV:AWS_ACCESS_KEY_ID}
+    s3.aws-secret-key=${ENV:AWS_SECRET_ACCESS_KEY}
+  jvm.config: |
+    -server
+    -agentpath:/usr/lib/trino/bin/libjvmkill.so
+    -Xms192M
+    -Xmx1024M
+    -XX:G1HeapRegionSize=8M
+    -XX:+ExplicitGCInvokesConcurrent
+    -XX:+HeapDumpOnOutOfMemoryError
+    -XX:+ExitOnOutOfMemoryError
+    -XX:-OmitStackTraceInFastThrow
+    -XX:ReservedCodeCacheSize=256M
+    -XX:PerMethodRecompilationCutoff=10000
+    -XX:PerBytecodeRecompilationCutoff=10000
+    -Djdk.attach.allowAttachSelf=true
+    -Djdk.nio.maxCachedBufferSize=2000000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trino
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: trino}
+  template:
+    metadata:
+      labels: {app: trino}
+    spec:
+      containers:
+        - name: trino
+          image: trinodb/trino:484@sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1
+          envFrom:
+            - secretRef: {name: lake-s3}
+          ports:
+            - {name: http, containerPort: 8080}
+          readinessProbe:
+            httpGet: {path: /v1/info, port: http}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 500m, memory: 768Mi}
+            limits: {memory: 2Gi}
+          volumeMounts:
+            - {name: catalog, mountPath: /etc/trino/catalog, readOnly: true}
+            - {name: jvm, mountPath: /etc/trino/jvm.config, subPath: jvm.config, readOnly: true}
+      volumes:
+        - name: catalog
+          configMap:
+            name: trino-catalog
+            items: [{key: lake.properties, path: lake.properties}]
+        - name: jvm
+          configMap:
+            name: trino-catalog
+            items: [{key: jvm.config, path: jvm.config}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: trino
+spec:
+  selector: {app: trino}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: spark
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: spark-runtime
+rules:
+  - apiGroups: [""]
+    resources: [pods, services, configmaps]
+    verbs: [create, delete, get, list, watch, patch, update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: spark-runtime
+subjects:
+  - kind: ServiceAccount
+    name: spark
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: spark-runtime

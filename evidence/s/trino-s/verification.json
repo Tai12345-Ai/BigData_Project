@@ -1,0 +1,20 @@
+{
+  "row_count": "664944",
+  "total": "2065664",
+  "namespace": "lake.rfull261202114508_s",
+  "snapshots": {
+    "works": 7623113034563541595,
+    "institutions": 3569490853096601427,
+    "topics": 8384338295948086124,
+    "work_topics": 6422948066877074992,
+    "work_institutions": 75996904267444295,
+    "work_author_institutions": 7672548175224016355,
+    "gold_topic_country": 8740500905658643117,
+    "gold_topic_year": 6664753791723041777,
+    "gold_institution_year": 3228899297704538651,
+    "gold_country_year": 2386585648017809535,
+    "gold_citation_bins": 7076784260912698118,
+    "gold_country_collaboration": 1844010833588264973,
+    "gold_emerging_topics": 5981294639789434694
+  }
+}

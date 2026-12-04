@@ -1,0 +1,40 @@
+{
+  "release": "2026-10-14",
+  "selection_sha256": "cde9edced181ddde0d1b5ea38748906dd9e2f67593695d62bc8fc896806c3f6d",
+  "spark_version": "3.5.9",
+  "master": "local[2]",
+  "spark_application_id": "local-1796187858194",
+  "quality": {
+    "table_rows": {
+      "works": 4721,
+      "institutions": 143455,
+      "topics": 4516,
+      "work_topics": 10602,
+      "work_institutions": 142,
+      "work_author_institutions": 125
+    },
+    "works_missing_year": 41,
+    "works_missing_oa": 0,
+    "works_missing_citation_count": 0,
+    "works_with_primary_topic": 3534,
+    "primary_topic_resolution": {
+      "matched": 3534,
+      "total": 3534,
+      "fraction": 1.0
+    },
+    "work_institution_resolution": {
+      "matched": 142,
+      "total": 142,
+      "fraction": 1.0
+    },
+    "works_with_institution": 115,
+    "works_with_resolved_institution_and_topic": 113
+  },
+  "join": {
+    "groups": 100,
+    "work_country_counts": 114,
+    "output_sha256": "36cf187f1ae440a54198d146fc3237282bc48a6f514cf3d9a1d56ab75239982d",
+    "collect_seconds": 1.014
+  },
+  "iceberg_snapshot_ids": {}
+}

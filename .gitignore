@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+# Raw OpenAlex shards, run outputs, kubeconfig and generated credentials stay on the machine.
+/data/*
+# ...except the pinned upstream manifest of release 2026-10-14, used to rebuild the S/M/L selections.
+!/data/openalex/
+/data/openalex/*
+!/data/openalex/upstream/
+/.reference-review-*/
+# Course material is shared only inside the ZIP, not in the repository.
+/_reference/
+# Build output of scripts/package_remote.py.
+/dist/

@@ -1,0 +1,16 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(2) HashAggregate(keys=[], functions=[count(1), sum(cast(citations#1367L as decimal(38,0))), sum(cast(xxhash64(work_id#1368, citations#1367L, 42) as decimal(38,0)))], output=[rows#1385L, total#1387, hash_sum#1389])
+   +- ShuffleQueryStage 0
+      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=6051]
+         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(citations#1367L as decimal(38,0))), partial_sum(cast(xxhash64(work_id#1368, citations#1367L, 42) as decimal(38,0)))], output=[count#1403L, sum#1404, isEmpty#1405, sum#1406, isEmpty#1407])
+            +- *(1) Project [work_id#1368, coalesce(cited_by_count#1372L, 0) AS citations#1367L]
+               +- *(1) ColumnarToRow
+                  +- BatchScan lake.rfull261202114508_s.works_year_bucket_clustered[work_id#1368, publication_year#1369, cited_by_count#1372L] lake.rfull261202114508_s.works_year_bucket_clustered (branch=null) [filters=publication_year IS NOT NULL, publication_year = 2025, groupedBy=] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[], functions=[count(1), sum(cast(citations#1367L as decimal(38,0))), sum(cast(xxhash64(work_id#1368, citations#1367L, 42) as decimal(38,0)))], output=[rows#1385L, total#1387, hash_sum#1389])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=6035]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(citations#1367L as decimal(38,0))), partial_sum(cast(xxhash64(work_id#1368, citations#1367L, 42) as decimal(38,0)))], output=[count#1403L, sum#1404, isEmpty#1405, sum#1406, isEmpty#1407])
+         +- Project [work_id#1368, coalesce(cited_by_count#1372L, 0) AS citations#1367L]
+            +- BatchScan lake.rfull261202114508_s.works_year_bucket_clustered[work_id#1368, publication_year#1369, cited_by_count#1372L] lake.rfull261202114508_s.works_year_bucket_clustered (branch=null) [filters=publication_year IS NOT NULL, publication_year = 2025, groupedBy=] RuntimeFilters: []
+

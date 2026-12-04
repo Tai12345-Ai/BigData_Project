@@ -1,0 +1,118 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: spark-submit-@RUN@
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      serviceAccountName: spark
+      restartPolicy: Never
+      containers:
+        - name: spark-submit
+          image: openalex-spark:3.5.9-iceberg1.10.1
+          imagePullPolicy: IfNotPresent
+          command: ["/opt/spark/bin/spark-submit"]
+          args:
+            - --master
+            - k8s://https://kubernetes.default.svc
+            - --deploy-mode
+            - cluster
+            - --name
+            - openalex-@RUN@
+            - --driver-memory
+            - 1g
+            - --executor-memory
+            - 1g
+            - --conf
+            - spark.kubernetes.namespace=openalex-lake
+            - --conf
+            - spark.kubernetes.authenticate.driver.serviceAccountName=spark
+            - --conf
+            - spark.kubernetes.container.image=openalex-spark:3.5.9-iceberg1.10.1
+            - --conf
+            - spark.kubernetes.container.image.pullPolicy=IfNotPresent
+            - --conf
+            - spark.kubernetes.driver.pod.name=openalex-@RUN@-driver
+            - --conf
+            - spark.kubernetes.driver.podTemplateFile=/opt/openalex-template/driver.yaml
+            - --conf
+            - spark.kubernetes.driverEnv.PYTHONPATH=/opt/openalex-payload
+            - --conf
+            - spark.kubernetes.driver.request.cores=500m
+            - --conf
+            - spark.kubernetes.executor.request.cores=500m
+            - --conf
+            - spark.kubernetes.executor.deleteOnTermination=false
+            - --conf
+            - spark.driver.memoryOverhead=512m
+            - --conf
+            - spark.executor.memoryOverhead=512m
+            - --conf
+            - spark.executor.cores=1
+            - --conf
+            - spark.executor.instances=2
+            - --conf
+            - spark.dynamicAllocation.enabled=false
+            - --conf
+            - spark.sql.shuffle.partitions=8
+            - --conf
+            - spark.kubernetes.driver.secretKeyRef.AWS_ACCESS_KEY_ID=lake-s3:AWS_ACCESS_KEY_ID
+            - --conf
+            - spark.kubernetes.driver.secretKeyRef.AWS_SECRET_ACCESS_KEY=lake-s3:AWS_SECRET_ACCESS_KEY
+            - --conf
+            - spark.kubernetes.executor.secretKeyRef.AWS_ACCESS_KEY_ID=lake-s3:AWS_ACCESS_KEY_ID
+            - --conf
+            - spark.kubernetes.executor.secretKeyRef.AWS_SECRET_ACCESS_KEY=lake-s3:AWS_SECRET_ACCESS_KEY
+            - --conf
+            - spark.kubernetes.driverEnv.AWS_REGION=us-east-1
+            - --conf
+            - spark.executorEnv.AWS_REGION=us-east-1
+            - --conf
+            - spark.hadoop.fs.s3a.endpoint=http://object-store:9000
+            - --conf
+            - spark.hadoop.fs.s3a.connection.ssl.enabled=false
+            - --conf
+            - spark.hadoop.fs.s3a.path.style.access=true
+            - --conf
+            - spark.hadoop.fs.s3a.aws.credentials.provider=com.amazonaws.auth.EnvironmentVariableCredentialsProvider
+            - --conf
+            - spark.eventLog.enabled=true
+            - --conf
+            - spark.eventLog.dir=s3a://lakehouse/spark-events
+            - --conf
+            - spark.sql.catalog.lake=org.apache.iceberg.spark.SparkCatalog
+            - --conf
+            - spark.sql.catalog.lake.type=rest
+            - --conf
+            - spark.sql.catalog.lake.uri=http://iceberg-rest:8181
+            - --conf
+            - spark.sql.catalog.lake.io-impl=org.apache.iceberg.aws.s3.S3FileIO
+            - --conf
+            - spark.sql.catalog.lake.s3.endpoint=http://object-store:9000
+            - --conf
+            - spark.sql.catalog.lake.s3.path-style-access=true
+            - local:///opt/openalex-payload/launch.py
+            - --plan
+            - /opt/openalex-payload/selection.json
+            - --source-root
+            - s3a://lakehouse
+            - --run-dir
+            - /tmp/openalex-pilot
+            - --join-sql
+            - /opt/openalex-payload/topic_country_join.sql
+            - --iceberg-namespace
+            - lake.pilot_@RUN@
+            - --expect-join-sha256
+            - 36cf187f1ae440a54198d146fc3237282bc48a6f514cf3d9a1d56ab75239982d
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 640Mi}
+          volumeMounts:
+            - {name: driver-template, mountPath: /opt/openalex-template, readOnly: true}
+      volumes:
+        - name: driver-template
+          configMap:
+            name: openalex-payload-@RUN@
+            items:
+              - {key: "driver.yaml", path: "driver.yaml"}
