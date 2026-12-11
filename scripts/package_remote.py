@@ -15,18 +15,19 @@ DEFAULT = ROOT / "dist" / "ScientificKnowledgeLake-remote.zip"
 CHECKSUMS = "SHA256SUMS.txt"
 TEXT = {".html", ".md", ".ps1", ".py", ".sh", ".sql", ".txt", ".yaml", ".Dockerfile"}
 FILES = (
-    ".dockerignore", ".gitignore", "README.md", "RUN_REMOTE.md", "PROJECT_PLAN.md",
+    ".dockerignore", ".gitignore", "README.md",
     "infra/spark.Dockerfile", "infra/superset.Dockerfile",
     "data/openalex/upstream/2026-10-14.json",
 )
 # Reference material may be large (lecture PDFs, lab archive); only this folder is exempt from the size cap.
 REFERENCE = "_reference"
-MAX_BYTES = 2_000_000
+# Large enough for the offline dashboard of the Full run (~3.2 MB); raw shards and event logs stay out.
+MAX_BYTES = 4_000_000
 GROUPS = {
-    "docs": ("*.md", "*.html"),
+    "docs": ("*.md", "*.html", "*.png"),
     "infra/kubernetes": ("*.yaml",),
     "openalex_lake": ("*.py",),
-    "scripts": ("*.py", "*.ps1", "*.sh"),
+    "scripts": ("*.py", "*.ps1"),
     "sql": ("*.sql",),
     "sql/analytics": ("*.sql",),
     "manifests": ("works-20-gb.json", "works-40-gb.json"),
@@ -36,11 +37,17 @@ GROUPS = {
         "spark-kubernetes.join.tasks.json", "spark-local.join.executed.txt",
         "spark-local.join.tasks.json", "spark-local.metrics.json", "trino-analytics.json",
     ),
-    "evidence/s": ("*.md", "*.csv", "*.json", "*.png", "*.py"),
+    "evidence/s": ("*.md", "*.csv", "*.json", "*.png"),
     "evidence/s/trino-s": ("*.csv", "*.json"),
     "evidence/s/plans": ("*.txt", "*.json"),
     "evidence/s/skew-check": ("*.md", "*.txt", "*.json"),
+    "evidence/full": ("**/*.md", "**/*.csv", "**/*.json", "**/*.txt", "**/*.html", "**/*.log", "**/*.patch"),
     "tests": ("test_*.py",),
+    "report": ("*.docx", "*.pdf"),
+    "report/src": ("*.py", "*.sh", "Dockerfile"),
+    "report/src/diagrams": ("*.tex",),
+    "report/src/guide": ("*.tex",),
+    "report/src/slides": ("*.tex",),
 }
 
 

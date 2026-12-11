@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scientific Knowledge Lake</title>
 <style>
-:root{color-scheme:light;--ink:#102c29;--muted:#4a6260;--line:#ccdcda;--accent:#00665b}
-*{box-sizing:border-box}body{background:#f2f7f6;color:var(--ink);margin:0;font:16px system-ui,sans-serif}
+:root{color-scheme:light;--ink:#191919;--muted:#555555;--line:#d9dee5;--accent:#1b64be}
+*{box-sizing:border-box}body{background:#f4f6f9;color:var(--ink);margin:0;font:16px system-ui,sans-serif}
 main{max-width:76rem;margin:auto;padding:clamp(1rem,5vw,4rem)}header{margin-bottom:2rem}
 h1{font-size:clamp(1.75rem,5vw,3.3rem);letter-spacing:-.04em;margin:0 0 .55rem}h2{margin:1rem 0}
 p{line-height:1.5;color:var(--muted)}.controls{display:flex;gap:1rem;flex-wrap:wrap}
 label{display:grid;gap:.4rem;font-weight:650}select,input{min-height:2.65rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:white;color:var(--ink);font:inherit}
 .card{background:white;border:1px solid var(--line);border-radius:.75rem;padding:clamp(.8rem,3vw,1.65rem);margin-top:1.4rem}
 .scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:.65rem .7rem;border-bottom:1px solid var(--line)}
-th{white-space:nowrap;background:#eaf3f1}.bars{list-style:none;padding:0;margin:0;display:grid;gap:.65rem}
-.bars li{display:grid;gap:.3rem}.track{height:.55rem;background:#e3eeec;border-radius:.4rem}.bar{height:100%;background:var(--accent);border-radius:.4rem}.small{font-size:.94rem}
+th{white-space:nowrap;background:#eaf1fb}.bars{list-style:none;padding:0;margin:0;display:grid;gap:.65rem}
+.bars li{display:grid;gap:.3rem}.track{height:.55rem;background:#e3ebf7;border-radius:.4rem}.bar{height:100%;background:var(--accent);border-radius:.4rem}.small{font-size:.94rem}
 </style>
 <main>
 <header><h1>Scientific Knowledge Lake</h1><p id="scope"></p></header>
@@ -37,8 +37,15 @@ th{white-space:nowrap;background:#eaf3f1}.bars{list-style:none;padding:0;margin:
 <script id="payload" type="application/json"><!-- DATA --></script>
 <script>
 "use strict";
-const payload = JSON.parse(document.querySelector("#payload").textContent);
 const byId = id => document.getElementById(id);
+let payload;
+try { payload = JSON.parse(byId("payload").textContent); } catch (error) {
+  // Opened as the bare template: the suite fills the data in when it writes <run>/dashboard.html.
+  byId("scope").textContent = "Đây là khuôn mẫu chưa có dữ liệu. Mở evidence/full/dashboard.html, "
+    + "hoặc dashboard.html trong thư mục kết quả của một lượt chạy.";
+  document.querySelectorAll(".controls, .card").forEach(node => node.hidden = true);
+  throw error;
+}
 const view = byId("analysis"), year = byId("year"), filter = byId("filter");
 const number = new Intl.NumberFormat("vi-VN", {maximumFractionDigits: 2});
 const columns = {
@@ -58,7 +65,8 @@ const series = {
   country_collaboration:["Số ấn phẩm cộng tác","shared_works",r=>r.country_a+" – "+r.country_b],
   emerging_topics:["Mức thay đổi thị phần theo chủ đề","change_percentage_points",r=>r.topic_name]
 };
-const selectedRows = () => payload.analytics[view.value] || [];
+const counts = ["works","oa_known","oa_true","shared_works","recent_works","change_percentage_points"];
+const selectedRows =() => payload.analytics[view.value] || [];
 function render() {
   const key = view.value, field = key === "emerging_topics" ? "recent_year" : "publication_year";
   const needle = filter.value.trim().toLowerCase();
@@ -95,7 +103,8 @@ function render() {
     for(const field of fields){
       const value = row[field];
       line.insertCell().textContent = !value ? "—" : (
-        ["oa_share","recent_share","baseline_share"].includes(field) ? number.format(Number(value)*100)+" %" : value);
+        ["oa_share","recent_share","baseline_share"].includes(field) ? number.format(Number(value)*100)+" %" :
+        counts.includes(field) ? number.format(Number(value)) : value);
     }
   }
 }
@@ -103,7 +112,7 @@ function changeView() {
   const field = view.value === "emerging_topics" ? "recent_year" : "publication_year";
   const years = [...new Set(selectedRows().map(row=>row[field]))].filter(Boolean).sort((a,b)=>Number(b)-Number(a));
   year.replaceChildren(new Option("Tất cả năm",""),...years.map(value=>new Option(value,value)));
-  if(years.length) year.value = years[0];
+  if(years.length) year.value = years.includes(payload.default_year) ? payload.default_year : years[0];
   byId("filter-label").hidden = !["topic_year","emerging_topics"].includes(view.value);
   filter.value = "";
   render();

@@ -19,6 +19,43 @@ def median_iqr(values):
     return median(values), q3 - q1
 
 
+def slide_findings(largest, published, publication, by_case):
+    """One plain-language line per experiment, for the generated slides."""
+    def seconds(case, executors=2, profile=largest):
+        entries = by_case.get((profile, case, executors))
+        return median(row["seconds"] for row in entries) if entries else None
+
+    def task(case, key):
+        values = [row["tasks"][key] for row in by_case.get((largest, case, 2), []) if row["tasks"][key] is not None]
+        return median(values) if values else None
+
+    lines = []
+    joins = [(name.upper(), seconds("merge", profile=name.upper()), seconds("broadcast", profile=name.upper()))
+             for name in published]
+    joins = [f"{name} {merge / broadcast:.2f}×" for name, merge, broadcast in joins if merge and broadcast]
+    if joins:
+        lines.append("Broadcast join nhanh hơn sort-merge: " + ", ".join(joins) + ".")
+    scale = [(n, seconds("merge", n)) for n in (1, 2, 3, 4)]
+    scale = [(n, value) for n, value in scale if value]
+    if len(scale) > 1 and scale[0][0] == 1:
+        times = " → ".join(f"{value:.1f} s" for _, value in scale)
+        gains = ", ".join(f"{n} executor {scale[0][1] / value:.2f}×" for n, value in scale[1:])
+        lines.append(f"Scale-out trên {largest}: {times} (speedup {gains}).")
+    p95 = [task(case, "successful_task_p95_ms") for case in ("skew-off", "skew-on", "skew-salt")]
+    if all(value is not None for value in p95):
+        lines.append(f"Data skew: task p95 {p95[0]:.0f} ms khi tắt AQE, {p95[1]:.0f} ms với AQE skew join, "
+                     f"{p95[2]:.0f} ms với salting 16 bucket.")
+    layout = publication.get("layout") or {}
+    year, bucket = seconds("join-year"), seconds("join-bucket")
+    if "works_year_bucket" in layout and year and bucket:
+        lines.append(f"Layout year + bucket(16) sinh {layout['works_year_bucket']['files']:,} file so với "
+                     f"{layout['works_year']['files']:,}; join đa năm {bucket:.1f} s so với {year:.1f} s.")
+    fault, base = seconds("fault"), seconds("merge")
+    if fault and base:
+        lines.append(f"Mất executor giữa lúc join: lượt đo {fault:.1f} s so với {base:.1f} s khi không lỗi.")
+    return lines
+
+
 def build_outputs(folder, published, samples, complete):
     profile = list(published)[-1]
     publication = published[profile]
@@ -31,6 +68,8 @@ def build_outputs(folder, published, samples, complete):
         "snapshots": {name: str(snapshot) if snapshot is not None else None
                       for name, snapshot in publication["snapshots"].items()},
         "works": publication["quality"]["table_rows"]["works"],
+        # Open on the last complete year: OpenAlex has a few records dated in the future (2029, 2050...).
+        "default_year": str(publication["last_complete_year"]) if publication.get("last_complete_year") else None,
     }, ensure_ascii=False).replace("<", "\\u003c")
     (folder / "dashboard.html").write_text(
         DASHBOARD.read_text(encoding="utf-8").replace("<!-- DATA -->", dashboard_data), encoding="utf-8"
@@ -161,10 +200,11 @@ def build_outputs(folder, published, samples, complete):
             status = "Xác nhận mất executor trong cửa sổ đo. Fingerprint khớp Gold." if trial["fault"]["confirmed"] else (
                 "Chưa có sự kiện mất executor trong cửa sổ đo. Lượt này chưa xác nhận khả năng recovery."
             )
+            folders = ", ".join(f"`failure{n}/`" for n in range(1, len(fault) + 1))
             report += ["", "### Fault recovery", "", status, "",
                        f"Lượt đo {trial['seconds']:.2f} s với {trial['tasks']['unsuccessful_task_attempts']} "
-                       "task attempts chưa hoàn tất thành công. Xem các thư mục `failure1/`, `failure2/`, "
-                       "`failure3/` tương ứng với những lượt đã chạy.", ""]
+                       f"task attempts chưa hoàn tất thành công. Đã chạy {len(fault)} lượt (dừng ngay khi xác nhận "
+                       f"được mất executor, tối đa 3); log nằm ở {folders}.", ""]
 
     report += [
         "", "## Giới hạn", "",
@@ -210,7 +250,7 @@ def build_outputs(folder, published, samples, complete):
         f"{result['gold']['rows']:,} Gold groups."
         for name, result in published.items()
     ]
-    comparisons = [line[2:].replace("**", "").replace("`", "") for line in report if "×**" in line]
+    comparisons = slide_findings(profile.upper(), published, publication, by_case)
     comparisons = comparisons or ["Benchmark định lượng sẽ có khi chạy chế độ S hoặc Full."]
     experiment_rows = by_case.get((profile.upper(), "fault", 2), [])
     fault_summary = (
@@ -235,7 +275,7 @@ def build_outputs(folder, published, samples, complete):
             "Sản lượng theo topic, tổ chức và quốc gia. Theo dõi tỷ lệ OA và phân bố trích dẫn.",
             "Cộng tác quốc tế đếm work duy nhất theo từng cặp quốc gia và yêu cầu hai tác giả khác nhau.",
         ]),
-        ("Join và khả năng mở rộng", comparisons),
+        ("Kết quả thực nghiệm", comparisons),
         ("Fault recovery và giới hạn", [
             fault_summary,
             "Spark executors của kind dùng chung host. Kết quả mô tả tập con và tài nguyên đã đo.",

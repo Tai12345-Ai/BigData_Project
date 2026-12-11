@@ -1,0 +1,75 @@
+{
+  "quality": {
+    "table_rows": {
+      "works": 4010572,
+      "institutions": 143455,
+      "topics": 4516,
+      "work_topics": 10846797,
+      "work_institutions": 2545643,
+      "work_author_institutions": 3185591
+    },
+    "works_missing_year": 47919,
+    "works_missing_oa": 0,
+    "works_missing_citation_count": 0,
+    "works_with_primary_topic": 3615599,
+    "primary_topic_resolution": {
+      "matched": 3615599,
+      "total": 3615599,
+      "fraction": 1.0
+    },
+    "work_institution_resolution": {
+      "matched": 2545635,
+      "total": 2545643,
+      "fraction": 0.9999968573755236
+    },
+    "works_with_institution": 1973270,
+    "works_with_resolved_institution_and_topic": 1951909
+  },
+  "snapshots": {
+    "works": 1143329754576276737,
+    "institutions": 6402873477271577898,
+    "topics": 2695633127910689454,
+    "work_topics": 723966035832687777,
+    "work_institutions": 7014805442344835932,
+    "work_author_institutions": 3566658714297222967,
+    "gold_topic_country": 3455866828247813316,
+    "gold_topic_year": 1737383488362575880,
+    "gold_institution_year": 5309201856145933248,
+    "gold_country_year": 3923029779356987135,
+    "gold_citation_bins": 7894581789143261253,
+    "gold_country_collaboration": 3817967807806607376,
+    "gold_emerging_topics": 4762744586862712193
+  },
+  "gold": {
+    "rows": 664944,
+    "total": "2065664",
+    "hash_sum": "2628974441048014694168"
+  },
+  "layout": {},
+  "skew_keys": [],
+  "release": "2026-10-14",
+  "selection_sha256": "eee225371ed18dea32a692cb9386a410a0bd45f29f4f066f46da4dd3ea44c219",
+  "bronze": {
+    "works": {
+      "shards": 18,
+      "records": 4010572,
+      "compressed_bytes": 4993664326
+    },
+    "institutions": {
+      "shards": 83,
+      "records": 143455,
+      "compressed_bytes": 200441980
+    },
+    "topics": {
+      "shards": 6,
+      "records": 4516,
+      "compressed_bytes": 7130725
+    }
+  },
+  "last_complete_year": 2025,
+  "spark_version": "3.5.9",
+  "application_id": "spark-6d0386fe72864206bd47b81377f1a4a3",
+  "profile": "s",
+  "namespace": "lake.rawsfull02_s",
+  "executors": 2
+}

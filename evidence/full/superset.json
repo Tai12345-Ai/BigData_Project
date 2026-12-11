@@ -1,0 +1,17 @@
+{
+  "dashboard_id": 2,
+  "slug": "openalex-rawsfull02-l-retry1",
+  "schema": "rawsfull02_l_retry1",
+  "created": true,
+  "charts": {
+    "output": 9,
+    "oa": 10,
+    "citations": 11,
+    "topics": 12,
+    "map": 13,
+    "institutions": 14,
+    "collaboration": 15,
+    "emerging": 16
+  },
+  "open": "kubectl --kubeconfig data/runtime/openalex-lake.kubeconfig -n openalex-lake port-forward svc/superset 8088:8088, then http://localhost:8088/superset/dashboard/openalex-rawsfull02-l-retry1/ (user admin, password in data/runtime/superset.env)"
+}

@@ -4,6 +4,9 @@ param(
     [ValidateRange(1, 10)][int]$Repeats = 3,
     [ValidateRange(1, 16)][int]$ExecutorGiB = 3,
     [ValidateRange(1, 16)][int]$DriverGiB = 2,
+    [ValidateRange(1, 16)][int]$HeavyExecutorGiB = 6,
+    [ValidateRange(1, 16)][int]$HeavyDriverGiB = 3,
+    [string[]]$RetryProfile = @(),
     [ValidateRange(2, 4)][int]$MaxExecutors = 4,
     [ValidateRange(8, 1024)][int]$Partitions = 64,
     [ValidateRange(1, 8)][int]$DownloadWorkers = 3,
@@ -32,7 +35,7 @@ try {
     if ($Resume -and -not $existingRun) { throw '-Resume requires an existing run directory' }
     & python -B -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'
     if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 or newer is required' }
-    & "$PSScriptRoot/run-kubernetes-pilot.ps1" -SetupOnly -UseLoadedImage:$UseLoadedImage
+    & "$PSScriptRoot/setup-cluster.ps1" -UseLoadedImage:$UseLoadedImage
     $env:PYTHONPATH = $dependencies
     if (-not (Test-Path -LiteralPath (Join-Path $dependencies 'yaml/__init__.py'))) {
         & python -m pip install --disable-pip-version-check --no-cache-dir --target $dependencies 'PyYAML==6.0.3'
@@ -42,13 +45,15 @@ try {
         '--mode', $Mode.ToLowerInvariant(), '--run', $RunId,
         '--kubeconfig', (Join-Path $runtime 'openalex-lake.kubeconfig'),
         '--credentials', (Join-Path $runtime 'lake-s3.env'),
-        '--repeats', $Repeats, '--executor-gib', $ExecutorGiB, '--driver-gib', $DriverGiB, '--partitions', $Partitions,
+        '--repeats', $Repeats, '--executor-gib', $ExecutorGiB, '--driver-gib', $DriverGiB,
+        '--heavy-executor-gib', $HeavyExecutorGiB, '--heavy-driver-gib', $HeavyDriverGiB, '--partitions', $Partitions,
         '--max-executors', $MaxExecutors,
         '--download-workers', $DownloadWorkers, '--timeout-hours', $TimeoutHours.ToString([Globalization.CultureInfo]::InvariantCulture)
     )
     if ($RefreshRelease) { $suiteArgs += '--refresh-release' }
     if ($FrozenRelease) { $suiteArgs += '--frozen-release' }
     if ($Resume) { $suiteArgs += '--resume' }
+    foreach ($retry in $RetryProfile) { $suiteArgs += @('--retry-profile', $retry) }
     & python -B -m openalex_lake.suite @suiteArgs
     if ($LASTEXITCODE -ne 0) { throw "Suite $RunId stopped. Inspect data/suite/$RunId for logs." }
 } finally {

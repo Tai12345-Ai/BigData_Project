@@ -8,7 +8,7 @@ from subprocess import CompletedProcess
 
 import pytest
 
-from openalex_lake import kubernetes_pilot, suite
+from openalex_lake import cluster, suite
 from openalex_lake.benchmark_fetch import missing_shards
 from openalex_lake.snapshot import Selection
 from openalex_lake.suite import ANALYTICS, LAUNCH, PROFILES, render_job, validate_benchmarks
@@ -38,6 +38,36 @@ def test_render_kubernetes_payload():
     split_args = split["spec"]["template"]["spec"]["containers"][0]["args"]
     assert split_args[split_args.index("--driver-memory") + 1] == "2g"
     assert split_args[split_args.index("--executor-memory") + 1] == "3g"
+    assert "spark.executor.memoryOverhead=512m" in split_args
+    _, heavy = render_job("rportable03", "lake.rportable_l", "publish", selection, 2, "6g", 64, [], "3g",
+                          ("2048m", "1024m"))
+    heavy_args = heavy["spec"]["template"]["spec"]["containers"][0]["args"]
+    assert heavy_args[heavy_args.index("--executor-memory") + 1] == "6g"
+    assert "spark.executor.memoryOverhead=2048m" in heavy_args
+    assert "spark.driver.memoryOverhead=1024m" in heavy_args
+    assert "spark.executor.memoryOverhead=512m" not in heavy_args
+
+
+def test_superset_dataset_is_virtual_and_reused():
+    from openalex_lake.superset_dashboard import dataset_id
+
+    class Fake:
+        def __init__(self, existing):
+            self.existing, self.posted = existing, []
+
+        def find(self, resource, **equals):
+            return self.existing
+
+        def request(self, method, path, body=None, allow=()):
+            self.posted.append(body)
+            return {"id": 42}
+
+    fresh = Fake(None)
+    assert dataset_id(fresh, 1, "r1_l", "gold_topic_year") == 42
+    assert fresh.posted[0]["table_name"] == "r1_l__gold_topic_year"
+    assert fresh.posted[0]["sql"] == 'SELECT * FROM lake."r1_l"."gold_topic_year"'
+    reused = Fake(7)
+    assert dataset_id(reused, 1, "r1_l", "gold_topic_year") == 7 and not reused.posted
 
 
 def test_metrics_are_bound_to_job_group_and_sql_window(tmp_path):
@@ -74,9 +104,10 @@ def test_dashboard_preserves_snapshot_precision_and_sanitizes_embedded_rows(tmp_
     run = {"release": "2026-10-14", "namespace": "lake.rtest_pilot", "bronze": {},
            "quality": {"table_rows": {"works": 123}},
            "snapshots": {"gold_topic_country": snapshot},
-           "gold": {"rows": 10, "total": "12"}}
+           "gold": {"rows": 10, "total": "12"}, "last_complete_year": 2025}
     build_outputs(tmp_path, {"pilot": run}, [], True)
     dashboard = (tmp_path / "dashboard.html").read_text(encoding="utf-8")
+    assert '"default_year": "2025"' in dashboard
     assert '"gold_topic_country": "8123456789123456789"' in dashboard
     assert "<script>alert(1)</script>" not in dashboard
     assert "Kubernetes" in (tmp_path / "REPORT.md").read_text(encoding="utf-8")
@@ -95,11 +126,11 @@ def test_bronze_multipart_commits_conditionally_and_verifies_readback(monkeypatc
     boto3 = pytest.importorskip("boto3")
     from botocore.stub import Stubber
 
-    monkeypatch.setattr(kubernetes_pilot, "MULTIPART_BYTES", 5)
+    monkeypatch.setattr(cluster, "MULTIPART_BYTES", 5)
     client = boto3.client("s3", region_name="us-east-1", aws_access_key_id="test", aws_secret_access_key="test")
     body = b"test-shard"
     digest = sha256(body).hexdigest()
-    target = {"Bucket": kubernetes_pilot.BUCKET, "Key": "raw/test.gz"}
+    target = {"Bucket": cluster.BUCKET, "Key": "raw/test.gz"}
     upload = {**target, "UploadId": "test-upload"}
     parts = [{"PartNumber": 1, "ETag": '"part-1"'}, {"PartNumber": 2, "ETag": '"part-2"'}]
     with Stubber(client) as stub:
@@ -112,7 +143,7 @@ def test_bronze_multipart_commits_conditionally_and_verifies_readback(monkeypatc
         stub.add_response("complete_multipart_upload", {},
                           {**upload, "IfNoneMatch": "*", "MultipartUpload": {"Parts": parts}})
         stub.add_response("get_object", {"ContentLength": len(body), "Body": BytesIO(body)}, target)
-        kubernetes_pilot.store_and_verify(client, target["Key"], BytesIO(body), len(body), digest)
+        cluster.store_and_verify(client, target["Key"], BytesIO(body), len(body), digest)
         stub.assert_no_pending_responses()
 
 

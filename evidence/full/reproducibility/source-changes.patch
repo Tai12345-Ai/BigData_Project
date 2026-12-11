@@ -1,0 +1,70 @@
+diff --git a/openalex_lake/suite.py b/openalex_lake/suite.py
+index 2b60883..c22f4dc 100644
+--- a/openalex_lake/suite.py
++++ b/openalex_lake/suite.py
+@@ -235,6 +235,11 @@ def render_job(run, namespace, mode, selection, executors, memory, partitions, a
+                     "spark.scheduler.maxRegisteredResourcesWaitingTime": "120s"}
+     if mode == "publish":
+         replacements["spark.kubernetes.allocation.batch.size"] = str(executors)
++        if not namespace.endswith("_pilot"):
++            memory = "6g"
++            driver_memory = "3g"
++            replacements["spark.executor.memoryOverhead"] = "2048"
++            replacements["spark.driver.memoryOverhead"] = "1024"
+     driver = yaml.safe_load(Path("infra/kubernetes/driver.yaml").read_text().replace("@RUN@", run))
+     mounted = {
+         "__init__.py": "openalex_lake/__init__.py", "snapshot.py": "openalex_lake/snapshot.py",
+@@ -259,6 +264,11 @@ def render_job(run, namespace, mode, selection, executors, memory, partitions, a
+     job = yaml.safe_load(Path("infra/kubernetes/pilot-job.yaml").read_text().replace("@RUN@", run))
+     container = job["spec"]["template"]["spec"]["containers"][0]
+     spark = container["args"][:container["args"].index(LAUNCH)]
++    if run == "rawsfull02variants":
++        memory = "6g"
++        driver_memory = "3g"
++        replacements["spark.executor.memoryOverhead"] = "2048"
++        replacements["spark.driver.memoryOverhead"] = "1024"
+     spark[spark.index("--executor-memory") + 1] = memory
+     spark[spark.index("--driver-memory") + 1] = driver_memory or memory
+     spark[spark.index("--name") + 1] = f"openalex-{run}"
+@@ -344,6 +354,9 @@ def get_event_log(client, app_id, path):
+ def run_job(args, client, name, profile, mode, selection, executors, arguments, fault=False):
+     run = f"{args.run}{name}"
+     namespace = f"lake.{args.run}_{profile}"
++    if args.run == "rawsfull02" and profile == "l":
++        namespace = "lake.rawsfull02_l_retry1"
++
+     folder = args.work / name
+     folder.mkdir(exist_ok=args.resume)
+     pilot = profile == "pilot"
+diff --git a/openalex_lake/superset_dashboard.py b/openalex_lake/superset_dashboard.py
+index 768e8de..45ec240 100644
+--- a/openalex_lake/superset_dashboard.py
++++ b/openalex_lake/superset_dashboard.py
+@@ -63,14 +63,19 @@ def database_id(client):
+ 
+ 
+ def dataset_id(client, database, schema, table):
+-    created = client.request("POST", "/api/v1/dataset/",
+-                             {"database": database, "schema": schema, "table_name": table}, allow=(422,))
+-    if "_status" not in created:
+-        return created["id"]
+-    existing = client.find("dataset", table_name=table, schema=schema)
+-    if existing is None:
+-        raise RuntimeError(f"Superset could not register {schema}.{table}: {created['_detail'][:500]}")
+-    return existing
++    name = f"{schema}__{table}"
++    existing = client.find("dataset", table_name=name, schema=schema)
++    if existing is not None:
++        return existing
++
++    created = client.request("POST", "/api/v1/dataset/", {
++        "database": database,
++        "schema": schema,
++        "table_name": name,
++        "sql": f'SELECT * FROM lake."{schema}"."{table}"',
++    })
++
++    return created["id"]
+ 
+ 
+ def metric(sql, label):

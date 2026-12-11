@@ -1,0 +1,375 @@
+26/12/08 23:58:20 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/08 23:58:20 INFO SparkContext: Running Spark version 3.5.9
+26/12/08 23:58:20 INFO SparkContext: OS info Linux, 7.0.0-1021-aws, amd64
+26/12/08 23:58:20 INFO SparkContext: Java version 11.0.31
+26/12/08 23:58:20 INFO ResourceUtils: ==============================================================
+26/12/08 23:58:20 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/08 23:58:20 INFO ResourceUtils: ==============================================================
+26/12/08 23:58:20 INFO SparkContext: Submitted application: openalex-rawsfull02failure1
+26/12/08 23:58:20 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 512, script: , vendor: , cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 3072, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/08 23:58:20 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/08 23:58:20 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/08 23:58:21 INFO SecurityManager: Changing view acls to: spark
+26/12/08 23:58:21 INFO SecurityManager: Changing modify acls to: spark
+26/12/08 23:58:21 INFO SecurityManager: Changing view acls groups to: 
+26/12/08 23:58:21 INFO SecurityManager: Changing modify acls groups to: 
+26/12/08 23:58:21 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/08 23:58:21 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/12/08 23:58:21 INFO SparkEnv: Registering MapOutputTracker
+26/12/08 23:58:21 INFO SparkEnv: Registering BlockManagerMaster
+26/12/08 23:58:21 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/08 23:58:21 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/08 23:58:21 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/08 23:58:21 INFO DiskBlockManager: Created local directory at /var/data/spark-6644584a-bd0d-48e6-a083-263fa5d8fe7f/blockmgr-41b94c3f-9aa1-46ab-9630-50541411edee
+26/12/08 23:58:21 INFO MemoryStore: MemoryStore started with capacity 1048.8 MiB
+26/12/08 23:58:21 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/08 23:58:21 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/08 23:58:21 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/08 23:58:21 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/12/08 23:58:22 INFO ExecutorPodsAllocator: Going to request 2 executors from Kubernetes for ResourceProfile Id: 0, target: 2, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/12/08 23:58:22 INFO ExecutorPodsAllocator: Cannot list PVC resources. Please check account permissions.
+26/12/08 23:58:22 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/12/08 23:58:22 INFO NettyBlockTransferService: Server created on openalex-rawsfull02failure1-83058ba25817ff60-driver-svc.openalex-lake.svc 10.244.1.37:7079
+26/12/08 23:58:22 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/08 23:58:22 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, openalex-rawsfull02failure1-83058ba25817ff60-driver-svc.openalex-lake.svc, 7079, None)
+26/12/08 23:58:22 INFO BlockManagerMasterEndpoint: Registering block manager openalex-rawsfull02failure1-83058ba25817ff60-driver-svc.openalex-lake.svc:7079 with 1048.8 MiB RAM, BlockManagerId(driver, openalex-rawsfull02failure1-83058ba25817ff60-driver-svc.openalex-lake.svc, 7079, None)
+26/12/08 23:58:22 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, openalex-rawsfull02failure1-83058ba25817ff60-driver-svc.openalex-lake.svc, 7079, None)
+26/12/08 23:58:22 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, openalex-rawsfull02failure1-83058ba25817ff60-driver-svc.openalex-lake.svc, 7079, None)
+26/12/08 23:58:22 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/08 23:58:22 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/08 23:58:22 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/08 23:58:22 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/08 23:58:22 INFO MetricsSystemImpl: s3a-file-system metrics system started
+26/12/08 23:58:23 INFO SingleEventLogFileWriter: Logging events to s3a://lakehouse/spark-events/spark-6922d36e187f435faa70300c63a1968b.inprogress
+26/12/08 23:58:23 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to spark-events/spark-6922d36e187f435faa70300c63a1968b.inprogress. This is unsupported
+26/12/08 23:58:25 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.244.1.38:32980
+26/12/08 23:58:25 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.244.1.39:42894
+26/12/08 23:58:25 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.244.1.38:32982) with ID 1,  ResourceProfileId 0
+26/12/08 23:58:25 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.244.1.39:42898) with ID 2,  ResourceProfileId 0
+26/12/08 23:58:25 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.38:42653 with 1663.2 MiB RAM, BlockManagerId(1, 10.244.1.38, 42653, None)
+26/12/08 23:58:25 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 1.0
+26/12/08 23:58:25 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.39:44441 with 1663.2 MiB RAM, BlockManagerId(2, 10.244.1.39, 44441, None)
+OPENALEX_FAULT_UI_READY
+26/12/08 23:58:33 ERROR TaskSchedulerImpl: Lost executor 1 on 10.244.1.38: The executor with id 1 was deleted by a user or the framework.
+OPENALEX_PLAN_BEGIN openalex-fault-1
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(14) HashAggregate(keys=[], functions=[count(1), sum(cast(publication_count#0L as decimal(38,0))), sum(cast(xxhash64(publication_year#2, topic_id#14, country_code#12, publication_count#0L, 42) as decimal(38,0)))], output=[rows#53L, total#55, hash_sum#57])
+   +- ShuffleQueryStage 6
+      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=780]
+         +- *(13) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(publication_count#0L as decimal(38,0))), partial_sum(cast(xxhash64(publication_year#2, topic_id#14, country_code#12, publication_count#0L, 42) as decimal(38,0)))], output=[count#78L, sum#79, isEmpty#80, sum#81, isEmpty#82])
+            +- *(13) HashAggregate(keys=[publication_year#2, topic_id#14, country_code#12], functions=[count(distinct work_id#1)], output=[publication_year#2, topic_id#14, country_code#12, publication_count#0L])
+               +- *(13) HashAggregate(keys=[publication_year#2, topic_id#14, country_code#12], functions=[partial_count(distinct work_id#1)], output=[publication_year#2, topic_id#14, country_code#12, count#85L])
+                  +- *(13) HashAggregate(keys=[publication_year#2, topic_id#14, country_code#12, work_id#1], functions=[], output=[publication_year#2, topic_id#14, country_code#12, work_id#1])
+                     +- *(13) HashAggregate(keys=[publication_year#2, topic_id#14, country_code#12, work_id#1], functions=[], output=[publication_year#2, topic_id#14, country_code#12, work_id#1])
+                        +- *(13) Project [work_id#1, publication_year#2, country_code#12, topic_id#14]
+                           +- *(13) SortMergeJoin [primary_topic_id#4], [topic_id#14], Inner
+                              :- *(11) Sort [primary_topic_id#4 ASC NULLS FIRST], false, 0
+                              :  +- ShuffleQueryStage 5
+                              :     +- Exchange hashpartitioning(primary_topic_id#4, 64), ENSURE_REQUIREMENTS, [plan_id=680]
+                              :        +- *(10) Project [work_id#1, publication_year#2, primary_topic_id#4, country_code#12]
+                              :           +- *(10) SortMergeJoin [institution_id#9], [institution_id#10], Inner
+                              :              :- *(8) Sort [institution_id#9 ASC NULLS FIRST], false, 0
+                              :              :  +- ShuffleQueryStage 4
+                              :              :     +- Exchange hashpartitioning(institution_id#9, 64), ENSURE_REQUIREMENTS, [plan_id=476]
+                              :              :        +- *(7) Project [work_id#1, publication_year#2, primary_topic_id#4, institution_id#9]
+                              :              :           +- *(7) SortMergeJoin [work_id#1], [work_id#8], Inner
+                              :              :              :- *(5) Sort [work_id#1 ASC NULLS FIRST], false, 0
+                              :              :              :  +- ShuffleQueryStage 0
+                              :              :              :     +- Exchange hashpartitioning(work_id#1, 64), ENSURE_REQUIREMENTS, [plan_id=181]
+                              :              :              :        +- *(1) Filter ((isnotnull(publication_year#2) AND isnotnull(work_id#1)) AND isnotnull(primary_topic_id#4))
+                              :              :              :           +- *(1) ColumnarToRow
+                              :              :              :              +- BatchScan lake.rawsfull02_l_retry1.works[work_id#1, publication_year#2, primary_topic_id#4] lake.rawsfull02_l_retry1.works (branch=null) [filters=publication_year IS NOT NULL, work_id IS NOT NULL, primary_topic_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                              :              :              +- *(6) Sort [work_id#8 ASC NULLS FIRST], false, 0
+                              :              :                 +- ShuffleQueryStage 1
+                              :              :                    +- Exchange hashpartitioning(work_id#8, 64), ENSURE_REQUIREMENTS, [plan_id=197]
+                              :              :                       +- *(2) Filter (isnotnull(work_id#8) AND isnotnull(institution_id#9))
+                              :              :                          +- *(2) ColumnarToRow
+                              :              :                             +- BatchScan lake.rawsfull02_l_retry1.work_institutions[work_id#8, institution_id#9] lake.rawsfull02_l_retry1.work_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                              :              +- *(9) Sort [institution_id#10 ASC NULLS FIRST], false, 0
+                              :                 +- ShuffleQueryStage 2
+                              :                    +- Exchange hashpartitioning(institution_id#10, 64), ENSURE_REQUIREMENTS, [plan_id=217]
+                              :                       +- *(3) Filter (isnotnull(country_code#12) AND isnotnull(institution_id#10))
+                              :                          +- *(3) ColumnarToRow
+                              :                             +- BatchScan lake.rawsfull02_l_retry1.institutions[institution_id#10, country_code#12] lake.rawsfull02_l_retry1.institutions (branch=null) [filters=country_code IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                              +- *(12) Sort [topic_id#14 ASC NULLS FIRST], false, 0
+                                 +- ShuffleQueryStage 3
+                                    +- Exchange hashpartitioning(topic_id#14, 64), ENSURE_REQUIREMENTS, [plan_id=237]
+                                       +- *(4) Filter isnotnull(topic_id#14)
+                                          +- *(4) ColumnarToRow
+                                             +- BatchScan lake.rawsfull02_l_retry1.topics[topic_id#14] lake.rawsfull02_l_retry1.topics (branch=null) [filters=topic_id IS NOT NULL, groupedBy=] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[], functions=[count(1), sum(cast(publication_count#0L as decimal(38,0))), sum(cast(xxhash64(publication_year#2, topic_id#14, country_code#12, publication_count#0L, 42) as decimal(38,0)))], output=[rows#53L, total#55, hash_sum#57])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=117]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(publication_count#0L as decimal(38,0))), partial_sum(cast(xxhash64(publication_year#2, topic_id#14, country_code#12, publication_count#0L, 42) as decimal(38,0)))], output=[count#78L, sum#79, isEmpty#80, sum#81, isEmpty#82])
+         +- HashAggregate(keys=[publication_year#2, topic_id#14, country_code#12], functions=[count(distinct work_id#1)], output=[publication_year#2, topic_id#14, country_code#12, publication_count#0L])
+            +- HashAggregate(keys=[publication_year#2, topic_id#14, country_code#12], functions=[partial_count(distinct work_id#1)], output=[publication_year#2, topic_id#14, country_code#12, count#85L])
+               +- HashAggregate(keys=[publication_year#2, topic_id#14, country_code#12, work_id#1], functions=[], output=[publication_year#2, topic_id#14, country_code#12, work_id#1])
+                  +- HashAggregate(keys=[publication_year#2, topic_id#14, country_code#12, work_id#1], functions=[], output=[publication_year#2, topic_id#14, country_code#12, work_id#1])
+                     +- Project [work_id#1, publication_year#2, country_code#12, topic_id#14]
+                        +- SortMergeJoin [primary_topic_id#4], [topic_id#14], Inner
+                           :- Sort [primary_topic_id#4 ASC NULLS FIRST], false, 0
+                           :  +- Exchange hashpartitioning(primary_topic_id#4, 64), ENSURE_REQUIREMENTS, [plan_id=105]
+                           :     +- Project [work_id#1, publication_year#2, primary_topic_id#4, country_code#12]
+                           :        +- SortMergeJoin [institution_id#9], [institution_id#10], Inner
+                           :           :- Sort [institution_id#9 ASC NULLS FIRST], false, 0
+                           :           :  +- Exchange hashpartitioning(institution_id#9, 64), ENSURE_REQUIREMENTS, [plan_id=97]
+                           :           :     +- Project [work_id#1, publication_year#2, primary_topic_id#4, institution_id#9]
+                           :           :        +- SortMergeJoin [work_id#1], [work_id#8], Inner
+                           :           :           :- Sort [work_id#1 ASC NULLS FIRST], false, 0
+                           :           :           :  +- Exchange hashpartitioning(work_id#1, 64), ENSURE_REQUIREMENTS, [plan_id=89]
+                           :           :           :     +- Filter ((isnotnull(publication_year#2) AND isnotnull(work_id#1)) AND isnotnull(primary_topic_id#4))
+                           :           :           :        +- BatchScan lake.rawsfull02_l_retry1.works[work_id#1, publication_year#2, primary_topic_id#4] lake.rawsfull02_l_retry1.works (branch=null) [filters=publication_year IS NOT NULL, work_id IS NOT NULL, primary_topic_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                           :           :           +- Sort [work_id#8 ASC NULLS FIRST], false, 0
+                           :           :              +- Exchange hashpartitioning(work_id#8, 64), ENSURE_REQUIREMENTS, [plan_id=90]
+                           :           :                 +- Filter (isnotnull(work_id#8) AND isnotnull(institution_id#9))
+                           :           :                    +- BatchScan lake.rawsfull02_l_retry1.work_institutions[work_id#8, institution_id#9] lake.rawsfull02_l_retry1.work_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                           :           +- Sort [institution_id#10 ASC NULLS FIRST], false, 0
+                           :              +- Exchange hashpartitioning(institution_id#10, 64), ENSURE_REQUIREMENTS, [plan_id=98]
+                           :                 +- Filter (isnotnull(country_code#12) AND isnotnull(institution_id#10))
+                           :                    +- BatchScan lake.rawsfull02_l_retry1.institutions[institution_id#10, country_code#12] lake.rawsfull02_l_retry1.institutions (branch=null) [filters=country_code IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                           +- Sort [topic_id#14 ASC NULLS FIRST], false, 0
+                              +- Exchange hashpartitioning(topic_id#14, 64), ENSURE_REQUIREMENTS, [plan_id=106]
+                                 +- Filter isnotnull(topic_id#14)
+                                    +- BatchScan lake.rawsfull02_l_retry1.topics[topic_id#14] lake.rawsfull02_l_retry1.topics (branch=null) [filters=topic_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+
+OPENALEX_PLAN_END openalex-fault-1
+OPENALEX_SUITE={"results":[{"case":"fault","repeat":1,"group":"openalex-fault-1","seconds":63.04893508600071,"signature":{"rows":2685285,"total":"11859783","hash_sum":"-4460479066446966332446"},"settings":{"spark.sql.adaptive.enabled":"true","spark.sql.adaptive.skewJoin.enabled":"false","spark.sql.adaptive.forceOptimizeSkewedJoin":"false","spark.sql.adaptive.autoBroadcastJoinThreshold":"-1","spark.sql.autoBroadcastJoinThreshold":"-1","spark.sql.adaptive.coalescePartitions.enabled":"false","spark.sql.adaptive.localShuffleReader.enabled":"false","spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes":"2097152","spark.sql.adaptive.skewJoin.skewedPartitionFactor":"3","spark.sql.adaptive.advisoryPartitionSizeInBytes":"1048576"}}],"spark_version":"3.5.9","application_id":"spark-6922d36e187f435faa70300c63a1968b"}
+26/12/08 23:59:31 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.
+26/12/08 23:59:31 ERROR Utils: Uncaught exception in thread Thread-4
+io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/openalex-lake/services?labelSelector=spark-app-selector%3Dspark-6922d36e187f435faa70300c63a1968b. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. services is forbidden: User "system:serviceaccount:openalex-lake:spark" cannot deletecollection resource "services" in API group "" in the namespace "openalex-lake".
+	at io.fabric8.kubernetes.client.KubernetesClientException.copyAsCause(KubernetesClientException.java:238)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.waitForResult(OperationSupport.java:518)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleResponse(OperationSupport.java:535)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleDelete(OperationSupport.java:320)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.deleteAll(BaseOperation.java:504)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.delete(BaseOperation.java:469)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.$anonfun$stop$5(KubernetesClusterSchedulerBackend.scala:142)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.stop(KubernetesClusterSchedulerBackend.scala:143)
+	at org.apache.spark.scheduler.SchedulerBackend.stop(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.SchedulerBackend.stop$(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.cluster.CoarseGrainedSchedulerBackend.stop(CoarseGrainedSchedulerBackend.scala:54)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.$anonfun$stop$2(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.stop(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$stop$4(DAGScheduler.scala:3018)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.DAGScheduler.stop(DAGScheduler.scala:3018)
+	at org.apache.spark.SparkContext.$anonfun$stop$12(SparkContext.scala:2258)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2258)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2211)
+	at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:550)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+Caused by: io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/openalex-lake/services?labelSelector=spark-app-selector%3Dspark-6922d36e187f435faa70300c63a1968b. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. services is forbidden: User "system:serviceaccount:openalex-lake:spark" cannot deletecollection resource "services" in API group "" in the namespace "openalex-lake".
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:671)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:651)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.assertResponseCode(OperationSupport.java:597)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.lambda$handleResponse$0(OperationSupport.java:560)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:642)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2079)
+	at io.fabric8.kubernetes.client.http.StandardHttpClient.lambda$completeOrCancel$10(StandardHttpClient.java:140)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:859)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:837)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2079)
+	at io.fabric8.kubernetes.client.http.ByteArrayBodyHandler.onBodyDone(ByteArrayBodyHandler.java:52)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:859)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:837)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2079)
+	at io.fabric8.kubernetes.client.okhttp.OkHttpClientImpl$OkHttpAsyncBody.doConsume(OkHttpClientImpl.java:137)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	... 1 more
+26/12/08 23:59:31 ERROR Utils: Uncaught exception in thread Thread-4
+io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/openalex-lake/persistentvolumeclaims?labelSelector=spark-app-selector%3Dspark-6922d36e187f435faa70300c63a1968b. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. persistentvolumeclaims is forbidden: User "system:serviceaccount:openalex-lake:spark" cannot deletecollection resource "persistentvolumeclaims" in API group "" in the namespace "openalex-lake".
+	at io.fabric8.kubernetes.client.KubernetesClientException.copyAsCause(KubernetesClientException.java:238)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.waitForResult(OperationSupport.java:518)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleResponse(OperationSupport.java:535)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleDelete(OperationSupport.java:320)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.deleteAll(BaseOperation.java:504)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.delete(BaseOperation.java:469)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.$anonfun$stop$6(KubernetesClusterSchedulerBackend.scala:152)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.stop(KubernetesClusterSchedulerBackend.scala:153)
+	at org.apache.spark.scheduler.SchedulerBackend.stop(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.SchedulerBackend.stop$(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.cluster.CoarseGrainedSchedulerBackend.stop(CoarseGrainedSchedulerBackend.scala:54)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.$anonfun$stop$2(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.stop(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$stop$4(DAGScheduler.scala:3018)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.DAGScheduler.stop(DAGScheduler.scala:3018)
+	at org.apache.spark.SparkContext.$anonfun$stop$12(SparkContext.scala:2258)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2258)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2211)
+	at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:550)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+Caused by: io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/openalex-lake/persistentvolumeclaims?labelSelector=spark-app-selector%3Dspark-6922d36e187f435faa70300c63a1968b. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. persistentvolumeclaims is forbidden: User "system:serviceaccount:openalex-lake:spark" cannot deletecollection resource "persistentvolumeclaims" in API group "" in the namespace "openalex-lake".
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:671)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:651)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.assertResponseCode(OperationSupport.java:597)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.lambda$handleResponse$0(OperationSupport.java:560)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:642)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2079)
+	at io.fabric8.kubernetes.client.http.StandardHttpClient.lambda$completeOrCancel$10(StandardHttpClient.java:140)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:859)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:837)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2079)
+	at io.fabric8.kubernetes.client.http.ByteArrayBodyHandler.onBodyDone(ByteArrayBodyHandler.java:52)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:859)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:837)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2079)
+	at io.fabric8.kubernetes.client.okhttp.OkHttpClientImpl$OkHttpAsyncBody.doConsume(OkHttpClientImpl.java:137)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	... 1 more
+26/12/08 23:59:31 ERROR Utils: Uncaught exception in thread Thread-4
+io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/openalex-lake/pods?labelSelector=spark-app-selector%3Dspark-6922d36e187f435faa70300c63a1968b%2Cspark-role%3Dexecutor. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. pods is forbidden: User "system:serviceaccount:openalex-lake:spark" cannot deletecollection resource "pods" in API group "" in the namespace "openalex-lake".
+	at io.fabric8.kubernetes.client.KubernetesClientException.copyAsCause(KubernetesClientException.java:238)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.waitForResult(OperationSupport.java:518)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleResponse(OperationSupport.java:535)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleDelete(OperationSupport.java:320)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.deleteAll(BaseOperation.java:504)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.delete(BaseOperation.java:469)
+	at org.apache.spark.scheduler.cluster.k8s.ExecutorPodsAllocator.$anonfun$stop$1(ExecutorPodsAllocator.scala:545)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.cluster.k8s.ExecutorPodsAllocator.stop(ExecutorPodsAllocator.scala:546)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.stop(KubernetesClusterSchedulerBackend.scala:159)
+	at org.apache.spark.scheduler.SchedulerBackend.stop(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.SchedulerBackend.stop$(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.cluster.CoarseGrainedSchedulerBackend.stop(CoarseGrainedSchedulerBackend.scala:54)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.$anonfun$stop$2(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.stop(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$stop$4(DAGScheduler.scala:3018)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.DAGScheduler.stop(DAGScheduler.scala:3018)
+	at org.apache.spark.SparkContext.$anonfun$stop$12(SparkContext.scala:2258)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2258)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2211)
+	at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:550)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+Caused by: io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/openalex-lake/pods?labelSelector=spark-app-selector%3Dspark-6922d36e187f435faa70300c63a1968b%2Cspark-role%3Dexecutor. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. pods is forbidden: User "system:serviceaccount:openalex-lake:spark" cannot deletecollection resource "pods" in API group "" in the namespace "openalex-lake".
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:671)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:651)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.assertResponseCode(OperationSupport.java:597)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.lambda$handleResponse$0(OperationSupport.java:560)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:642)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2079)
+	at io.fabric8.kubernetes.client.http.StandardHttpClient.lambda$completeOrCancel$10(StandardHttpClient.java:140)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:859)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:837)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2079)
+	at io.fabric8.kubernetes.client.http.ByteArrayBodyHandler.onBodyDone(ByteArrayBodyHandler.java:52)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:859)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:837)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2079)
+	at io.fabric8.kubernetes.client.okhttp.OkHttpClientImpl$OkHttpAsyncBody.doConsume(OkHttpClientImpl.java:137)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	... 1 more
+26/12/08 23:59:31 ERROR Utils: Uncaught exception in thread Thread-4
+io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/openalex-lake/configmaps?labelSelector=spark-app-selector%3Dspark-6922d36e187f435faa70300c63a1968b%2Cspark-role%3Dexecutor. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. configmaps is forbidden: User "system:serviceaccount:openalex-lake:spark" cannot deletecollection resource "configmaps" in API group "" in the namespace "openalex-lake".
+	at io.fabric8.kubernetes.client.KubernetesClientException.copyAsCause(KubernetesClientException.java:238)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.waitForResult(OperationSupport.java:518)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleResponse(OperationSupport.java:535)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleDelete(OperationSupport.java:320)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.deleteAll(BaseOperation.java:504)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.delete(BaseOperation.java:469)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.$anonfun$stop$7(KubernetesClusterSchedulerBackend.scala:167)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.stop(KubernetesClusterSchedulerBackend.scala:168)
+	at org.apache.spark.scheduler.SchedulerBackend.stop(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.SchedulerBackend.stop$(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.cluster.CoarseGrainedSchedulerBackend.stop(CoarseGrainedSchedulerBackend.scala:54)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.$anonfun$stop$2(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.stop(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$stop$4(DAGScheduler.scala:3018)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.DAGScheduler.stop(DAGScheduler.scala:3018)
+	at org.apache.spark.SparkContext.$anonfun$stop$12(SparkContext.scala:2258)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2258)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2211)
+	at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:550)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+Caused by: io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/openalex-lake/configmaps?labelSelector=spark-app-selector%3Dspark-6922d36e187f435faa70300c63a1968b%2Cspark-role%3Dexecutor. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. configmaps is forbidden: User "system:serviceaccount:openalex-lake:spark" cannot deletecollection resource "configmaps" in API group "" in the namespace "openalex-lake".
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:671)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:651)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.assertResponseCode(OperationSupport.java:597)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.lambda$handleResponse$0(OperationSupport.java:560)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:642)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2079)
+	at io.fabric8.kubernetes.client.http.StandardHttpClient.lambda$completeOrCancel$10(StandardHttpClient.java:140)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:859)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:837)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2079)
+	at io.fabric8.kubernetes.client.http.ByteArrayBodyHandler.onBodyDone(ByteArrayBodyHandler.java:52)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:859)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:837)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2079)
+	at io.fabric8.kubernetes.client.okhttp.OkHttpClientImpl$OkHttpAsyncBody.doConsume(OkHttpClientImpl.java:137)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	... 1 more

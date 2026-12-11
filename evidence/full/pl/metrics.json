@@ -1,0 +1,141 @@
+{
+  "quality": {
+    "table_rows": {
+      "works": 28564239,
+      "institutions": 143455,
+      "topics": 4516,
+      "work_topics": 77161380,
+      "work_institutions": 17555035,
+      "work_author_institutions": 34595953
+    },
+    "works_missing_year": 1024335,
+    "works_missing_oa": 0,
+    "works_missing_citation_count": 0,
+    "works_with_primary_topic": 25720460,
+    "primary_topic_resolution": {
+      "matched": 25720460,
+      "total": 25720460,
+      "fraction": 1.0
+    },
+    "work_institution_resolution": {
+      "matched": 17554812,
+      "total": 17555035,
+      "fraction": 0.9999872970916891
+    },
+    "works_with_institution": 10789869,
+    "works_with_resolved_institution_and_topic": 10544373
+  },
+  "snapshots": {
+    "works": 5586864101688759246,
+    "institutions": 8848849524668243526,
+    "topics": 357118420504618291,
+    "work_topics": 8380398982276784341,
+    "work_institutions": 2627365713945431418,
+    "work_author_institutions": 4300342904140417681,
+    "gold_topic_country": 709731213079704633,
+    "gold_topic_year": 6464520431237504141,
+    "gold_institution_year": 6115347053924437666,
+    "gold_country_year": 8374438229188857586,
+    "gold_citation_bins": 6036282475887345913,
+    "gold_country_collaboration": 4814753565515503087,
+    "gold_emerging_topics": 6435768391608100292
+  },
+  "gold": {
+    "rows": 2685285,
+    "total": "11859783",
+    "hash_sum": "-4460479066446966332446"
+  },
+  "layout": {
+    "works_year": {
+      "files": 475,
+      "bytes": 214578632,
+      "year_candidate_files": 1,
+      "year_candidate_file_bytes": 17587147,
+      "file_size_p10_p50_p90": [
+        2134,
+        2915,
+        853151
+      ],
+      "build_and_metadata_seconds": 32.089476823999576
+    },
+    "works_year_bucket": {
+      "files": 5450,
+      "bytes": 239053434,
+      "year_candidate_files": 16,
+      "year_candidate_file_bytes": 18743055,
+      "file_size_p10_p50_p90": [
+        2099,
+        3259,
+        97138
+      ],
+      "build_and_metadata_seconds": 75.03356025999983
+    }
+  },
+  "skew_keys": [
+    {
+      "institution_id": "I4210108322",
+      "works": 3057819
+    },
+    {
+      "institution_id": "I1294671590",
+      "works": 84087
+    },
+    {
+      "institution_id": "I142606810",
+      "works": 80951
+    },
+    {
+      "institution_id": "I2801280572",
+      "works": 78901
+    },
+    {
+      "institution_id": "I19820366",
+      "works": 74267
+    },
+    {
+      "institution_id": "I136199984",
+      "works": 62178
+    },
+    {
+      "institution_id": "I27837315",
+      "works": 60009
+    },
+    {
+      "institution_id": "I74801974",
+      "works": 35578
+    },
+    {
+      "institution_id": "I40120149",
+      "works": 34441
+    },
+    {
+      "institution_id": "I1313323035",
+      "works": 33207
+    }
+  ],
+  "release": "2026-10-14",
+  "selection_sha256": "4ffcd33100468314ac5f4e8186b0fcd49c17cf826039ffd3d4f4857015dba8a1",
+  "bronze": {
+    "works": {
+      "shards": 112,
+      "records": 28564239,
+      "compressed_bytes": 39526182214
+    },
+    "institutions": {
+      "shards": 83,
+      "records": 143455,
+      "compressed_bytes": 200441980
+    },
+    "topics": {
+      "shards": 6,
+      "records": 4516,
+      "compressed_bytes": 7130725
+    }
+  },
+  "last_complete_year": 2025,
+  "spark_version": "3.5.9",
+  "application_id": "spark-bdcd62f92ce9401fadeb0225ca233f22",
+  "profile": "l",
+  "namespace": "lake.rawsfull02_l_retry1",
+  "executors": 2
+}

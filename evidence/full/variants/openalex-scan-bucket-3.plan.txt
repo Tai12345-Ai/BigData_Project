@@ -1,0 +1,16 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(2) HashAggregate(keys=[], functions=[count(1), sum(cast(citations#1871L as decimal(38,0))), sum(cast(xxhash64(work_id#1872, citations#1871L, 42) as decimal(38,0)))], output=[rows#1889L, total#1891, hash_sum#1893])
+   +- ShuffleQueryStage 0
+      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=8496]
+         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(citations#1871L as decimal(38,0))), partial_sum(cast(xxhash64(work_id#1872, citations#1871L, 42) as decimal(38,0)))], output=[count#1907L, sum#1908, isEmpty#1909, sum#1910, isEmpty#1911])
+            +- *(1) Project [work_id#1872, coalesce(cited_by_count#1876L, 0) AS citations#1871L]
+               +- *(1) ColumnarToRow
+                  +- BatchScan lake.rawsfull02_l_retry1.works_year_bucket[work_id#1872, publication_year#1873, cited_by_count#1876L] lake.rawsfull02_l_retry1.works_year_bucket (branch=null) [filters=publication_year IS NOT NULL, publication_year = 2025, groupedBy=] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[], functions=[count(1), sum(cast(citations#1871L as decimal(38,0))), sum(cast(xxhash64(work_id#1872, citations#1871L, 42) as decimal(38,0)))], output=[rows#1889L, total#1891, hash_sum#1893])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=8480]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(citations#1871L as decimal(38,0))), partial_sum(cast(xxhash64(work_id#1872, citations#1871L, 42) as decimal(38,0)))], output=[count#1907L, sum#1908, isEmpty#1909, sum#1910, isEmpty#1911])
+         +- Project [work_id#1872, coalesce(cited_by_count#1876L, 0) AS citations#1871L]
+            +- BatchScan lake.rawsfull02_l_retry1.works_year_bucket[work_id#1872, publication_year#1873, cited_by_count#1876L] lake.rawsfull02_l_retry1.works_year_bucket (branch=null) [filters=publication_year IS NOT NULL, publication_year = 2025, groupedBy=] RuntimeFilters: []
+

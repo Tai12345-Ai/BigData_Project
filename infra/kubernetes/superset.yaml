@@ -1,5 +1,5 @@
 # Superset dashboard and SQL Lab on top of Trino. Applied after the image is loaded into kind.
-# Credentials come from the superset-admin Secret that scripts/run-kubernetes-pilot.ps1 generates.
+# Credentials come from the superset-admin Secret that scripts/setup-cluster.ps1 generates.
 apiVersion: v1
 kind: ConfigMap
 metadata:
