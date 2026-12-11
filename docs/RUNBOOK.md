@@ -1,6 +1,10 @@
-# Chạy Scientific Knowledge Lake trên máy khác
+# Runbook: chạy và vận hành Scientific Knowledge Lake
 
-ZIP chuyển máy gồm code, manifest, evidence của pilot và S, cùng thư mục `_reference/` (đề và tài liệu môn học) làm ngữ cảnh. Máy đích dựng Kubernetes bằng kind, tải OpenAlex từ public S3, ghi Bronze vào SeaweedFS, xử lý Spark, publish Iceberg và kiểm tra qua Trino. Gói nén không chứa raw data, Docker images, kubeconfig, mật khẩu hay JAR tải về.
+Tài liệu này dành cho người chạy lại toàn bộ hệ thống trên máy khác hoặc trên cloud: tài nguyên cần có, các tham số, cách chạy tiếp khi bị ngắt và cách xử lý sự cố. Phần tổng quan nằm trong [README](../README.md).
+
+## Gói ZIP chuyển máy
+
+ZIP chuyển máy gồm code, manifest, evidence của pilot, S và lượt Full đã chạy (`evidence/full/`), cùng thư mục `_reference/` (đề và tài liệu môn học) làm ngữ cảnh. Máy đích dựng Kubernetes bằng kind, tải OpenAlex từ public S3, ghi Bronze vào SeaweedFS, xử lý Spark, publish Iceberg và kiểm tra qua Trino. Gói nén không chứa raw data, Docker images, kubeconfig, mật khẩu hay JAR tải về.
 
 ## Chuẩn bị máy đích
 
@@ -34,11 +38,19 @@ Mỗi lượt dùng namespace Iceberg riêng. Driver publish DQ và snapshot IDs
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-full.ps1 -Mode Full -RefreshRelease
 ```
 
-Có thể đặt `-Repeats 3 -ExecutorGiB 3 -DriverGiB 2 -Partitions 64 -DownloadWorkers 3 -TimeoutHours 6` (giá trị mặc định). Mỗi pod Spark xin bộ nhớ bằng heap cộng 512 MiB overhead. Với mặc định, lượt 4 executor cần khoảng 4 × 3,5 + 2,5 = 16,5 GiB cho Spark, cộng khoảng 4 GiB cho Trino, SeaweedFS, Iceberg REST và control plane. Hai node kind cùng báo toàn bộ RAM của host, nên scheduler không chặn được việc xin quá RAM thật. Nếu RAM cấp cho Docker ít hơn khoảng 24 GiB, hãy giảm `-ExecutorGiB` hoặc `-MaxExecutors` thay vì để kube API bị nghẽn. Mỗi ứng dụng Spark có timeout riêng. Dùng cùng tài nguyên, version, SQL và lock khi lặp. Nếu đã setup xong và dùng cùng image trong kind, thêm `-UseLoadedImage`; nếu sửa code hoặc thay image, dùng lệnh chuẩn. Khi đã có run, chạy lại dùng run ID mới (mặc định tự sinh) và giữ bằng chứng cũ.
+Có thể đặt `-Repeats 3 -ExecutorGiB 3 -DriverGiB 2 -HeavyExecutorGiB 6 -HeavyDriverGiB 3 -Partitions 64 -DownloadWorkers 3 -TimeoutHours 6` (giá trị mặc định). `ExecutorGiB`/`DriverGiB` dùng cho benchmark join, scale-out và fault, với 512 MiB overhead mỗi pod. `HeavyExecutorGiB`/`HeavyDriverGiB` dùng cho bước publish S/M/L và job `variants` (layout và skew), với overhead 2048/1024 MiB. Lượt Full trên server 30 GiB cần mức này, vì 3 GiB không đủ để publish L. Lượt nặng nhất cần khoảng 2 × 8 + 4 = 20 GiB cho Spark. Lượt 4 executor của benchmark cần khoảng 4 × 3,5 + 2,5 = 16,5 GiB cho Spark, cộng khoảng 4 GiB cho Trino, SeaweedFS, Iceberg REST và control plane. Hai node kind cùng báo toàn bộ RAM của host, nên scheduler không chặn được việc xin quá RAM thật. Nếu RAM cấp cho Docker ít hơn khoảng 24 GiB, hãy giảm `-ExecutorGiB` hoặc `-MaxExecutors` thay vì để kube API bị nghẽn. Mỗi ứng dụng Spark có timeout riêng. Dùng cùng tài nguyên, version, SQL và lock khi lặp. Nếu đã setup xong và dùng cùng image trong kind, thêm `-UseLoadedImage`; nếu sửa code hoặc thay image, dùng lệnh chuẩn. Khi đã có run, chạy lại dùng run ID mới (mặc định tự sinh) và giữ bằng chứng cũ.
 
 Mặc định scale-out đo 1, 2 và 4 executor. Trên máy có ít RAM cho Docker, `-MaxExecutors 3` dùng ba mức 1, 2 và 3, còn `-MaxExecutors 2` dùng hai mức 1 và 2. Báo cáo lưu số executor thực sự có task trong từng lượt.
 
 Nếu runner dừng vì gián đoạn kết nối trong khi Spark job còn chạy hoặc đã hoàn thành, dùng `-Resume -UseLoadedImage -RunId <run>` với cùng chế độ và cấu hình. Runner kết nối lại Job cũ hoặc dùng metrics đã lưu. Spark job báo `Failed` cần được chẩn đoán trước khi bắt đầu một lượt mới.
+
+Nếu bước publish của một profile thất bại (ví dụ L hết bộ nhớ), bảng Iceberg viết dở không thể ghi đè. Sau khi chỉnh tài nguyên, chạy tiếp cùng run và cho profile đó một namespace mới:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-full.ps1 -Mode Full -Resume -UseLoadedImage -RunId <run> -RetryProfile l
+```
+
+Profile `l` khi đó dùng namespace `<run>_l_retry1`, các job và thư mục mang hậu tố `retry1` (`plretry1/`, `blretry1/`, `scale1retry1/`…). Thư mục của lần lỗi được giữ lại làm bằng chứng. Nếu phải chạy lại thêm lần nữa, dùng `-RetryProfile l=retry2`. Các profile đã xong vẫn dùng lại kết quả đã lưu.
 
 ### Tải riêng phần raw còn thiếu sau S
 

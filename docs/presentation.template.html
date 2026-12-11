@@ -4,13 +4,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scientific Knowledge Lake — trình bày</title>
 <style>
-body{margin:0;font:1.1rem system-ui,sans-serif;background:#eaf4f1;color:#102c29}
+body{margin:0;font:1.1rem system-ui,sans-serif;background:#eef2f8;color:#191919}
 main{max-width:72rem;margin:auto;padding:clamp(1rem,6vw,5rem)}
-section{box-sizing:border-box;min-height:65vh;padding:clamp(1.5rem,5vw,5rem);background:white;border-top:.5rem solid #00665b}
+section{box-sizing:border-box;min-height:65vh;padding:clamp(1.5rem,5vw,5rem);background:white;border-top:.5rem solid #1b64be}
 h1{font-size:clamp(2rem,5vw,4.5rem);letter-spacing:-.055em;line-height:1.05;margin:0 0 1.5rem}
 p,li{line-height:1.55}li{margin:.7rem 0}nav{display:flex;align-items:center;gap:1rem;padding:1rem 0}
-button{font:inherit;padding:.6rem 1rem;border:1px solid #00665b;border-radius:.3rem;background:white;color:#06433a}
-a{color:#00665b}@media print{main{padding:0}section,section[hidden]{display:block;break-after:page;min-height:85vh}nav{display:none}}
+button{font:inherit;padding:.6rem 1rem;border:1px solid #1b64be;border-radius:.3rem;background:white;color:#0e3d7e}
+a{color:#1b64be}@media print{main{padding:0}section,section[hidden]{display:block;break-after:page;min-height:85vh}nav{display:none}}
 </style>
 <main>
 <!-- SLIDES -->
@@ -22,6 +22,14 @@ a{color:#00665b}@media print{main{padding:0}section,section[hidden]{display:bloc
 <script>
 const slides = [...document.querySelectorAll("main > section")];
 const previous = document.querySelector("#previous"), next = document.querySelector("#next");
+if (!slides.length) {
+  // Opened as the bare template: the suite writes the slides into <run>/presentation.html.
+  const note = document.createElement("section");
+  note.innerHTML = "<h1>Khuôn mẫu chưa có nội dung</h1><p>Mở evidence/full/presentation.html, "
+    + "hoặc presentation.html trong thư mục kết quả của một lượt chạy.</p>";
+  document.querySelector("main").prepend(note);
+  slides.push(note);
+}
 let current = 0;
 function show(index) {
   current = Math.min(slides.length - 1, Math.max(0, index));

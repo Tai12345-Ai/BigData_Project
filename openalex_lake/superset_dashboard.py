@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 
-from openalex_lake.kubernetes_pilot import object_store_forward
+from openalex_lake.cluster import object_store_forward
 from openalex_lake.snapshot import json_bytes
 
 
@@ -63,14 +63,20 @@ def database_id(client):
 
 
 def dataset_id(client, database, schema, table):
-    created = client.request("POST", "/api/v1/dataset/",
-                             {"database": database, "schema": schema, "table_name": table}, allow=(422,))
-    if "_status" not in created:
-        return created["id"]
-    existing = client.find("dataset", table_name=table, schema=schema)
-    if existing is None:
-        raise RuntimeError(f"Superset could not register {schema}.{table}: {created['_detail'][:500]}")
-    return existing
+    """A virtual dataset named <schema>__<table>, one per run.
+
+    Every run publishes the same Gold table names in its own schema. Registering them as physical
+    datasets was rejected on the full cloud run, so each run gets an explicitly qualified SELECT with a
+    run-unique name; reruns find and reuse it.
+    """
+    name = f"{schema}__{table}"
+    existing = client.find("dataset", table_name=name, schema=schema)
+    if existing is not None:
+        return existing
+    return client.request("POST", "/api/v1/dataset/", {
+        "database": database, "schema": schema, "table_name": name,
+        "sql": f'SELECT * FROM lake."{schema}"."{table}"',
+    })["id"]
 
 
 def metric(sql, label):

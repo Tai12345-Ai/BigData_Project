@@ -1,0 +1,20 @@
+{
+  "row_count": "100",
+  "total": "114",
+  "namespace": "lake.rawsfull02_pilot",
+  "snapshots": {
+    "works": 640868742684937606,
+    "institutions": 6452238394731850663,
+    "topics": 4748158432215477662,
+    "work_topics": 7445071566485205466,
+    "work_institutions": 1698348534560381328,
+    "work_author_institutions": 6770215342979495964,
+    "gold_topic_country": 2508830560191007361,
+    "gold_topic_year": 1163872969078938581,
+    "gold_institution_year": 2514943886080445496,
+    "gold_country_year": 2731451185168489043,
+    "gold_citation_bins": 497605187714259645,
+    "gold_country_collaboration": 4096219171039509955,
+    "gold_emerging_topics": 5896175015782690469
+  }
+}

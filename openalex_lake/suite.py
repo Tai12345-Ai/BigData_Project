@@ -14,7 +14,7 @@ from time import monotonic, sleep
 from urllib.error import URLError
 from urllib.request import urlopen
 
-from openalex_lake.kubernetes_pilot import BUCKET, EXPECTED, kube, object_store_forward, store_and_verify
+from openalex_lake.cluster import BUCKET, kube, object_store_forward, store_and_verify
 from openalex_lake.snapshot import (
     Selection, download_shard, fetch_manifest, json_bytes, select_shards, validate_local, write_immutable,
 )
@@ -38,6 +38,8 @@ ANALYTICS = {
     "emerging_topics": ("change_percentage_points DESC, topic_id", 50),
 }
 EXPECTED_CONTEXT = "kind-openalex-lake"
+# SHA-256 of the sorted pilot Gold rows, agreed by the SQLite/Python reference (evidence/day1).
+EXPECTED = "36cf187f1ae440a54198d146fc3237282bc48a6f514cf3d9a1d56ab75239982d"
 LAUNCH = "local:///opt/openalex-payload/launch.py"
 
 
@@ -161,7 +163,7 @@ def stage_sources(args, names, client):
 
         def verify_manifest():
             if sha256(fetch_manifest()).hexdigest() != selection.upstream_sha256:
-                raise ValueError("OpenAlex upstream manifest changed. See RUN_REMOTE.md about --refresh-release.")
+                raise ValueError("OpenAlex upstream manifest changed. See docs/RUNBOOK.md about --refresh-release.")
 
         if unresolved:
             verify_manifest()
@@ -225,7 +227,9 @@ def stage_sources(args, names, client):
         yield name, selection
 
 
-def render_job(run, namespace, mode, selection, executors, memory, partitions, arguments, driver_memory=None):
+def render_job(run, namespace, mode, selection, executors, memory, partitions, arguments, driver_memory=None,
+               overhead=None):
+    """overhead: optional (executor, driver) off-heap sizes such as ("2048m", "1024m")."""
     import yaml
 
     replacements = {"spark.executor.instances": str(executors), "spark.sql.shuffle.partitions": str(partitions),
@@ -233,6 +237,8 @@ def render_job(run, namespace, mode, selection, executors, memory, partitions, a
                     "spark.sql.ansi.enabled": "true",
                     "spark.scheduler.minRegisteredResourcesRatio": "1.0",
                     "spark.scheduler.maxRegisteredResourcesWaitingTime": "120s"}
+    if overhead:
+        replacements["spark.executor.memoryOverhead"], replacements["spark.driver.memoryOverhead"] = overhead
     if mode == "publish":
         replacements["spark.kubernetes.allocation.batch.size"] = str(executors)
     driver = yaml.safe_load(Path("infra/kubernetes/driver.yaml").read_text().replace("@RUN@", run))
@@ -341,15 +347,30 @@ def get_event_log(client, app_id, path):
     raise RuntimeError(f"Completed Spark event log unavailable: {prefix}")
 
 
+HEAVY_OVERHEAD = ("2048m", "1024m")
+
+
 def run_job(args, client, name, profile, mode, selection, executors, arguments, fault=False):
+    # A retried profile gets a fresh Iceberg namespace (publish uses CREATE, so a half-written attempt
+    # cannot be reused) and fresh job/folder names; the failed attempt stays on disk as evidence.
+    retry = args.retry.get(profile, "")
+    name = f"{name}{retry}"
     run = f"{args.run}{name}"
-    namespace = f"lake.{args.run}_{profile}"
+    namespace = f"lake.{args.run}_{profile}" + (f"_{retry}" if retry else "")
     folder = args.work / name
     folder.mkdir(exist_ok=args.resume)
     pilot = profile == "pilot"
-    payload, job = render_job(run, namespace, mode, selection, executors,
-                              "1g" if pilot else args.memory, args.partitions, arguments,
-                              "1g" if pilot else args.driver_memory)
+    # Publishing Silver/Gold and the layout/skew variants hold the most state per task; the
+    # join/scale/fault benchmarks keep the standard size so their numbers stay comparable.
+    heavy = not pilot and (mode == "publish" or name.startswith("variants"))
+    if pilot:
+        memory, driver_memory, overhead = "1g", "1g", None
+    elif heavy:
+        memory, driver_memory, overhead = args.heavy_memory, args.heavy_driver_memory, HEAVY_OVERHEAD
+    else:
+        memory, driver_memory, overhead = args.memory, args.driver_memory, None
+    payload, job = render_job(run, namespace, mode, selection, executors, memory, args.partitions, arguments,
+                              driver_memory, overhead)
     write_immutable(folder / "job.json", json_bytes(job))
     metrics = folder / "metrics.json"
     if args.resume and metrics.is_file():
@@ -541,6 +562,12 @@ def main():
     parser.add_argument("--executor-gib", type=int, choices=range(1, 17), default=3)
     parser.add_argument("--driver-gib", type=int, choices=range(1, 17), default=2,
                         help="Driver heap; it only collects small results, so it can stay below executor memory")
+    parser.add_argument("--heavy-executor-gib", type=int, choices=range(1, 17), default=6,
+                        help="Executor heap for publishing S/M/L and for the layout/skew variants")
+    parser.add_argument("--heavy-driver-gib", type=int, choices=range(1, 17), default=3)
+    parser.add_argument("--retry-profile", action="append", default=[], metavar="PROFILE[=TAG]",
+                        help="Rerun a profile whose publish failed into a fresh namespace and folders "
+                             "(TAG defaults to retry1); use with --resume")
     parser.add_argument("--max-executors", type=int, choices=(2, 3, 4), default=4)
     parser.add_argument("--partitions", type=int, metavar="8–1024", default=64)
     parser.add_argument("--download-workers", type=int, choices=range(1, 9), default=3)
@@ -555,8 +582,17 @@ def main():
         parser.error("--partitions must be in 8–1024")
     if call(args.kubeconfig, "config", "current-context").strip() != EXPECTED_CONTEXT:
         raise ValueError(f"Required isolated cluster context: {EXPECTED_CONTEXT}")
+    args.retry = {}
+    for item in args.retry_profile:
+        profile, _, tag = item.partition("=")
+        tag = tag or "retry1"
+        if profile not in ("s", "m", "l") or not re.fullmatch(r"[a-z][a-z0-9]{0,7}", tag):
+            parser.error("--retry-profile takes s, m or l, optionally =TAG of 1-8 lowercase letters/digits")
+        args.retry[profile] = tag
     args.memory = f"{args.executor_gib}g"
     args.driver_memory = f"{args.driver_gib}g"
+    args.heavy_memory = f"{args.heavy_executor_gib}g"
+    args.heavy_driver_memory = f"{args.heavy_driver_gib}g"
     args.work = args.out / args.run
     if args.resume and not args.work.is_dir():
         parser.error("--resume requires an existing run directory")

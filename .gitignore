@@ -1,6 +1,7 @@
 __pycache__/
 .pytest_cache/
 .venv/
+.vscode/
 .env
 # Raw OpenAlex shards, run outputs, kubeconfig and generated credentials stay on the machine.
 /data/*
@@ -8,8 +9,13 @@ __pycache__/
 !/data/openalex/
 /data/openalex/*
 !/data/openalex/upstream/
-/.reference-review-*/
 # Course material is shared only inside the ZIP, not in the repository.
 /_reference/
 # Build output of scripts/package_remote.py.
 /dist/
+# Full run archives (Spark event logs, ~11 MB+); the lightweight extract lives in evidence/full/.
+/evidence/*.tar.gz
+# Report build inputs (figures, TikZ/LaTeX/python sources) are rebuilt from evidence and travel in the ZIP;
+# the repository keeps only the finished report and guide.
+/report/src/
+/report/figures/
