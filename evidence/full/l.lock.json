@@ -1,0 +1,1217 @@
+{
+  "version": 1,
+  "source_manifest": "https://openalex.s3.amazonaws.com/data/jsonl/manifest.json",
+  "release": "2026-10-14",
+  "upstream_sha256": "2b3d611b3ec93912b7b655ee139310936048a689c0f3508052a73af03a6c453f",
+  "profile": "benchmark",
+  "seed": "bdsp-project-4-v1",
+  "works_budget_bytes": 40000000000,
+  "shards": [
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-02/part_0006.gz",
+      "compressed_bytes": 473778053,
+      "records": 220539,
+      "sha256": "5ba18374f66e004fc5775030b56162d39ec0b84da744b361891ddbe62d103d74"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-21/part_0080.gz",
+      "compressed_bytes": 539059972,
+      "records": 400000,
+      "sha256": "c8ee5237d83a00b418714f986f46b49886ea14a9d1e7372722657a20af169a1f"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-01-08/part_0000.gz",
+      "compressed_bytes": 10271945,
+      "records": 12570,
+      "sha256": "31c1aeae5db671b05c60fb3c9738e71a4a98bc8564d981c50c67ffecba02f370"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0010.gz",
+      "compressed_bytes": 232691252,
+      "records": 400000,
+      "sha256": "630a3ef89a1bcec5dc0353a0c58d5b457ec8a3eede462d609f91bfe98c7361e5"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-08/part_0000.gz",
+      "compressed_bytes": 664969932,
+      "records": 347083,
+      "sha256": "d9ce31c27cc4768725c8a0508a830131327b1ffe8dd30828e7491fef75aac0c4"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0007.gz",
+      "compressed_bytes": 139513715,
+      "records": 287881,
+      "sha256": "281ad1fafa0a478243678efd4d47175e4ca85460d86465c548429a088d4da45b"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-03-05/part_0000.gz",
+      "compressed_bytes": 14088007,
+      "records": 18404,
+      "sha256": "6cd24c7b87eaa78c52aa1bbfc88261c2b20930b513de8770e38d15387d598ce3"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0034.gz",
+      "compressed_bytes": 231788587,
+      "records": 400000,
+      "sha256": "d790218a8e8d2589fe76bed6964a0aa13828a6b1ecd0e05747c70f1b5a16296f"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0095.gz",
+      "compressed_bytes": 139990265,
+      "records": 288534,
+      "sha256": "0482ccc5c83368aac17300748344679d54dd96074b0309fb21c30049acab3267"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-01/part_0011.gz",
+      "compressed_bytes": 582059949,
+      "records": 297027,
+      "sha256": "278f5f9886dd5a853dcb0d1551c11051d9115ebd7aa3152473ae2f20bf5b5a34"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-05-21/part_0002.gz",
+      "compressed_bytes": 754222622,
+      "records": 400000,
+      "sha256": "ec6fcfdb84b879007c07a03a9f7e6541a8e614a0f4cc50bd99c60ccaee7d31dc"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-24/part_0005.gz",
+      "compressed_bytes": 41251706,
+      "records": 23938,
+      "sha256": "35e0ce9589b53db44c20d92701b92eaaad3ed290395c25c9618b774dba97883b"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-01-28/part_0000.gz",
+      "compressed_bytes": 3093978,
+      "records": 4370,
+      "sha256": "9ab0c62e880aa8e2d693f407eeadb436f65ffc3884e890b30410563e61d7df40"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-10-29/part_0000.gz",
+      "compressed_bytes": 1927,
+      "records": 2,
+      "sha256": "e81e72e0073d3af9bbb83a71d3b96cf1c5b905f4f8db8f8160d9188e2dae25c6"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-11-06/part_0072.gz",
+      "compressed_bytes": 367762524,
+      "records": 400000,
+      "sha256": "34116d0de8f784727f7a4c9a2c6005d90882c15972e60e6eced0a7389d48100b"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0129.gz",
+      "compressed_bytes": 503302236,
+      "records": 304200,
+      "sha256": "b9edb2a0e881135375678048439c3c9b959ff28af3c3433f412dfea8e599c8e1"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-28/part_0004.gz",
+      "compressed_bytes": 294988837,
+      "records": 204814,
+      "sha256": "2570a35a81be4e93101f297bea19f920de9da7daa262c3a649041d63b5bcd7ed"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-01-02/part_0000.gz",
+      "compressed_bytes": 828819,
+      "records": 1210,
+      "sha256": "7e41ad48b4bbd4d01d7091c5d8a70be94115d2e4ea75b909989ceee5e5ec4490"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-24/part_0006.gz",
+      "compressed_bytes": 681967993,
+      "records": 400000,
+      "sha256": "8cb62e1a70c81036e79f751c7b21b748306e778dde5bc3ca62e34a702efd7c42"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-21/part_0006.gz",
+      "compressed_bytes": 737157158,
+      "records": 392594,
+      "sha256": "aeec514bc7469b954da7c94e1fc2840eb3738cdf907110d39b6388b9e46f2c9b"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-04-25/part_0000.gz",
+      "compressed_bytes": 3237273,
+      "records": 4182,
+      "sha256": "2d057dfc0d4f538c8f7f7ccf8d1722cce77031233a82a63184e80034098c494c"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-16/part_0001.gz",
+      "compressed_bytes": 541071821,
+      "records": 327208,
+      "sha256": "3db595a0aba192292b7d44659369dead7634aa298f613e239bedea2c2dd9a782"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-07-05/part_0000.gz",
+      "compressed_bytes": 2526793,
+      "records": 2340,
+      "sha256": "585ccf30a2bd25d07c16126d5871b00f4d64f5d1b059a97377f9e53ed5e1fa02"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-11/part_0008.gz",
+      "compressed_bytes": 315642640,
+      "records": 225957,
+      "sha256": "b77ad0c6204e4faabc6e6fa74f565723a5a6d2d9542753de1bcc463b8fd537d5"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-03/part_0003.gz",
+      "compressed_bytes": 178889936,
+      "records": 188405,
+      "sha256": "509ccd16f4e85851cd28d097c57f96623a3a10f2df81ae8fa8075207b7c79606"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-14/part_0105.gz",
+      "compressed_bytes": 659031044,
+      "records": 315593,
+      "sha256": "d465a3d73baac6b5fa509cbc82b3331fe6c2eba049f97aef75434cfcfb58194d"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-25/part_0006.gz",
+      "compressed_bytes": 491725827,
+      "records": 333783,
+      "sha256": "281f74b22b5b8c9a1f417b4e65f5627b2e6a31ba2d607903de55dd110d39c04c"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-21/part_0082.gz",
+      "compressed_bytes": 542993594,
+      "records": 400000,
+      "sha256": "f172658ef307d0d127158d6d6fc0f762b740885972eabfb695dae12a989aa0b2"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0001.gz",
+      "compressed_bytes": 504036705,
+      "records": 304988,
+      "sha256": "42ee116aa72b77f34fde2d4ddce96a8ad6672e85cc4a06d7bf7bead8d9fed0d5"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-07-01/part_0023.gz",
+      "compressed_bytes": 79815829,
+      "records": 189894,
+      "sha256": "00e0327949eef810516957fca16951b292313451b4c127957579f828dd88945f"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-02/part_0011.gz",
+      "compressed_bytes": 207585806,
+      "records": 262993,
+      "sha256": "0b9268832a29f7b3a9d07017ecdc09d63bacc950198204dc2909ca85b8281f29"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-07-27/part_0000.gz",
+      "compressed_bytes": 135680,
+      "records": 94,
+      "sha256": "31e0dcf5da30a51fb4d35c5da7c3d2624e1a11f4b9370f999de2eee87a092ae6"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-02/part_0018.gz",
+      "compressed_bytes": 198093281,
+      "records": 262016,
+      "sha256": "b79e2d7f8f4e5be67573592244d0dc97fbc628936d7c905e995b83721fab40fe"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0082.gz",
+      "compressed_bytes": 502947204,
+      "records": 304788,
+      "sha256": "9e2d833446ff122d2235efb5689722bc41e1c902390cd5d66d42b22c063f9e60"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-05-18/part_0000.gz",
+      "compressed_bytes": 686685,
+      "records": 932,
+      "sha256": "6944ea0ed7d3a004b790b710d45a9d6fe4699355affe5deb14adfb5e5e34fb3f"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-10/part_0096.gz",
+      "compressed_bytes": 95038131,
+      "records": 81959,
+      "sha256": "3b888c18fdbbf9f4abd2556758657376681042f45a76be34c18a372f28189ecf"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-29/part_0001.gz",
+      "compressed_bytes": 700729577,
+      "records": 358656,
+      "sha256": "e0773294a0f187950fbebcb129db5db14f06439c665db36514ff30825a05e538"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-26/part_0012.gz",
+      "compressed_bytes": 632148489,
+      "records": 295879,
+      "sha256": "92b1f3ad4d7574e814d440bc38b7cbcc6bc83b1a9f646616436fd340fcf3269f"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0003.gz",
+      "compressed_bytes": 143966636,
+      "records": 288517,
+      "sha256": "2de0fd68d7c7c0abc4d8c4cef8382422703d345eae3688ae9c5bb217cc0a81e5"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-12-10/part_0000.gz",
+      "compressed_bytes": 2969070,
+      "records": 3451,
+      "sha256": "d22ccc0679cbdcd148fa812b9a0fd0c57e47876dd4c66a6822bad3b721ada019"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-11-06/part_0030.gz",
+      "compressed_bytes": 366460084,
+      "records": 400000,
+      "sha256": "4da81ef712d69ef34ecc1c8ca5c7ca03e16c58ede5cac1a524e6148f883c66e9"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-05-21/part_0000.gz",
+      "compressed_bytes": 754615944,
+      "records": 400000,
+      "sha256": "5082dd4d9bc73ea8d6775fe9fedf9d8c9f65aa96bd6952abf379dff88b2e2436"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-29/part_0040.gz",
+      "compressed_bytes": 701484520,
+      "records": 359500,
+      "sha256": "0c3dddb2cf2abb0935a485ee6c4e4b6dc25b0f93711225df236177ebce6570af"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-02-27/part_0000.gz",
+      "compressed_bytes": 6109454,
+      "records": 27148,
+      "sha256": "d9fc0571407113c7b0b38dae06df4f30f3897d2987adf9906b2dd06c7b8c701c"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-29/part_0006.gz",
+      "compressed_bytes": 693414510,
+      "records": 357888,
+      "sha256": "5c2b55f1343f42875869d4d6157a9dbe96b23fd5d5a0c4104f9de4be1285f7e2"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-02-10/part_0000.gz",
+      "compressed_bytes": 343573912,
+      "records": 400000,
+      "sha256": "66bb5be2cdb4bcf11d20f7a4fb0efc04984a584bb8358752b497d211825ad970"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-11-06/part_0010.gz",
+      "compressed_bytes": 366527134,
+      "records": 400000,
+      "sha256": "864891b9ea727e5833f53440c48d65c7e1315f6dc80c3ef2a16a68c28c902938"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0091.gz",
+      "compressed_bytes": 526671061,
+      "records": 304793,
+      "sha256": "cfd5a9288c1b4ccb6cd443293ba9bc2a53b5c08dc092ca80c1c8aa978ec3d3c2"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-14/part_0011.gz",
+      "compressed_bytes": 662262920,
+      "records": 315675,
+      "sha256": "1f09a261c7964897a1e764929fcbf5a9aa333ff1ef2377d79dcb88bf432fe271"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-03-28/part_0000.gz",
+      "compressed_bytes": 2740136,
+      "records": 3140,
+      "sha256": "ad35a401f971666c6bea097f01445a31a398d6a907450f670fa6857c6ccfca36"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-09/part_0005.gz",
+      "compressed_bytes": 136967926,
+      "records": 91935,
+      "sha256": "393e82677765658995f6b20c11ca07f0bb86cefb710cc105ea77ab754e6172f9"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-26/part_0001.gz",
+      "compressed_bytes": 389150070,
+      "records": 364526,
+      "sha256": "500b29165a0797f8389b439d09beab2dddae6ca3c0cc1da7387d34e3cd822614"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-02/part_0017.gz",
+      "compressed_bytes": 197241781,
+      "records": 261202,
+      "sha256": "f6b39d6273ebddc4abc152b60119429a7f85315fb937c85f3f09d10a27a2c5fa"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-22/part_0024.gz",
+      "compressed_bytes": 523816428,
+      "records": 290780,
+      "sha256": "0fcd82fe2910a5192348765880f2834b6ec7237019f2ad675470b3f60fb6b760"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-10/part_0040.gz",
+      "compressed_bytes": 458971607,
+      "records": 400000,
+      "sha256": "8e4d5757140b65c32ab82851309d56de057d9ada57fa9e88d04a58337c6e8776"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-27/part_0024.gz",
+      "compressed_bytes": 578601647,
+      "records": 265220,
+      "sha256": "230560283bd5b70be55ab7330461dc2554b1185fbeef3c5774f817a50db9f3d2"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0074.gz",
+      "compressed_bytes": 230901164,
+      "records": 400000,
+      "sha256": "baba8dad47c49577ee35175162177650ffcd8ad2b9aff42ba73f0181075f48fa"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-06-06/part_0000.gz",
+      "compressed_bytes": 5304514,
+      "records": 4706,
+      "sha256": "230912f8cf934563451eb68b1cd04eab81d3cb2389d55f96b89d6726fc97f0d0"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-09/part_0016.gz",
+      "compressed_bytes": 616621517,
+      "records": 400000,
+      "sha256": "522a24a46abca569d33901e1e55f3078937275fad015f3132f310d400b7fc027"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-03-20/part_0001.gz",
+      "compressed_bytes": 100784495,
+      "records": 116719,
+      "sha256": "63b2f2b8861ff42539aaec56ac79fec163544fde5fe27a46460fa3dc7833deea"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-03/part_0009.gz",
+      "compressed_bytes": 513923435,
+      "records": 243205,
+      "sha256": "78a08ad9c280e6c11806ffdba3b67a5ea60ceba0ecf08431acc51a7992c2f152"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-22/part_0046.gz",
+      "compressed_bytes": 521761275,
+      "records": 289283,
+      "sha256": "c00fa8fa3852c9d824058bc9824df8cd2d6e40444f3ba74aaf944b1f4df8d595"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-10-10/part_0009.gz",
+      "compressed_bytes": 369476436,
+      "records": 367115,
+      "sha256": "a290786008a551e84ec904a6994318e283eccd0d39ea767adef97bb5c5df2c93"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-07-20/part_0000.gz",
+      "compressed_bytes": 3624659,
+      "records": 3218,
+      "sha256": "57df50a50674e91197f880c59a88b0727537beb3970f21c437d2f0524c7462e7"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-01/part_0001.gz",
+      "compressed_bytes": 19575262,
+      "records": 14278,
+      "sha256": "78eea288b40a406cab984415f2a343fc1534e77574abdd2e38517d8d62ff3d72"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-07-01/part_0050.gz",
+      "compressed_bytes": 174692521,
+      "records": 400000,
+      "sha256": "160a3cdbcc88151fbceb9fe3da4c4a03892d686e39e982cc58bd092c839e2dba"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0016.gz",
+      "compressed_bytes": 230409340,
+      "records": 400000,
+      "sha256": "c7c57a0b32c29311ef7c9404ab0ea33f38800aa61f61fe1f2921a28807792ce0"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-07-01/part_0082.gz",
+      "compressed_bytes": 179908385,
+      "records": 400000,
+      "sha256": "1bc52f61fb2793f4e92914a4f40bc263192678145f4e40cf14a440b25740a7fd"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-07-01/part_0074.gz",
+      "compressed_bytes": 178699074,
+      "records": 400000,
+      "sha256": "ec34e0c5596680c004cd2dff3c6003ecc861f3eb54ad6f0a8c8a05117a0c23b6"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2020-03-27/part_0000.gz",
+      "compressed_bytes": 1672,
+      "records": 1,
+      "sha256": "6d8b54bb9739176369ac5fc8a5de29e644c98acf63512f0d14f7fd4c078d4681"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-26/part_0047.gz",
+      "compressed_bytes": 629613249,
+      "records": 295038,
+      "sha256": "409062f89ce16cd850c232a0402b19c0cf7f8d8db13201ffb0841b515abb6ea9"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-24/part_0012.gz",
+      "compressed_bytes": 688381118,
+      "records": 400000,
+      "sha256": "b3bbf51c3552553ca0657c9cee055a6d3bd3d31a2a29463d05f7eec487ed215b"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-22/part_0044.gz",
+      "compressed_bytes": 522195010,
+      "records": 289448,
+      "sha256": "bae52e980a368f3fa0f48199e3684653aabb6717ce8c4c2af6b9f11abf1f99df"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-07-01/part_0008.gz",
+      "compressed_bytes": 162019106,
+      "records": 400000,
+      "sha256": "c8f5b98c6443bc9cca8d6eb9a70775a7d0e73d32e0bc93e5e60e87a080942eb0"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-10/part_0010.gz",
+      "compressed_bytes": 452070448,
+      "records": 400000,
+      "sha256": "050f6d3e7ae49aae66042228ccc48cb83149d80a314e32025cc767b1ec9d2618"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-07-28/part_0000.gz",
+      "compressed_bytes": 175397,
+      "records": 137,
+      "sha256": "ea4ca2a0fd3187cd6b20826083b93dcab1fb6bb23319a13887818e3b400f22e9"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-07-14/part_0001.gz",
+      "compressed_bytes": 282264831,
+      "records": 329303,
+      "sha256": "8aa73285d262c52e87fd3254ae5bcdbf2dfdbf5bc8fc4370dd6ced078ce4f7af"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-29/part_0027.gz",
+      "compressed_bytes": 693407809,
+      "records": 358699,
+      "sha256": "3d4ae569c8244602bc48925233719625c9d443f9c43a6a70c7d410145f13e736"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-22/part_0038.gz",
+      "compressed_bytes": 525830941,
+      "records": 290371,
+      "sha256": "ce70cfeadfb2c40aa809555c155f4151f86932a27ff676f6f5662b2e3bb74ce3"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-11-06/part_0032.gz",
+      "compressed_bytes": 364604914,
+      "records": 400000,
+      "sha256": "60b2e76060395346c29c4f9bcbd89bd0a8aafa2ce39dfc4830e733b2157d3974"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-13/part_0082.gz",
+      "compressed_bytes": 234974277,
+      "records": 400000,
+      "sha256": "8cc86ebafbc7a5b56fdbbf5c1b196b884ba1db3f56eff7e57778fc030d10056c"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-09/part_0000.gz",
+      "compressed_bytes": 929809245,
+      "records": 400000,
+      "sha256": "0b161301714dfaa4da42680efa7bc9d60b40928e0d89303eca11ed69116e6d07"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0090.gz",
+      "compressed_bytes": 503996095,
+      "records": 304719,
+      "sha256": "49bbdcfdade0c240e4d5b1f9d955a19cd5c3ad063e948b98e39ece8f9cee7585"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-10-10/part_0020.gz",
+      "compressed_bytes": 363400348,
+      "records": 367841,
+      "sha256": "7a6c68a98fa33073afd2a0870c921f5596bdf1423cee243198094c2ff5c666f3"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0035.gz",
+      "compressed_bytes": 502937405,
+      "records": 304460,
+      "sha256": "fa5ffb66b4d79e652474fe581a411cbde4b4d1f7109fe11055f658acc30272ea"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-11-06/part_0052.gz",
+      "compressed_bytes": 352296177,
+      "records": 400000,
+      "sha256": "e51fb17da23f8784a4962ec4cc83e250a71bdbda96386342deeb97cace2e9545"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-25/part_0015.gz",
+      "compressed_bytes": 490269138,
+      "records": 333245,
+      "sha256": "c9de22555ae4ec29fcb968e3d9882e80db277e18cfb95f66809bedc9d6fc5b35"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-10/part_0086.gz",
+      "compressed_bytes": 86361794,
+      "records": 79578,
+      "sha256": "42a94373dc8ef83194f248d1ce3fdf4892af7d5ff94ae0086ebfe5e340732e2c"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-21/part_0016.gz",
+      "compressed_bytes": 553502590,
+      "records": 400000,
+      "sha256": "168322d0e8dac4426f037b44b0618de2c633f056df7db27504431fb51940e676"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-07-24/part_0000.gz",
+      "compressed_bytes": 276649,
+      "records": 204,
+      "sha256": "3bb4e13dfe19343797cd1c2926d38055e163347e865f0dffbc4115c5e3242648"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0031.gz",
+      "compressed_bytes": 526090974,
+      "records": 305899,
+      "sha256": "7b2c2dec96f10398b206de576156db1f23c226882c15d2d53bcf1384559e1faa"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-14/part_0067.gz",
+      "compressed_bytes": 661757326,
+      "records": 315307,
+      "sha256": "6d9701b733f9bedca20928a803009f6b5bd633ae66cfe4731ef134065685a518"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-14/part_0126.gz",
+      "compressed_bytes": 503559272,
+      "records": 230000,
+      "sha256": "8bee34cd178b0fdbec76f09c0ec04c9313c152d7543b34d8b6252bc6a7178517"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-26/part_0014.gz",
+      "compressed_bytes": 389538416,
+      "records": 365230,
+      "sha256": "f26f42cf842ca2ae1cdc99bbf633e2f8fa5c1eb5ae89e871f9ec14d8b0741331"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-01-09/part_0000.gz",
+      "compressed_bytes": 14168790,
+      "records": 24241,
+      "sha256": "f926701687cedf4ce63341193f38537a610cdaca4ac27fbaea61dc39989f9f64"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-14/part_0050.gz",
+      "compressed_bytes": 664654929,
+      "records": 315732,
+      "sha256": "18ffb5fed9f88db02e404b94f27112f6a50b1f2bf60156b9e22c42faceac78d8"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-11-29/part_0000.gz",
+      "compressed_bytes": 6897,
+      "records": 10,
+      "sha256": "7fa14dad23075fec187b8f17a1a1b45ac42f6b7372a841b5543b1f30ed938464"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-08/part_0020.gz",
+      "compressed_bytes": 932272617,
+      "records": 338108,
+      "sha256": "d4a09ad84588610c52e5429367b0e8111887e4da6348481d8622ff58c958a619"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-14/part_0000.gz",
+      "compressed_bytes": 180910436,
+      "records": 87345,
+      "sha256": "6bce0d77d71165dd76a48a483fd0eefbf2ae9a10e59a196b1e9ae05a7738083f"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-11-06/part_0049.gz",
+      "compressed_bytes": 102929430,
+      "records": 115716,
+      "sha256": "d83266259ec295d2a6ed57cf079d0716be977b70e7c33d73a15776e61c9ee259"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-14/part_0036.gz",
+      "compressed_bytes": 683473859,
+      "records": 315315,
+      "sha256": "9373a079989dc607eafe77d63d3b5fd3f932f096ae2945b7c08c557ddb3a54de"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-01/part_0024.gz",
+      "compressed_bytes": 586815416,
+      "records": 296563,
+      "sha256": "67362ae7053fabebe6221711af3c70a810b4d751df4c5a8f90648caae567346d"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2017-08-17/part_0000.gz",
+      "compressed_bytes": 2545,
+      "records": 1,
+      "sha256": "c76e6d1c9f9cd8682b574293e62f721efb72e898f89d0dbe664d4690c6fb21a2"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0156.gz",
+      "compressed_bytes": 529158100,
+      "records": 304602,
+      "sha256": "d85d2efbad18e15bbc8e80eafc590eff62a6c9548220624cc3ce6ba5e428a6a4"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-26/part_0005.gz",
+      "compressed_bytes": 633452035,
+      "records": 296200,
+      "sha256": "6e0e772e0b61e2ef265aefb28ea49bbb902dfe77d0655a33651117e8a201e08e"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-07-07/part_0000.gz",
+      "compressed_bytes": 163369939,
+      "records": 194258,
+      "sha256": "ec9b1d358127bc06eec423b7a8a97e1ec372bcd0aff7b5160cc507bc0cfd0c83"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-08-21/part_0010.gz",
+      "compressed_bytes": 540184702,
+      "records": 400000,
+      "sha256": "6488ae34aa155b32f5b571b7392dc187f0b8d9509f166da186477db12933e4c0"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-12/part_0153.gz",
+      "compressed_bytes": 502686621,
+      "records": 304376,
+      "sha256": "e0e0d669afcebaaadc2f822e431319a56cf135aff0a0daf84bcd29ac99997142"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-10-10/part_0065.gz",
+      "compressed_bytes": 458503264,
+      "records": 400000,
+      "sha256": "9e6e9368b525b7caaf24138ab8c8791eee028a029190c1f554f4be09d96ff202"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2020-11-09/part_0000.gz",
+      "compressed_bytes": 3842,
+      "records": 1,
+      "sha256": "1cada36716b4f1e9e66a68a3aa78dd586884fad3acce0fc0988c20eb72c50ef2"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2026-09-24/part_0002.gz",
+      "compressed_bytes": 674323990,
+      "records": 400000,
+      "sha256": "e7df856b009d20f571f4d79e7155d17a84a430b1fa79ea176aa46ee8ffa822f2"
+    },
+    {
+      "key": "data/jsonl/works/updated_date=2025-10-10/part_0007.gz",
+      "compressed_bytes": 369577892,
+      "records": 367159,
+      "sha256": "9b74df7a2301a7d07e9b633d303a5047b2ebdfab7612089beff900895e992dd8"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-02-06/part_0000.gz",
+      "compressed_bytes": 600057,
+      "records": 4124,
+      "sha256": "c3633c5e1247a994209e48505a19bcb86d93f898109f7a8b9f443a1b5939bce9"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-02-09/part_0000.gz",
+      "compressed_bytes": 593,
+      "records": 1,
+      "sha256": "036cd59299cf88c8092ef5fece89e4aeff7cea595c9370d5681cdec66b1ab1e9"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-02-22/part_0000.gz",
+      "compressed_bytes": 606,
+      "records": 1,
+      "sha256": "12783c8e5d1e12d31d4fa3c8e7c40aa6903bb41091ff43e6b54d5ee6a9643b2a"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-02-26/part_0000.gz",
+      "compressed_bytes": 4825,
+      "records": 26,
+      "sha256": "ca6fcfaac7d8e0e2b1457d9c107d005efa32bf55e8f230a4051cbe1004dcc939"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-03-08/part_0000.gz",
+      "compressed_bytes": 1888,
+      "records": 10,
+      "sha256": "187038f7235d8a667b9bf928feec18fb52fdaf8c2c2ec52f8f2792eea57c6035"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-03-14/part_0000.gz",
+      "compressed_bytes": 3517,
+      "records": 18,
+      "sha256": "fbbbdc565ee602ae5f5c792f8d25f169e96de891f22b86ddcbe534d4719bb9a6"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-03-18/part_0000.gz",
+      "compressed_bytes": 583,
+      "records": 1,
+      "sha256": "925720abc192e7876e7dd852231946f4dca048796a0598f86c9905c25a148237"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-03-19/part_0000.gz",
+      "compressed_bytes": 622,
+      "records": 1,
+      "sha256": "8fb669ed52ec34291d4891b8bcb824e437fdf8c4e9aa7b032128a922ffadde0c"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-03-28/part_0000.gz",
+      "compressed_bytes": 601,
+      "records": 1,
+      "sha256": "548de9caa18c1e2085d347d143c6ebf53dd1ef914f218514146129120efbe4cf"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-04-02/part_0000.gz",
+      "compressed_bytes": 15959,
+      "records": 136,
+      "sha256": "78c44ebc726fc4c94a28f9f50ca8c0d9433a9a88de7bbf23a1ab96644aa52fdf"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-04-14/part_0000.gz",
+      "compressed_bytes": 607,
+      "records": 1,
+      "sha256": "27caa7eb1c2bb79285f492fef28175d0326dc525343fae60e95c68ed515af4e5"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-04-16/part_0000.gz",
+      "compressed_bytes": 20026,
+      "records": 183,
+      "sha256": "418e01db9146b9e964cf11b9a1dbd0e09dd87e146c2a147fcaf04b639d579bab"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-05-05/part_0000.gz",
+      "compressed_bytes": 590,
+      "records": 1,
+      "sha256": "11c7595b194d7a24770909cde48996a707f9b55820ec8f28586abed0c3a527f9"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-05-14/part_0000.gz",
+      "compressed_bytes": 20448,
+      "records": 157,
+      "sha256": "71eee233cedb42e6151f394dd8c28b6111826ce0f5a08aafd111566579754b45"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-06-04/part_0000.gz",
+      "compressed_bytes": 8216,
+      "records": 55,
+      "sha256": "fd70baef1ca6c3304ef79a3ee5790891d2f39b4ea4ec8e97b1b4ab5e37018a45"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-06-17/part_0000.gz",
+      "compressed_bytes": 608,
+      "records": 1,
+      "sha256": "39974623dc8f9b0ff0ee44fc3aab9940e18f2e7b1ccdb48fe06c4aa3ac85c4f5"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-06-25/part_0000.gz",
+      "compressed_bytes": 61282,
+      "records": 451,
+      "sha256": "ca759726645fe4c72b07f036fb0b929bb3a12257f9fab7f98b9603694b187169"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-10/part_0000.gz",
+      "compressed_bytes": 2299,
+      "records": 10,
+      "sha256": "f33893786ac28a04c600306f7d32c9e945c542e62c36bb3a9794aa9157e3d5f6"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-16/part_0000.gz",
+      "compressed_bytes": 18768,
+      "records": 135,
+      "sha256": "f2b7f67a41dd20b1fc3072c5e7459f1d9ab8b7ca8016cfcce7045ea09acedd00"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-18/part_0000.gz",
+      "compressed_bytes": 867,
+      "records": 2,
+      "sha256": "0aed55f8dc78b92f82ec6b204c4de19a7ceb6967404484bf4429c8c38f5aa0d0"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-20/part_0000.gz",
+      "compressed_bytes": 626,
+      "records": 1,
+      "sha256": "3401f3ad8be26fed8894a6fb9c41d06db50bcf0ab9e9792be33d3c199e75fd0a"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-22/part_0000.gz",
+      "compressed_bytes": 105332,
+      "records": 776,
+      "sha256": "c78e183ef3f49cdc7f3dec4091c3cfd6d0a7e898fd466882c13b79f3e19e1762"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-30/part_0000.gz",
+      "compressed_bytes": 2686,
+      "records": 13,
+      "sha256": "5c1fdcb0dc37cdc4c797319e401c322669e2ee3721426bd9f67616bfd4b1a5cc"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-07-31/part_0000.gz",
+      "compressed_bytes": 1810,
+      "records": 9,
+      "sha256": "5b54768179a79e3388ba0970712d02f356781c631994dd9877eaf6ae363c1938"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-01/part_0000.gz",
+      "compressed_bytes": 592,
+      "records": 1,
+      "sha256": "0c3cafbf0b57dcd0fdbb1b003e383357c2e7480562bbee851f7a33c9746356ec"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-02/part_0000.gz",
+      "compressed_bytes": 797,
+      "records": 2,
+      "sha256": "c9c3f7086600f44d3522bf22291fd1f00553d4c764d1c4cbac9f16ec68682eda"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-03/part_0000.gz",
+      "compressed_bytes": 630,
+      "records": 1,
+      "sha256": "6482c77bd7fd92c9d51f85eec46fd7aff77f26b6d312869a28fa5bffe9334df3"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-04/part_0000.gz",
+      "compressed_bytes": 627,
+      "records": 1,
+      "sha256": "32f006a41db389a37ccd160127c86041d035d8fdbba8f19ebb29b26bda2a27b1"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-05/part_0000.gz",
+      "compressed_bytes": 19960,
+      "records": 162,
+      "sha256": "8f7a2065e04d4f01857dd1c987a02a9427223176128d22249241a4af432bb57c"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-06/part_0000.gz",
+      "compressed_bytes": 791,
+      "records": 2,
+      "sha256": "ebbca5fd7f7f5d4574b94ed233bdf9895e14c1380fd36ac586b1983ded3132be"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-07/part_0000.gz",
+      "compressed_bytes": 786,
+      "records": 2,
+      "sha256": "c579595d2ad3fae468015ef0462ca827fe86640b08e83756aa7581a8fc3987c5"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-08/part_0000.gz",
+      "compressed_bytes": 811,
+      "records": 2,
+      "sha256": "ea6c005e2a0519ef6b1281cb7463e07577b015907afbd2f489fe4196b90307df"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-09/part_0000.gz",
+      "compressed_bytes": 1019,
+      "records": 3,
+      "sha256": "0f930003bf91a37ae22421aa987df5da8f0046444bd90dd071d061858183c5ad"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-12/part_0000.gz",
+      "compressed_bytes": 629,
+      "records": 1,
+      "sha256": "be0d456c66973747f9c82b75986435ac6a86f892c2175a9f1dd215e7f95c36b4"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-13/part_0000.gz",
+      "compressed_bytes": 1194,
+      "records": 2,
+      "sha256": "71865776195231f757e93a00eb8ccbc4beba52f31d9d1ce429dadaa28f6ea29a"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-14/part_0000.gz",
+      "compressed_bytes": 2932,
+      "records": 15,
+      "sha256": "2ac2cfe00dda44dfaffbf9fa4c97a1b394f091accfeb740cb89aa906f49f2692"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-15/part_0000.gz",
+      "compressed_bytes": 630,
+      "records": 1,
+      "sha256": "3b80cbdcc4851fe912c7dfd021a276d4a20e2ff2c072c50420ba340cbd98437d"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-18/part_0000.gz",
+      "compressed_bytes": 1217,
+      "records": 5,
+      "sha256": "05cb1bc1846d01a9a1b2da41a39472facf3635c76702cce6bdace4a6fc58b8c2"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-19/part_0000.gz",
+      "compressed_bytes": 1726,
+      "records": 6,
+      "sha256": "f2cdf48f0f28b8ae25e3d13bb8d83f1ecc75f7ff7e5af34182e5c20d42e45c13"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-20/part_0000.gz",
+      "compressed_bytes": 2516,
+      "records": 13,
+      "sha256": "2990ebffb5a9717da7497a2a290d4479f4a369ea82dc0fe6c4715cc7d4253d37"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-22/part_0000.gz",
+      "compressed_bytes": 3152,
+      "records": 17,
+      "sha256": "c74bf824fe2dc71b2b3fbc057d1bf57c36faf133e6e79fec94eb43b4f150a131"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-23/part_0000.gz",
+      "compressed_bytes": 896,
+      "records": 3,
+      "sha256": "0933b4d2f09715a055ab1028c0bee8696bad3b93d9942e419cc42a766c32672c"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-24/part_0000.gz",
+      "compressed_bytes": 2475,
+      "records": 12,
+      "sha256": "055a72629de3e1463c2b851bcce3a64f4076423d49e5b0ed20622a8b006bec94"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-25/part_0000.gz",
+      "compressed_bytes": 1043,
+      "records": 4,
+      "sha256": "ecb4f64a34ff4574179e425d1ea3cd1924099322db6b11bf5aad09eb50415bd7"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-26/part_0000.gz",
+      "compressed_bytes": 2191,
+      "records": 11,
+      "sha256": "2b0ed700edae71fd0801f7f2de47c083c6807351fe1cc90a5607ce2f43260c84"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-28/part_0000.gz",
+      "compressed_bytes": 18578,
+      "records": 159,
+      "sha256": "504c4d50809b13dd5cd0e7691fd861f15c1fc4ae686c700e73553de43d5d6bb6"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-08-31/part_0000.gz",
+      "compressed_bytes": 4849,
+      "records": 30,
+      "sha256": "abea53a005a793b28009a7c7e0b0e693192b26b76063236ed1d3582cf8a626b3"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-01/part_0000.gz",
+      "compressed_bytes": 1761,
+      "records": 8,
+      "sha256": "71ea528fb0593a363d1c3a8ca6fcfbb5cb1283d74b0f796d6b6c77917571862e"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-04/part_0000.gz",
+      "compressed_bytes": 1743,
+      "records": 8,
+      "sha256": "f22fb68abffa23c746f783a32e70b27d5302c686c5987067987d7780f2820aa3"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-07/part_0000.gz",
+      "compressed_bytes": 2550,
+      "records": 13,
+      "sha256": "f2c706ed444efba65f2b0502dd91c99604d819c8d72b94f3c26166db9c8f814b"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-08/part_0000.gz",
+      "compressed_bytes": 2096,
+      "records": 10,
+      "sha256": "544dda5665fb87a182e6dc0f79f7b27cb5482239960b939bf955c74f2da9ceab"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-09/part_0000.gz",
+      "compressed_bytes": 1440,
+      "records": 5,
+      "sha256": "3ca472ec5ef827991200d61702a67948eb09b911eee19b3863833d4f8103a7df"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-10/part_0000.gz",
+      "compressed_bytes": 589,
+      "records": 1,
+      "sha256": "fe505f16700639f9d5274050cb13ffe1fae72d256d5cbeaf813e2d4a721848ed"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-11/part_0000.gz",
+      "compressed_bytes": 1470,
+      "records": 7,
+      "sha256": "51f9d249d06d5e6652914d77f0d581f315d06982fd3d1dfb427260e57a933770"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-13/part_0000.gz",
+      "compressed_bytes": 2428,
+      "records": 13,
+      "sha256": "a2839f16e1c8dd88def607245bab521c4fd1957d293845d1974ead58649599b5"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-14/part_0000.gz",
+      "compressed_bytes": 610,
+      "records": 1,
+      "sha256": "8a95f36f0a1773ef9e9c576d37e6860db00d640d5eee98d6d6d529ab1ffc5c54"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-17/part_0000.gz",
+      "compressed_bytes": 1004,
+      "records": 3,
+      "sha256": "c74c59dccd044caa9848ea5e6583d7bd45b64c3054f783ae556280818e7038e4"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-18/part_0000.gz",
+      "compressed_bytes": 1352,
+      "records": 5,
+      "sha256": "d618422154e3a7077486ee3ce3ee3542575aec35739304307b6cc93d6e0297ec"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-20/part_0000.gz",
+      "compressed_bytes": 19044,
+      "records": 94,
+      "sha256": "91c4b08b8c79181695de056303154dbe025e042faa663b75bc326514acfc2df7"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-21/part_0000.gz",
+      "compressed_bytes": 632,
+      "records": 1,
+      "sha256": "c891375efee0ba1b780f1c1df0f80a9bb94878fd449faf31cf3689ebaf36dd0a"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-22/part_0000.gz",
+      "compressed_bytes": 2088,
+      "records": 9,
+      "sha256": "864c4d4db77f48a94b977ec160888071e9924ab9982d3d510f43f86482b6212d"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-23/part_0000.gz",
+      "compressed_bytes": 258014,
+      "records": 1913,
+      "sha256": "e0130764453ba0961afb607f674598c81461193fbcb3d3a83bb167d17da141ee"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-24/part_0000.gz",
+      "compressed_bytes": 91352,
+      "records": 662,
+      "sha256": "860bcb44990025c51f5b042d14f9f51c31e60a283a10cc2266b462e02440ec89"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-25/part_0000.gz",
+      "compressed_bytes": 645,
+      "records": 1,
+      "sha256": "1dc0b63b2c00da26db5211725340be6036a6c31ad6e182abe8894608992ecd38"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-26/part_0000.gz",
+      "compressed_bytes": 2199,
+      "records": 10,
+      "sha256": "9e79071fa19dfc434aeb63ac2e4e7c68cf2e77e9f2002c90017388c4c9c4ed4b"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-27/part_0000.gz",
+      "compressed_bytes": 852,
+      "records": 2,
+      "sha256": "a643a15cb689b4fa6321cf82f2b7fbcaf2f61549995b8cad7ce8ba0e36607202"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-28/part_0000.gz",
+      "compressed_bytes": 862717,
+      "records": 6033,
+      "sha256": "334285dafd1a07c8e3608d7ef333fe9225b092372d79beae7fe4c9e8c7f16d69"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-29/part_0000.gz",
+      "compressed_bytes": 1614,
+      "records": 7,
+      "sha256": "de37ca99b6ef92e27642f800d42e8be3e4d812169137cdf1d349b78f3db2a391"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-09-30/part_0000.gz",
+      "compressed_bytes": 1253,
+      "records": 5,
+      "sha256": "6e3393df492c955f037dde37b205b3b8ba32be2a33d44c9410fc2d415de2ba37"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-01/part_0000.gz",
+      "compressed_bytes": 3750,
+      "records": 21,
+      "sha256": "754978ac45b35e8044309d52bd181c8cee2873fc3e27328c5c818475dc0b5bbc"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-02/part_0000.gz",
+      "compressed_bytes": 8918,
+      "records": 47,
+      "sha256": "9691c7744bae7982b5648c6d95de6304f0e78d41fb3aa8fd39e73b1b0c782938"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-03/part_0000.gz",
+      "compressed_bytes": 2427,
+      "records": 11,
+      "sha256": "3d641294e771eb2f7a060e300c53c66d353e4dbd09dd895230ec8ee5df6145d5"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-04/part_0000.gz",
+      "compressed_bytes": 3124,
+      "records": 17,
+      "sha256": "1681f33cb9124a8df4eef2be9abd565fa7ac0a69663c6a97e5e4d9bf5171256f"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-05/part_0000.gz",
+      "compressed_bytes": 2333,
+      "records": 11,
+      "sha256": "8e3652c272226b8431dc2c5f59806cd4cb415b84f4c722a312471a413bd04001"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-06/part_0000.gz",
+      "compressed_bytes": 13995968,
+      "records": 19153,
+      "sha256": "9da0d9c2e5e23e86cd3fef35767689a37ea05f2eef2cde577d9c47be67fdb6b3"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-07/part_0000.gz",
+      "compressed_bytes": 919791,
+      "records": 831,
+      "sha256": "5905403cbccb3f405483f5b8f4d42104becd768e7bea343d5edd5a63d4c2a135"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-08/part_0000.gz",
+      "compressed_bytes": 2420272,
+      "records": 3131,
+      "sha256": "95e85b76b8460b149f3c8027c38f9d3fc37f5b1d83d90b3fd3dd72acd44d2855"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-09/part_0000.gz",
+      "compressed_bytes": 8879276,
+      "records": 7753,
+      "sha256": "179eb16a60cd6dce49375e623ef2b9215b92bd58de928a2fe6d453da40c80e93"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-10/part_0000.gz",
+      "compressed_bytes": 3021975,
+      "records": 2598,
+      "sha256": "cf4dbbc479513514ef59b6e6c317b1c8f4ec0286acfec7061bf4ce30a028f9c4"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-11/part_0000.gz",
+      "compressed_bytes": 1991911,
+      "records": 1459,
+      "sha256": "68edac27759852823dba8f91675d58a69b15fd5240ccc3cf3bfc95fd1f67d803"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-12/part_0000.gz",
+      "compressed_bytes": 1242055,
+      "records": 910,
+      "sha256": "dc2342e3df00e947140063d0a378f114012de631d7f54d0bfa6cb889de399ff8"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-13/part_0000.gz",
+      "compressed_bytes": 61727637,
+      "records": 38529,
+      "sha256": "9ee4f36d9ce5c0d25e800425aa860a01f531c68ece72246e6e25f60739ac879f"
+    },
+    {
+      "key": "data/jsonl/institutions/updated_date=2026-10-14/part_0000.gz",
+      "compressed_bytes": 104021633,
+      "records": 53604,
+      "sha256": "41dcc32e8ee4a760c5ce72556c450f173f40a7a3b14fef7e088b1f515970849c"
+    },
+    {
+      "key": "data/jsonl/topics/updated_date=2026-10-05/part_0000.gz",
+      "compressed_bytes": 132335,
+      "records": 103,
+      "sha256": "66294b62b1b4818674ccdd1ff8c65ee653fe7a56d91804eb9940d257d7412059"
+    },
+    {
+      "key": "data/jsonl/topics/updated_date=2026-10-08/part_0000.gz",
+      "compressed_bytes": 6816,
+      "records": 2,
+      "sha256": "2e278df5a5a5847e4c29c64e3a0c5a62ee5028e4f5db2e28daa60542a0486149"
+    },
+    {
+      "key": "data/jsonl/topics/updated_date=2026-10-09/part_0000.gz",
+      "compressed_bytes": 8656,
+      "records": 5,
+      "sha256": "963dd6d42b5f423be87ad47bad701fd3c04efd211d36a3c33a34c0a658526e17"
+    },
+    {
+      "key": "data/jsonl/topics/updated_date=2026-10-10/part_0000.gz",
+      "compressed_bytes": 702,
+      "records": 1,
+      "sha256": "3cc69f880150e96696c06dad448ffe7aa9ba73fe4d027f77332f72e6f1d829b7"
+    },
+    {
+      "key": "data/jsonl/topics/updated_date=2026-10-13/part_0000.gz",
+      "compressed_bytes": 36083,
+      "records": 30,
+      "sha256": "e41cbc13e1d6f1592957db5e72af79328b4822cbc4b758ad68cf5690a8123a35"
+    },
+    {
+      "key": "data/jsonl/topics/updated_date=2026-10-14/part_0000.gz",
+      "compressed_bytes": 6946133,
+      "records": 4375,
+      "sha256": "a12fb4f638b05783fcfce384629a70aea1b2d09129c88e56240d69cc9be46fce"
+    }
+  ]
+}

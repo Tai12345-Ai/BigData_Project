@@ -1,20 +1,13 @@
-"""Build project Silver tables and the reference Gold query from a locked subset."""
+"""Spark ETL shared by the suite driver: read a locked subset, build Silver, report quality, publish Iceberg."""
 
-import argparse
-from contextlib import redirect_stdout
-from hashlib import sha256
-from io import StringIO
-import json
 from pathlib import Path
-import re
-from time import perf_counter
 from urllib.parse import unquote
 
 from pyspark import StorageLevel
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import functions as F
 
 from openalex_lake.profile import ENTITY_ID, count_ratio
-from openalex_lake.snapshot import ENTITIES, HASH, Selection, json_bytes, validate_local
+from openalex_lake.snapshot import ENTITIES, validate_local
 
 
 SCHEMAS = {
@@ -33,7 +26,6 @@ SCHEMAS = {
     """,
 }
 PRIMARY_KEYS = {"works": "work_id", "institutions": "institution_id", "topics": "topic_id"}
-GOLD = "gold_topic_country"
 
 
 def canonical_id(column, prefix):
@@ -161,19 +153,8 @@ def quality_report(tables, selection):
     }
 
 
-def save_explain(frame, path):
-    output = StringIO()
-    with redirect_stdout(output):
-        frame.explain(mode="formatted")
-    path.write_text(output.getvalue(), encoding="utf-8")
-
-
-def publish_tables(spark, tables, run_dir, namespace):
-    if namespace is None:
-        for name, frame in tables.items():
-            frame.write.mode("errorifexists").parquet(str(run_dir / "tables" / name))
-        return {}
-
+def publish_tables(spark, tables, namespace):
+    """Create each table once in a fresh Iceberg namespace and return its snapshot IDs."""
     spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {namespace}")
     existing = [name for name in tables if spark.catalog.tableExists(f"{namespace}.{name}")]
     if existing:
@@ -185,84 +166,3 @@ def publish_tables(spark, tables, run_dir, namespace):
         row = spark.table(f"{identifier}.snapshots").orderBy(F.desc("committed_at")).first()
         snapshots[name] = row["snapshot_id"] if row else None
     return snapshots
-
-
-def run_pipeline(spark, selection, options):
-    raw = load_inputs(spark, selection, options.source_root)
-    tables = make_silver(raw)
-    for name, frame in tables.items():
-        frame.persist(StorageLevel.DISK_ONLY)
-        frame.createOrReplaceTempView(name)
-
-    quality = quality_report(tables, selection)
-    query = options.join_sql.read_text(encoding="utf-8")
-    result = spark.sql(query)
-    save_explain(result, options.run_dir / "join.initial.txt")
-    join_metrics = {}
-    if selection.profile == "smoke":
-        started = perf_counter()
-        rows = sorted(tuple(row) for row in result.collect())
-        join_metrics = {
-            "groups": len(rows),
-            "work_country_counts": sum(row[-1] for row in rows),
-            "output_sha256": sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest(),
-            "collect_seconds": round(perf_counter() - started, 3),
-        }
-        if options.expect_join_sha256 and join_metrics["output_sha256"] != options.expect_join_sha256:
-            raise ValueError(f"Gold result did not match the expected digest: {join_metrics['output_sha256']}")
-        (options.run_dir / "join.rows.json").write_bytes(json_bytes(rows))
-        save_explain(result, options.run_dir / "join.executed.txt")
-
-    snapshots = publish_tables(spark, {**tables, GOLD: result}, options.run_dir, options.iceberg_namespace)
-    report = {
-        "release": selection.release,
-        "selection_sha256": sha256(selection.to_bytes()).hexdigest(),
-        "spark_version": spark.version,
-        "master": spark.sparkContext.master,
-        "spark_application_id": spark.sparkContext.applicationId,
-        "quality": quality,
-        "join": join_metrics,
-        "iceberg_snapshot_ids": snapshots,
-    }
-    (options.run_dir / "metrics.json").write_bytes(json_bytes(report))
-    if options.iceberg_namespace and selection.profile == "smoke":
-        print("OPENALEX_EXECUTED_PLAN")
-        print((options.run_dir / "join.executed.txt").read_text(encoding="utf-8"))
-        print("OPENALEX_END_PLAN")
-    print("OPENALEX_METRICS=" + json.dumps(report, separators=(",", ":")))
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--plan", type=Path, required=True, help="Locked OpenAlex selection")
-    parser.add_argument("--source-root", default="data/openalex", help="Local directory or s3a://bucket/prefix")
-    parser.add_argument("--run-dir", type=Path, required=True, help="Fresh driver directory for run artifacts")
-    parser.add_argument("--join-sql", type=Path, default=Path("sql/topic_country_join.sql"))
-    parser.add_argument("--expect-join-sha256", help="Check the Spark smoke result against its reference")
-    parser.add_argument("--iceberg-namespace", help="Write to an Iceberg catalog namespace, e.g. lake.pilot")
-    options = parser.parse_args()
-
-    selection = Selection.load(options.plan)
-    if not selection.locked:
-        parser.error("--plan must include every shard checksum")
-    if options.iceberg_namespace and re.fullmatch(
-        r"[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*", options.iceberg_namespace
-    ) is None:
-        parser.error("--iceberg-namespace must be a catalog and a namespace")
-    if options.expect_join_sha256 and (
-        selection.profile != "smoke" or not HASH.fullmatch(options.expect_join_sha256)
-    ):
-        parser.error("--expect-join-sha256 requires a smoke selection and a SHA-256 digest")
-
-    options.run_dir = options.run_dir.resolve()
-    options.run_dir.mkdir(parents=True, exist_ok=False)
-    spark = SparkSession.builder.appName("OpenAlex Scientific Knowledge Lake").getOrCreate()
-    spark.sparkContext.setLogLevel("WARN")
-    try:
-        run_pipeline(spark, selection, options)
-    finally:
-        spark.stop()
-
-
-if __name__ == "__main__":
-    main()

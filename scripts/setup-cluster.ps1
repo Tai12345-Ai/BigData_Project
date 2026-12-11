@@ -1,8 +1,8 @@
+# Create (or reuse) the isolated kind cluster and deploy SeaweedFS, Iceberg REST, Trino and Superset.
+# Generates the in-cluster credentials under data/runtime/ and builds the Spark and Superset images.
+# -UseLoadedImage skips Docker/kind checks and image builds when the cluster already has both images.
 param(
-    [ValidatePattern('^[a-z][a-z0-9]{0,31}$')]
-    [string]$RunId = ('pilot' + [DateTime]::UtcNow.ToString('yyyyMMddHHmmss')),
-    [switch]$UseLoadedImage,
-    [switch]$SetupOnly
+    [switch]$UseLoadedImage
 )
 
 $ErrorActionPreference = 'Stop'
@@ -104,49 +104,10 @@ if (-not $UseLoadedImage) {
 # Superset starts only after its image is inside kind, so the pod never waits on a registry pull.
 Invoke-Kube apply -f infra/kubernetes/superset.yaml
 
-$oldPythonPath = $env:PYTHONPATH
-try {
-    $env:PYTHONPATH = $dependencies
-    if (-not (Test-Path -LiteralPath (Join-Path $dependencies 'boto3/__init__.py'))) {
-        Invoke-Checked python -m pip install --disable-pip-version-check --no-cache-dir --target $dependencies boto3==1.42.15
-    }
-    foreach ($service in @('object-store', 'iceberg-rest', 'trino', 'superset')) {
-        Invoke-Kube rollout status "deployment/$service" --timeout=600s
-    }
-    if ($SetupOnly) { return }
-    Invoke-Checked python -B -m openalex_lake.kubernetes_pilot --kubeconfig $config upload --plan evidence/w1/openalex_smoke.lock.json --credentials $secretFile
-    $driverPath = Join-Path $runtime "driver-$RunId.yaml"
-    $driverTemplate = (Get-Content -Raw -LiteralPath infra/kubernetes/driver.yaml).Replace('@RUN@', $RunId)
-    [IO.File]::WriteAllText($driverPath, $driverTemplate, [Text.UTF8Encoding]::new($false))
-    Invoke-Kube create configmap "openalex-payload-$RunId" `
-        "--from-file=driver.yaml=$driverPath" `
-        '--from-file=__init__.py=openalex_lake/__init__.py' `
-        '--from-file=snapshot.py=openalex_lake/snapshot.py' `
-        '--from-file=profile.py=openalex_lake/profile.py' `
-        '--from-file=spark_pipeline.py=openalex_lake/spark_pipeline.py' `
-        '--from-file=launch.py=scripts/spark_pipeline.py' `
-        '--from-file=topic_country_join.sql=sql/topic_country_join.sql' `
-        '--from-file=selection.json=evidence/w1/openalex_smoke.lock.json'
-    $rendered = (Get-Content -Raw -LiteralPath infra/kubernetes/pilot-job.yaml).Replace('@RUN@', $RunId)
-    $rendered | kubectl --kubeconfig $config --cache-dir $cache -n openalex-lake apply -f -
-    if ($LASTEXITCODE -ne 0) { throw 'Spark submission job could not be created' }
-    $deadline = [DateTime]::UtcNow.AddMinutes(12)
-    do {
-        $job = Invoke-Kube get job "spark-submit-$RunId" -o json | ConvertFrom-Json
-        if ($job.status.succeeded -gt 0) { break }
-        if ($job.status.failed -gt 0) {
-            Invoke-Kube logs "job/spark-submit-$RunId" --tail=40
-            throw "Spark submission failed for $RunId"
-        }
-        if ([DateTime]::UtcNow -ge $deadline) { throw "Spark submission timed out for $RunId" }
-        Start-Sleep -Seconds 4
-    } while ($true)
-    $driver = Invoke-Kube get pod "openalex-$RunId-driver" -o json | ConvertFrom-Json
-    if ($driver.status.phase -ne 'Succeeded') {
-        Invoke-Kube logs "pod/openalex-$RunId-driver" --tail=70
-        throw "Spark driver did not succeed for $RunId"
-    }
-    Invoke-Checked python -B -m openalex_lake.kubernetes_pilot --kubeconfig $config verify --run $RunId --output "data/runs/kubernetes-$RunId"
-} finally {
-    $env:PYTHONPATH = $oldPythonPath
+# boto3 for the suite runner, installed next to the other runtime packages.
+if (-not (Test-Path -LiteralPath (Join-Path $dependencies 'boto3/__init__.py'))) {
+    Invoke-Checked python -m pip install --disable-pip-version-check --no-cache-dir --target $dependencies boto3==1.42.15
+}
+foreach ($service in @('object-store', 'iceberg-rest', 'trino', 'superset')) {
+    Invoke-Kube rollout status "deployment/$service" --timeout=600s
 }

@@ -1,0 +1,150 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "spark-submit-rawsfull02bm"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "template": {
+      "spec": {
+        "serviceAccountName": "spark",
+        "restartPolicy": "Never",
+        "containers": [
+          {
+            "name": "spark-submit",
+            "image": "openalex-spark:3.5.9-iceberg1.10.1",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "/opt/spark/bin/spark-submit"
+            ],
+            "args": [
+              "--master",
+              "k8s://https://kubernetes.default.svc",
+              "--deploy-mode",
+              "cluster",
+              "--name",
+              "openalex-rawsfull02bm",
+              "--driver-memory",
+              "2g",
+              "--executor-memory",
+              "3g",
+              "--conf",
+              "spark.kubernetes.namespace=openalex-lake",
+              "--conf",
+              "spark.kubernetes.authenticate.driver.serviceAccountName=spark",
+              "--conf",
+              "spark.kubernetes.container.image=openalex-spark:3.5.9-iceberg1.10.1",
+              "--conf",
+              "spark.kubernetes.container.image.pullPolicy=IfNotPresent",
+              "--conf",
+              "spark.kubernetes.driver.pod.name=openalex-rawsfull02bm-driver",
+              "--conf",
+              "spark.kubernetes.driver.podTemplateFile=/opt/openalex-template/driver.yaml",
+              "--conf",
+              "spark.kubernetes.driverEnv.PYTHONPATH=/opt/openalex-payload",
+              "--conf",
+              "spark.kubernetes.driver.request.cores=500m",
+              "--conf",
+              "spark.kubernetes.executor.request.cores=500m",
+              "--conf",
+              "spark.driver.memoryOverhead=512m",
+              "--conf",
+              "spark.executor.memoryOverhead=512m",
+              "--conf",
+              "spark.executor.cores=1",
+              "--conf",
+              "spark.dynamicAllocation.enabled=false",
+              "--conf",
+              "spark.kubernetes.driver.secretKeyRef.AWS_ACCESS_KEY_ID=lake-s3:AWS_ACCESS_KEY_ID",
+              "--conf",
+              "spark.kubernetes.driver.secretKeyRef.AWS_SECRET_ACCESS_KEY=lake-s3:AWS_SECRET_ACCESS_KEY",
+              "--conf",
+              "spark.kubernetes.executor.secretKeyRef.AWS_ACCESS_KEY_ID=lake-s3:AWS_ACCESS_KEY_ID",
+              "--conf",
+              "spark.kubernetes.executor.secretKeyRef.AWS_SECRET_ACCESS_KEY=lake-s3:AWS_SECRET_ACCESS_KEY",
+              "--conf",
+              "spark.kubernetes.driverEnv.AWS_REGION=us-east-1",
+              "--conf",
+              "spark.executorEnv.AWS_REGION=us-east-1",
+              "--conf",
+              "spark.hadoop.fs.s3a.endpoint=http://object-store:9000",
+              "--conf",
+              "spark.hadoop.fs.s3a.connection.ssl.enabled=false",
+              "--conf",
+              "spark.hadoop.fs.s3a.path.style.access=true",
+              "--conf",
+              "spark.hadoop.fs.s3a.aws.credentials.provider=com.amazonaws.auth.EnvironmentVariableCredentialsProvider",
+              "--conf",
+              "spark.eventLog.enabled=true",
+              "--conf",
+              "spark.eventLog.dir=s3a://lakehouse/spark-events",
+              "--conf",
+              "spark.sql.catalog.lake=org.apache.iceberg.spark.SparkCatalog",
+              "--conf",
+              "spark.sql.catalog.lake.type=rest",
+              "--conf",
+              "spark.sql.catalog.lake.uri=http://iceberg-rest:8181",
+              "--conf",
+              "spark.sql.catalog.lake.io-impl=org.apache.iceberg.aws.s3.S3FileIO",
+              "--conf",
+              "spark.sql.catalog.lake.s3.endpoint=http://object-store:9000",
+              "--conf",
+              "spark.sql.catalog.lake.s3.path-style-access=true",
+              "--conf",
+              "spark.executor.instances=2",
+              "--conf",
+              "spark.sql.shuffle.partitions=64",
+              "--conf",
+              "spark.kubernetes.executor.deleteOnTermination=true",
+              "--conf",
+              "spark.sql.ansi.enabled=true",
+              "--conf",
+              "spark.scheduler.minRegisteredResourcesRatio=1.0",
+              "--conf",
+              "spark.scheduler.maxRegisteredResourcesWaitingTime=120s",
+              "local:///opt/openalex-payload/launch.py",
+              "benchmark",
+              "--namespace",
+              "lake.rawsfull02_m",
+              "--cases",
+              "merge,broadcast",
+              "--repeats",
+              "3"
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "640Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "driver-template",
+                "mountPath": "/opt/openalex-template",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "driver-template",
+            "configMap": {
+              "name": "openalex-payload-rawsfull02bm",
+              "items": [
+                {
+                  "key": "driver.yaml",
+                  "path": "driver.yaml"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

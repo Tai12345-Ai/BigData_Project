@@ -45,7 +45,7 @@ def publish(spark, args):
     if not selection.locked:
         raise ValueError("Bronze selection requires a checksum lock")
     silver = make_silver(load_inputs(spark, selection, "s3a://lakehouse"))
-    snapshots = publish_tables(spark, silver, None, args.namespace)
+    snapshots = publish_tables(spark, silver, args.namespace)
     spark.catalog.clearCache()
     silver = {name: spark.table(f"{args.namespace}.{name}") for name in silver}
     quality = quality_report(silver, selection)
@@ -55,7 +55,7 @@ def publish(spark, args):
     for name in ANALYTICS:
         query = (ROOT / f"{name}.sql").read_text(encoding="utf-8")
         gold[f"gold_{name}"] = spark.sql(query.replace("@LAST_COMPLETE_YEAR@", str(year)))
-    snapshots.update(publish_tables(spark, gold, None, args.namespace))
+    snapshots.update(publish_tables(spark, gold, args.namespace))
     signature = fingerprint(spark.table("gold_topic_country"), "publication_count").first().asDict()
     if selection.profile == "smoke":
         rows = sorted(tuple(row) for row in spark.table("gold_topic_country").collect())

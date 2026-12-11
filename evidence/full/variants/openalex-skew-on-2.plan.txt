@@ -1,0 +1,44 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(8) HashAggregate(keys=[], functions=[count(1), sum(cast(affiliations#1117L as decimal(38,0))), sum(cast(xxhash64(institution_id#1121, affiliations#1117L, last_work#1118, 42) as decimal(38,0)))], output=[rows#1145L, total#1147, hash_sum#1149])
+   +- ShuffleQueryStage 3
+      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=5364]
+         +- *(7) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(affiliations#1117L as decimal(38,0))), partial_sum(cast(xxhash64(institution_id#1121, affiliations#1117L, last_work#1118, 42) as decimal(38,0)))], output=[count#1164L, sum#1165, isEmpty#1166, sum#1167, isEmpty#1168])
+            +- SortAggregate(key=[institution_id#1121], functions=[count(1), max(work_id#1119)], output=[institution_id#1121, affiliations#1117L, last_work#1118])
+               +- *(6) Sort [institution_id#1121 ASC NULLS FIRST], false, 0
+                  +- ShuffleQueryStage 2
+                     +- Exchange hashpartitioning(institution_id#1121, 64), ENSURE_REQUIREMENTS, [plan_id=5316]
+                        +- SortAggregate(key=[institution_id#1121], functions=[partial_count(1), partial_max(work_id#1119)], output=[institution_id#1121, count#1171L, max#1172])
+                           +- *(5) Project [work_id#1119, institution_id#1121]
+                              +- *(5) SortMergeJoin(skew=true) [institution_id#1120], [institution_id#1121], Inner
+                                 :- *(3) Sort [institution_id#1120 ASC NULLS FIRST], false, 0
+                                 :  +- AQEShuffleRead skewed
+                                 :     +- ShuffleQueryStage 0
+                                 :        +- Exchange hashpartitioning(institution_id#1120, 64), ENSURE_REQUIREMENTS, [plan_id=5145]
+                                 :           +- *(1) Filter isnotnull(institution_id#1120)
+                                 :              +- *(1) ColumnarToRow
+                                 :                 +- BatchScan lake.rawsfull02_l_retry1.work_institutions[work_id#1119, institution_id#1120] lake.rawsfull02_l_retry1.work_institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                                 +- *(4) Sort [institution_id#1121 ASC NULLS FIRST], false, 0
+                                    +- AQEShuffleRead
+                                       +- ShuffleQueryStage 1
+                                          +- Exchange hashpartitioning(institution_id#1121, 64), ENSURE_REQUIREMENTS, [plan_id=5161]
+                                             +- *(2) Filter isnotnull(institution_id#1121)
+                                                +- *(2) ColumnarToRow
+                                                   +- BatchScan lake.rawsfull02_l_retry1.institutions[institution_id#1121] lake.rawsfull02_l_retry1.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[], functions=[count(1), sum(cast(affiliations#1117L as decimal(38,0))), sum(cast(xxhash64(institution_id#1121, affiliations#1117L, last_work#1118, 42) as decimal(38,0)))], output=[rows#1145L, total#1147, hash_sum#1149])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=5113]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(affiliations#1117L as decimal(38,0))), partial_sum(cast(xxhash64(institution_id#1121, affiliations#1117L, last_work#1118, 42) as decimal(38,0)))], output=[count#1164L, sum#1165, isEmpty#1166, sum#1167, isEmpty#1168])
+         +- SortAggregate(key=[institution_id#1121], functions=[count(1), max(work_id#1119)], output=[institution_id#1121, affiliations#1117L, last_work#1118])
+            +- SortAggregate(key=[institution_id#1121], functions=[partial_count(1), partial_max(work_id#1119)], output=[institution_id#1121, count#1171L, max#1172])
+               +- Project [work_id#1119, institution_id#1121]
+                  +- SortMergeJoin [institution_id#1120], [institution_id#1121], Inner
+                     :- Sort [institution_id#1120 ASC NULLS FIRST], false, 0
+                     :  +- Exchange hashpartitioning(institution_id#1120, 64), ENSURE_REQUIREMENTS, [plan_id=5103]
+                     :     +- Filter isnotnull(institution_id#1120)
+                     :        +- BatchScan lake.rawsfull02_l_retry1.work_institutions[work_id#1119, institution_id#1120] lake.rawsfull02_l_retry1.work_institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                     +- Sort [institution_id#1121 ASC NULLS FIRST], false, 0
+                        +- Exchange hashpartitioning(institution_id#1121, 64), ENSURE_REQUIREMENTS, [plan_id=5104]
+                           +- Filter isnotnull(institution_id#1121)
+                              +- BatchScan lake.rawsfull02_l_retry1.institutions[institution_id#1121] lake.rawsfull02_l_retry1.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+
